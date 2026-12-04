@@ -97,6 +97,33 @@ local function picture(f)
 	return image
 end
 
+-- Floors it draws without the game's map art (Upper Blackrock Spire's first two levels, since 1.5.2) keep their rooms and
+-- routes on another floor's art: the floor with the same `world` rectangle. Used only while the rectangles agree.
+local ART_OF = { [1002295] = 254, [1002296] = 255 }
+
+local function sameWorld(a, b)
+	if type(a) ~= "table" or type(b) ~= "table" then
+		return false
+	end
+	for i = 1, 4 do
+		if type(a[i]) ~= "number" or a[i] ~= b[i] then
+			return false
+		end
+	end
+	return true
+end
+
+local function tilesOf(root, id, f)
+	if type(f.tiles) == "table" then
+		return f.tiles
+	end
+	local art = ART_OF[id] and floorInfo(root, ART_OF[id])
+	if art and type(art.tiles) == "table" and sameWorld(f.world, art.world) then
+		return art.tiles
+	end
+	return nil
+end
+
 -- Its floor id for a plan floor: a classic floor by the file ID of its first map tile (the game's map tables, which its
 -- Floors carry), else by the same name; a picture floor by name (Providers.PickFloor). nil when none fits.
 function A.FloorOf(root, plan, floor)
@@ -110,7 +137,8 @@ function A.FloorOf(root, plan, floor)
 	for _, id in ipairs(d.floors) do
 		local f = floorInfo(root, id)
 		if f then
-			if tileID and type(f.tiles) == "table" and f.tiles[1] == tileID then
+			local tiles = tileID and tilesOf(root, id, f)
+			if tiles and tiles[1] == tileID then
 				return id
 			end
 			if picture(f) then
