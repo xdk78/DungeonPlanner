@@ -6,7 +6,7 @@
 local _, ns = ...
 ns.Spawns.Add("kroldokstronghold", {
 	[1] = {
-		{ 0.2695, 0.6442, "Slavecrusher Grox", "boss", false, false, true },
+		{ 0.2939, 0.7365, "Slavecrusher Grox", "boss", false, false, true },
 		{ 0.415, 0.716, "Twilight Commander Zarmok", "boss", false, false, true },
 		{ 0.6299, 0.5534, "War Handler Ashka", "boss", false, false, true },
 		{ 0.6777, 0.489, "Tunk", "boss", false, false, true },

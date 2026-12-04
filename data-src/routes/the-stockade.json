@@ -5,7 +5,7 @@
   "map": {"1": "game map tiles TheStockade\\TheStockade1_"},
   "overrides": {},
   "import": {
-    "from": "Forever Dungeon Routes 1.2.4, route 'default' (aetherflask.com (via eintr.net))",
+    "from": "Forever Dungeon Routes 1.5.6, route 'default' (aetherflask.com, checked against the game's map data)",
     "url": "https://github.com/Checkov23/ForeverDungeonRoutes",
     "licence": "MIT, Copyright (c) 2026 Checkov23 (docs/licenses/ForeverDungeonRoutes-LICENSE.txt)",
     "note": "Route: Forever Dungeon Routes (MIT), by Checkov23.",
@@ -20,10 +20,12 @@
       {"point": "p7", "floor": 1, "at": [0.8545, 0.5123], "approx": true, "name": "Bazil Thredd"}
     ],
     "add": [
+      {"after": 3, "floor": 1, "at": [0.2873, 0.4459], "note": "Bruegal Ironknuckle (rare, not in every run)", "approx": true}
     ],
     "side": [
       {"floor": 1, "name": "Side path: Targorr the Dread", "points": [[0.4986, 0.353], [0.5032, 0.2383], [0.5021, 0.2075]]},
       {"floor": 1, "name": "Side path: Dextren Ward", "points": [[0.4986, 0.353], [0.4513, 0.3502], [0.4411, 0.3465], [0.3355, 0.3339], [0.2192, 0.2552]]},
+      {"floor": 1, "name": "Side path: Bruegal Ironknuckle", "points": [[0.3267, 0.3349], [0.3111, 0.3902], [0.2873, 0.4459]]},
       {"floor": 1, "name": "Side path: Kam Deepfury", "points": [[0.6802, 0.3696], [0.6922, 0.2984]]}
     ]
   },
@@ -37,8 +39,9 @@
   ],
   "legs": [
     {"floor": 1, "from": [0.4987, 0.8014], "to": [0.5021, 0.2075], "bends": [[0.5, 0.2171]], "generated": true},
-    {"floor": 1, "from": [0.2192, 0.2552], "to": [0.6922, 0.2984], "bends": [[0.2395, 0.2844], [0.2924, 0.3234], [0.3573, 0.3533], [0.4022, 0.3608], [0.6058, 0.3623], [0.6727, 0.3772]], "generated": true},
+    {"floor": 1, "from": [0.2873, 0.4459], "to": [0.6922, 0.2984], "bends": [[0.3104, 0.4117], [0.3214, 0.3533], [0.3263, 0.3458], [0.4022, 0.3608], [0.6058, 0.3623], [0.6727, 0.3772]], "generated": true},
     {"floor": 1, "from": [0.5021, 0.2075], "to": [0.2192, 0.2552], "bends": [[0.5032, 0.2383], [0.4986, 0.353], [0.4513, 0.3502], [0.4411, 0.3465], [0.3355, 0.3339]], "import": "fdr"},
+    {"floor": 1, "from": [0.2192, 0.2552], "to": [0.2873, 0.4459], "bends": [[0.3281, 0.3295], [0.3111, 0.3902]], "import": "fdr"},
     {"floor": 1, "from": [0.6922, 0.2984], "to": [0.7828, 0.4582], "bends": [[0.6793, 0.372], [0.7523, 0.4288]], "import": "fdr"},
     {"floor": 1, "from": [0.7828, 0.4582], "to": [0.8545, 0.5123], "bends": [], "import": "fdr"}
   ]

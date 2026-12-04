@@ -5,7 +5,7 @@
   "map": {"1": "game map tiles BlackwingLair\\BlackwingLair1_", "3": "game map tiles BlackwingLair\\BlackwingLair3_", "4": "game map tiles BlackwingLair\\BlackwingLair4_"},
   "overrides": {},
   "import": {
-    "from": "Forever Dungeon Routes 1.2.4, route 'default' (WoW dungeon journal (boss positions), paths over the walkable floors in the game's files)",
+    "from": "Forever Dungeon Routes 1.5.6, route 'default' (WoW dungeon journal (boss positions), paths over the walkable floors in the game's files)",
     "url": "https://github.com/Checkov23/ForeverDungeonRoutes",
     "licence": "MIT, Copyright (c) 2026 Checkov23 (docs/licenses/ForeverDungeonRoutes-LICENSE.txt)",
     "note": "Route: Forever Dungeon Routes (MIT), by Checkov23.",
@@ -16,14 +16,14 @@
     "add": [
     ],
     "side": [
-      {"floor": 2, "name": "Way through this floor", "points": [[0.417, 0.3499], [0.417, 0.3889], [0.4189, 0.3948], [0.4178, 0.4014], [0.4105, 0.4123], [0.3712, 0.413], [0.3526, 0.4409], [0.3525, 0.5792], [0.3568, 0.5891], [0.3641, 0.6001], [0.3644, 0.6049], [0.369, 0.6118], [0.3723, 0.6224], [0.3793, 0.636], [0.458, 0.754]]}
+      {"floor": 2, "name": "Way through this floor", "points": [[0.5113, 0.3407], [0.4972, 0.3614], [0.4374, 0.423], [0.4017, 0.4231], [0.3932, 0.4129], [0.3715, 0.4129], [0.3525, 0.4413], [0.3527, 0.58], [0.3568, 0.5891], [0.3641, 0.6001], [0.3644, 0.6049], [0.369, 0.6118], [0.3723, 0.6224], [0.3793, 0.636], [0.458, 0.754]]}
     ]
   },
   "moves": [
   ],
   "legs": [
     {"floor": 1, "from": [0.5308, 0.8469], "to": [0.4193, 0.6024], "bends": [[0.4474, 0.6693], [0.4471, 0.644]], "import": "fdr"},
-    {"floor": 1, "from": [0.4193, 0.6024], "to": [0.3328, 0.2754], "bends": [[0.416, 0.5924], [0.4158, 0.5811], [0.39, 0.5423], [0.3776, 0.5134], [0.3596, 0.4819], [0.333, 0.4182]], "import": "fdr"},
+    {"floor": 1, "from": [0.4193, 0.6024], "to": [0.3328, 0.2754], "bends": [[0.416, 0.5924], [0.4158, 0.5811], [0.39, 0.5423], [0.3776, 0.5134], [0.3596, 0.4819], [0.3331, 0.4186]], "import": "fdr"},
     {"floor": 3, "from": [0.5058, 0.6175], "to": [0.4644, 0.4295], "bends": [[0.4846, 0.5756], [0.4717, 0.5372], [0.4717, 0.4544], [0.4649, 0.4405]], "import": "fdr"},
     {"floor": 3, "from": [0.4644, 0.4295], "to": [0.3491, 0.2096], "bends": [[0.4576, 0.4284], [0.4247, 0.3793], [0.3275, 0.3792], [0.3154, 0.3611], [0.3156, 0.259]], "import": "fdr"},
     {"floor": 4, "from": [0.3554, 0.3712], "to": [0.3942, 0.7265], "bends": [[0.3586, 0.3984], [0.3834, 0.4358], [0.3992, 0.4683], [0.3994, 0.487], [0.4034, 0.5137], [0.4277, 0.5653], [0.4277, 0.6762]], "import": "fdr"},

@@ -14,5 +14,7 @@ ns.Spawns.Add("stratholmeundeadserviceentrance", {
 		{ 0.6749, 0.2275, "Maleki the Pallid", "boss", false, false, false },
 		{ 0.5669, 0.1619, "Magistrate Barthilas", "boss", false, false, false },
 		{ 0.4563, 0.1988, "Ramstein the Gorger", "boss", false, false, false },
+		{ 0.391, 0.203, "Baron Rivendare", "boss", false, false, true },
+		{ 0.6641, 0.5105, "Stonespine", "rare", false, false, true },
 	},
 })

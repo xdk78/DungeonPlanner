@@ -6,7 +6,7 @@
 local _, ns = ...
 ns.Spawns.Add("razorfenkraul", {
 	[1] = {
-		{ 0.6637, 0.4417, "Roogug", "boss", 6168, false, true },
+		{ 0.44, 0.562, "Roogug", "boss", 6168, false, true },
 		{ 0.873, 0.4221, "Death Speaker Jargba", "boss", 4428, false, false },
 		{ 0.8019, 0.5164, "Aggem Thorncurse", "boss", 4424, false, false },
 		{ 0.571, 0.3053, "Overlord Ramtusk", "boss", 4420, false, false },

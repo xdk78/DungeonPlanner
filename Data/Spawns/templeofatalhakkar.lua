@@ -10,9 +10,9 @@ ns.Spawns.Add("templeofatalhakkar", {
 		{ 0.2432, 0.459, "Avatar of Hakkar", "boss", false, false, false },
 		{ 0.6708, 0.877, "Shade of Eranikus", "boss", false, false, false },
 		{ 0.5, 0.4832, "Atal'alarion", "boss", false, false, true },
-		{ 0.4551, 0.3777, "Dreamscythe", "boss", false, false, true },
-		{ 0.4883, 0.366, "Weaver", "boss", false, false, true },
-		{ 0.4805, 0.8668, "Morphaz", "boss", false, false, true },
-		{ 0.5176, 0.8668, "Hazzas", "boss", false, false, true },
+		{ 0.457, 0.4012, "Dreamscythe", "boss", false, false, true },
+		{ 0.4883, 0.3602, "Weaver", "boss", false, false, true },
+		{ 0.4932, 0.8463, "Morphaz", "boss", false, false, true },
+		{ 0.4932, 0.8873, "Hazzas", "boss", false, false, true },
 	},
 })

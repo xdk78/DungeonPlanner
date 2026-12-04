@@ -19,7 +19,7 @@ ns.MinimapArtData = {
 	},
 	blackmawhold = {
 		[1] = { w = 986.5, h = 856.3, source = "terrain",
-			-- terrain 2974; plan via Dungeon Journal BlackmawHoldGroveMap (none, r=0.999) + its frame
+			-- terrain 2974; plan via Dungeon Journal BlackmawHoldGroveMap (pins, r=0.999) + its frame
 			xf = { 0.889963, -0.0359653, 0.0729727, 0.0903822, 0.824305, 0.0426826 },
 			pieces = {
 				{ 7011727, 0, 0, 258.17, 171.97, 0.5159, 0.6776, 0.5159, 1, 1, 0.6776, 1, 1 },
@@ -34,7 +34,7 @@ ns.MinimapArtData = {
 			},
 		},
 		[2] = { w = 505.4, h = 329.4, source = "building",
-			-- building 2974 WMO 7216078; plan via Dungeon Journal BlackmawHoldFesteringGrottoMap (none, r=0.999) + its frame
+			-- building 2974 WMO 7216078; plan via Dungeon Journal BlackmawHoldFesteringGrottoMap (pins, r=0.999) + its frame
 			xf = { 0.907899, -0.00704835, -0.0803291, 0.00524735, 0.947611, -0.101963 },
 			pieces = {
 				{ 8112628, 320.84, 150, 139.68, 139.68, -0.0954, 0.9908, 0.9908, 1.1, 0.0092, -0.0954, 1.1, 0.0092 },
@@ -56,7 +56,7 @@ ns.MinimapArtData = {
 			},
 		},
 		[3] = { w = 486.7, h = 437.2, source = "building",
-			-- building 2974 WMO 7212893; plan via Dungeon Journal BlackmawHoldFallenGroveMap (none, r=0.999) + its frame
+			-- building 2974 WMO 7212893; plan via Dungeon Journal BlackmawHoldFallenGroveMap (pins, r=0.999) + its frame
 			xf = { -0.0498587, -1.17, 1.18, 1.91, 0.0151259, -0.108095 },
 			pieces = {
 				{ 8111038, 396.96, 261.98, 89.74, 128, 0, 1, 1, 1, 0, 0.2989, 1, 0.2989 },
@@ -76,7 +76,7 @@ ns.MinimapArtData = {
 			},
 		},
 		[4] = { w = 358.5, h = 238.5, source = "building",
-			-- building 2974 WMO 7212893; plan via Dungeon Journal BlackmawHoldBurrowMap (none, r=0.999) + its frame
+			-- building 2974 WMO 7212893; plan via Dungeon Journal BlackmawHoldBurrowMap (same, r=0.999) + its frame
 			xf = { 0.096368, -1.15, 1.14, 2.65, 0.165064, -0.943023 },
 			pieces = {
 				{ 8111026, 242.44, 13.67, 116.06, 128, 0, 1, 1, 1, 0, 0.0933, 1, 0.0933 },
@@ -90,7 +90,7 @@ ns.MinimapArtData = {
 			},
 		},
 		[5] = { w = 397.4, h = 385.5, source = "building",
-			-- building 2974 WMO 7212893; plan via Dungeon Journal BlackmawHoldEldersMap (none, r=0.999) + its frame
+			-- building 2974 WMO 7212893; plan via Dungeon Journal BlackmawHoldEldersMap (same, r=0.999) + its frame
 			xf = { 0.0396644, -1.16, 1.07, 1.92, 0.0404326, -0.612158 },
 			pieces = {
 				{ 8111036, 287.08, 301.76, 110.32, 83.74, 0, 1, 0.6542, 1, 0, 0.1381, 0.6542, 0.1381 },
@@ -104,7 +104,7 @@ ns.MinimapArtData = {
 			},
 		},
 		[6] = { w = 212, h = 216, source = "building",
-			-- building 2974 WMO 7212893; plan via Dungeon Journal BlackmawHoldForbiddenMagicMap (none, r=0.999) + its frame
+			-- building 2974 WMO 7212893; plan via Dungeon Journal BlackmawHoldForbiddenMagicMap (pins, r=0.999) + its frame
 			xf = { -2.21, 0.330836, 1.56, -0.474931, -1.36, 1.43 },
 			pieces = {
 				{ 8111040, 7.99, 7.99, 128, 128, 0, 1, 1, 1, 0, 0, 1, 0 },
@@ -190,7 +190,7 @@ ns.MinimapArtData = {
 	},
 	kroldokstronghold = {
 		[1] = { w = 1935, h = 1355.7, source = "terrain",
-			-- terrain 3039; plan via Dungeon Journal KroldokMap (pins, r=0.998) + its frame
+			-- terrain 3039; plan via Dungeon Journal KroldokMap (same, r=0.998) + its frame
 			xf = { 0.907748, -0.0182062, 0.0552308, 0.00533052, 0.888964, 0.0528488 },
 			pieces = {
 				{ 7540085, 0, 0, 454.43, 379.33, 0.1479, 0.2888, 0.1479, 1, 1, 0.2888, 1, 1 },

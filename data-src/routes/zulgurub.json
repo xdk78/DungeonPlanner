@@ -5,7 +5,7 @@
   "map": {"1": "game map tiles ZulGurub\\ZulGurub"},
   "overrides": {},
   "import": {
-    "from": "Forever Dungeon Routes 1.2.4, route 'default:full' (Boss areas of the game (AreaTable) and the skulls of its map, paths over the walkable ground in the game's files)",
+    "from": "Forever Dungeon Routes 1.5.6, route 'default:full' (Boss areas of the game (AreaTable) and the skulls of its map, paths over the walkable ground in the game's files)",
     "url": "https://github.com/Checkov23/ForeverDungeonRoutes",
     "licence": "MIT, Copyright (c) 2026 Checkov23 (docs/licenses/ForeverDungeonRoutes-LICENSE.txt)",
     "note": "Route: Forever Dungeon Routes (MIT), by Checkov23.",

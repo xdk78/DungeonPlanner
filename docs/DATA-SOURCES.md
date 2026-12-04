@@ -184,12 +184,25 @@ uv run --script tools/reyes_maps.py --work <scratch folder> --check    # exit 1 
 ## Imported routes: Forever Dungeon Routes
 
 The recommended plans of the classic dungeons, the raids and Forever's new dungeons take their routes from
-[Forever Dungeon Routes](https://github.com/Checkov23/ForeverDungeonRoutes) (version 1.2.4, CurseForge
-"forever-dungeon-routes"), under its MIT licence: Copyright (c) 2026 Checkov23, the notice is in
+[Forever Dungeon Routes](https://github.com/Checkov23/ForeverDungeonRoutes) (version 1.5.6, tag `v1.5.6`, commit
+`8ce7b6b175f4cb69e333b12ef604b7faa284291b`, CurseForge "forever-dungeon-routes"; first imported from 1.2.4), under its
+MIT licence: Copyright (c) 2026 Checkov23, the notice is in
 [licenses/ForeverDungeonRoutes-LICENSE.txt](licenses/ForeverDungeonRoutes-LICENSE.txt), each affected plan's notes end
 with "Route: Forever Dungeon Routes (MIT), by Checkov23.", and each routes file names the version and route it came from.
 
-### Licence check (2026-11-16, version 1.2.4)
+**Versions after 1.5.6 are not under the MIT licence.** From 1.6.0 (in beta on 2026-12-04) Forever Dungeon Routes is
+under the GNU GPL, version 3 or later; its README says that versions up to 1.5.6 were released under the MIT licence and
+keep it. Nothing from a later version may be imported or read into this repository: `tools/import_routes.py`,
+`tools/subzone_anchors.py` and `tools/minimap_art.py` stop when its TOC does not say `X-License: MIT` (and the import
+also when the clone's `LICENSE` is not the MIT licence). Run the import on a clone checked out at tag `v1.5.6`, and the
+other two with 1.5.6 installed in the game.
+
+### Licence check (2026-11-16, version 1.2.4; checked again 2026-12-04, version 1.5.6)
+
+Version 1.5.6 has the same `LICENSE` (word for word the copy in `licenses/`), the same `X-License: MIT` in its TOC and
+the same exclusions in its README (Santiago Reyes' pictures in `maps/`; since then also the game's map tiles in
+`tiles/`, Blizzard Entertainment's art, which nothing here reads). Its classic routes now name their source
+"aetherflask.com, checked against the game's map data" and are recorded as traced, like before.
 
 | File in its repository | What it is | Status here |
 |---|---|---|
@@ -207,13 +220,16 @@ What the import does (`tools/import_routes.py`, run on a local clone; nothing of
 - Floors: classic floors are the game's dungeon map tiles in both addons, matched by the file ID of each floor's first
   tile (read from the game's local storage); Forever floors by name, after checking that its picture is the same as the
   one our plan is drawn on (correlation >= 0.9: all 16 of its pictures are the Dungeon Journal's, same crop), through
-  the same alignment the map adapters use (`Providers.Align`).
+  the same alignment the map adapters use (`Providers.Align`). Its two Upper Blackrock Spire floors that have no map art
+  since its 1.5.2 (1002295, 1002296) are matched by the art whose frame their coordinates keep (the game's floors 254
+  and 255, the same world rectangle).
 - Stops: matched to our steps by name (also the name the game uses that its note gives, "Called Magmatus in the game")
   or nearness. Our measured positions stay; estimated or unplaced ones take its position ("fill"). Its stops our research
   lacks become added steps when they lie on its paths ("add"; rares off its paths are left out). Our step order, pulls
   and bosses stay as they are.
 - Paths: between two consecutive stops of our route on a floor, the shortest way along its main and side paths
-  (its paths joined where one ends on another); legs it does not cover keep our computed bends. Its side paths are
+  (its paths joined where one ends on another; where that does not join the two stops, because its route leaves the
+  floor and comes back elsewhere on it, also where they cross); legs it does not cover keep our computed bends. Its side paths are
   optional routes; on a floor where our plan has fewer than two placed stops, its main path is an optional route too
   ("Way through this floor").
 - Parchment and water check (classic maps): a stretch of its path of at least 4 px off our walkable mask and over the
@@ -221,10 +237,9 @@ What the import does (`tools/import_routes.py`, run on a local clone; nothing of
   region `tools/route_paths.py` uses) or over water (grey-green or blue and light, where parchment and rock are brown;
   areas of 400 px or more) is re-routed with our pathfinder and logged. Where our pathfinder cannot mend it, that leg
   keeps our computed bends and a side path is left out. Its stops on the bare parchment off the map's art are not used.
-  Result: 8 stretches re-routed (Wailing Caverns 4, Blackrock Depths 2, Dire Maul East 1, Gnomeregan 1), 3 legs left
-  to our bends (Blackrock Depths, Gnomeregan, the Deadmines' entrance), 1 side path left out (Blackrock Depths), 7 stops
-  off the art not used (Wailing Caverns: Lord Pythas, Skum, the Deviate Faerie Dragon; Stratholme: Crimson
-  Hammersmith, Stonespine, Baron Rivendare; Blackfathom Deeps: Lorgus Jett). A final audit of everything that ships
+  Result (version 1.5.6): 4 stretches re-routed (Wailing Caverns), 1 leg left to our bends (the Deadmines' entrance),
+  no side path left out, 4 stops off the art not used (Wailing Caverns: Lord Pythas, Skum, the Deviate Faerie Dragon;
+  Stratholme: Crimson Hammersmith). A final audit of everything that ships
   counts 0 stretches over parchment or water (`"check"` in each import block).
 
 ## Maps from the game's minimap pictures

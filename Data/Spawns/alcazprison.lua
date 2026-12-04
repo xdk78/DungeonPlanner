@@ -8,6 +8,6 @@ ns.Spawns.Add("alcazprison", {
 	[1] = {
 		{ 0.3389, 0.6881, "Tidemistress Ca'zass", "boss", false, false, true },
 		{ 0.6504, 0.3367, "Overseer Wrex", "boss", false, false, true },
-		{ 0.2461, 0.1449, "The Questioner", "boss", false, false, true },
+		{ 0.2461, 0.1449, "Blazeroar", "boss", false, false, true },
 	},
 })

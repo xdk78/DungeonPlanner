@@ -37,6 +37,14 @@ follow [Semantic Versioning](https://semver.org/).
   inside a dungeon. "Share my room with my group" (Sharing) and "Show where your group is on dungeon maps (approx.)"
   turn either side off. Older versions ignore the new message. New files: restart the game after updating.
 
+### Changed
+- **Routes updated from Forever Dungeon Routes 1.5.6**: the 41 recommended plans whose routes come from Forever
+  Dungeon Routes now follow its version 1.5.6 (they followed 1.2.4), with the route fixes it made since. Among them:
+  Blackrock Spire, Blackrock Depths (Phalanx and the Vault as stops), the three Dire Maul wings, Razorfen Kraul after
+  its change in WoW: Forever, Maraudon, and The Drowned City, whose route stays on land. Some estimated boss positions
+  moved to its places, and a few stops were added (Lord Hel'nurath in Dire Maul: West, optional). The order of the steps
+  is still the plan's own.
+
 ## [0.2.2] - 2026-11-23
 
 No new files: a `/reload` after updating is enough.
