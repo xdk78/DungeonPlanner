@@ -323,6 +323,38 @@ T.case("Forever Dungeon Routes adapter: shape checks, its maps after Dungeon Jou
 	ns.GameFiles.Reset()
 end)
 
+T.case("Forever Dungeon Routes adapter: floors without tiles of their own use the tiles of the floor sharing their world", function()
+	boot()
+	mock.InstallProviders()
+	preferProviders(true)
+	local world = { -286.83, -876.25, 304.4, 10.59 }
+	local root = _G.ForeverDungeonRoutes
+	table.insert(root.Dungeons, { key = "upperblackrock", name = "Upper Blackrock Spire", floors = { 1002295, 1002296, 1002297 } })
+	root.Floors[254] = { name = "Lower one", world = world, tiles = { 447710, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 } }
+	root.Floors[255] = { name = "Lower two", world = world, tiles = { 447722, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 } }
+	root.Floors[1002295] = { name = "Upper one", world = { world[1], world[2], world[3], world[4] } }
+	root.Floors[1002296] = { name = "Upper two", world = { world[1], world[2], world[3], world[4] } }
+	root.Floors[1002297] = { name = "Upper three", world = world, tiles = { 447734, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 } }
+	mock.files["interface\\worldmap\\blackrockspire\\blackrockspire1_1"] = 447710
+	mock.files["interface\\worldmap\\blackrockspire\\blackrockspire2_1"] = 447722
+	mock.files["interface\\worldmap\\blackrockspire\\blackrockspire3_1"] = 447734
+	ns.GameFiles.Reset()
+	fresh()
+	local a = P.Adapter("foreverDungeonRoutes")
+	local plan = ns.Bundled.Get("b:upper-blackrock-spire")
+	T.eq(a.FloorOf(root, plan, 1), 1002295, "tile-less: the art of the floor with the same world")
+	T.eq(a.FloorOf(root, plan, 2), 1002296)
+	T.eq(a.FloorOf(root, plan, 3), 1002297, "its own tiles")
+	root.Floors[1002296].world = { world[1], world[2], world[3], world[4] + 1 }
+	fresh()
+	T.eq(a.FloorOf(root, plan, 2), nil, "another rectangle: no match")
+	T.eq(a.FloorOf(root, plan, 1), 1002295, "the other floor is not affected")
+	mock.RemoveProviders()
+	preferProviders(false)
+	fresh()
+	ns.GameFiles.Reset()
+end)
+
 T.case("NeedRoll adapter: public links only; Questie adapter: dungeon quests through LibQuestieDB", function()
 	boot()
 	mock.InstallProviders()

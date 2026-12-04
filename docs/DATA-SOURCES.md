@@ -224,7 +224,8 @@ What the import does (`tools/import_routes.py`, run on a local clone; nothing of
   two levels (its floors 1002295 and 1002296) without the game's map art, which it says shows the lower part there, and
   their floors lost the tiles we match by. Their IDs, room boxes and route coordinates did not change and keep that
   art's frame (the same world rectangle as the game's floors 254 and 255), so `tools/import_routes.py` (`ART_OF`), and
-  `tools/subzone_anchors.py` through it, match them by those floors' tiles while the world rectangles agree.
+  `tools/subzone_anchors.py` through it, match them by those floors' tiles while the world rectangles agree. The
+  in-game adapter (`Data/Providers/ForeverDungeonRoutes.lua`) applies the same rule at runtime.
 - Stops: matched to our steps by name (also the name the game uses that its note gives, "Called Magmatus in the game")
   or nearness. Our measured positions stay; estimated or unplaced ones take its position ("fill"). Its stops our research
   lacks become added steps when they lie on its paths ("add"; rares off its paths are left out). Our step order, pulls

@@ -5,6 +5,10 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- The Forever Dungeon Routes layer on the map now shows Upper Blackrock Spire's upper floors (it missed them since
+  Forever Dungeon Routes 1.5.2).
+
 ## [0.3.0] - 2026-12-04
 
 Upgrade notes, known limitations and the in-game test checklist: `docs/RELEASE-NOTES-0.3.0.md`.
