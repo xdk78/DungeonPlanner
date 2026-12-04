@@ -94,6 +94,6 @@ jobs:
             echo "::error::the packager did not use .release/CHANGELOG-release.md as its changelog"
             exit 1
           fi
-          awk -v m="$marker" 'p && n < 7 { print; n++ } $0 == m { p = 1 }' "$RUNNER_TEMP/packager.log" \
+          awk -v m="$marker" 'p && /^##\[endgroup\]/ { exit } p && n < 7 { print; n++ } $0 == m { p = 1 }' "$RUNNER_TEMP/packager.log" \
             > "$RUNNER_TEMP/printed.md"
           head -n 7 .release/CHANGELOG-release.md | diff - "$RUNNER_TEMP/printed.md"
