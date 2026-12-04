@@ -54,10 +54,21 @@ with the other checks that need the game (`tools/walk_grids.py`, `tools/minimap_
 `route_paths.py` and `minimap_art.py` pin their Python dependencies to the versions the shipped files were last checked
 with (a newer filter or resampling can move a bend), as `walk_grids.py` does; raise a pin only together with a full
 `--check` run. When one reports a change, find which input moved before regenerating, and name in the pull request the provider
-versions the files were computed with. Last full run: 2026-11-22, with ForeverDungeonJournal 2.1.3, OpenMap v0.8.13
-and Forever Dungeon Routes 1.3.8 installed. It changed only the alignment label of Alcaz Prison and Shaper's Terrace
-(`none` before), here and in `Data/MinimapArtData.lua`: ForeverDungeonJournal 2.0.9 and 2.1.2 added boss pins to those
-two maps. The alignment stays the identity and every leg there is imported, so no bend, move or transform changed.
+versions the files were computed with.
+
+Last full run: 2026-12-04, with ForeverDungeonJournal 3.0.1, OpenMap v0.8.16 and Forever Dungeon Routes 1.5.6
+installed, and `import_routes.py` run on its clone at tag `v1.5.6` (commit `8ce7b6b175f4cb69e333b12ef604b7faa284291b`,
+the same `Data/` as the installed copy).
+
+- ForeverDungeonJournal 3.0.1 added boss pins to Blackmaw Hold: its alignment label changed (`none` to `pins` or
+  `same`) here and in `Data/MinimapArtData.lua`; no bend, move or transform changed.
+- The imported routes moved from Forever Dungeon Routes 1.2.4 to 1.5.6 ("Imported" below). With its estimated bosses at
+  the new places, Krol'dok Stronghold's label changed from `pins` to `same`; no transform changed.
+- Upper Blackrock Spire's first two levels have no map art in Forever Dungeon Routes since its 1.5.2; how they are still
+  matched is in docs/DATA-SOURCES.md ("Imported routes").
+
+Previous full run: 2026-11-22 (ForeverDungeonJournal 2.1.3, OpenMap v0.8.13, Forever Dungeon Routes 1.3.8): only the
+alignment label of Alcaz Prison and Shaper's Terrace changed.
 
 ## File format (schema 1)
 
@@ -95,7 +106,8 @@ both tools).
 files of the plans whose route it imports (41: the classic dungeons except Scholomance, the 7 raids and the 9 new
 Forever dungeons; docs/DATA-SOURCES.md has the licence check and the provenance of its classic routes), and legs marked `"import": "fdr"` with its path between our stops. It runs
 `route_paths.py`'s pipeline itself, so the legs its route does not cover are computed in the same run, and it runs
-`gen_plans.lua` and `gen_spawns.lua` at the end.
+`gen_plans.lua` and `gen_spawns.lua` at the end. Its versions after 1.5.6 are under the GPL: the tool (and the others
+that read Forever Dungeon Routes) stops unless the TOC says MIT and the version is 1.5.6 or older.
 
 ```sh
 uv run --script tools/import_routes.py --fdr <clone of ForeverDungeonRoutes> --game "<World of Warcraft>/_forever_" --work <scratch folder>
@@ -142,12 +154,15 @@ buildings, canals or walls).
 - Wailing Caverns, Maraudon, Stratholme (the Scarlet Bastion) and Blackrock Depths cross a few short stretches the mask
   does not count as floor (dark passages, water, a building's halls); the log names each.
 
-Imported (2026-11-16): Forever Dungeon Routes' routes for 41 plans (every classic dungeon but Scholomance, whose
-routes are drawn on the client's later map; the 7 raids; the 9 new Forever dungeons): 240 legs follow its paths, 163
-points placed, 22 stops added, 42 optional routes. Its classic routes say they were traced from the aetherflask.com
-walkthrough maps; the project includes them, and each of those files records it (`"traced"`). Parchment and water
-check: 8 stretches re-routed (Wailing Caverns 4, Blackrock Depths 2, Dire Maul East 1, Gnomeregan 1), 3 legs left to
-the computed bends, 1 side path and 7 stops off the art left out; 0 stretches flagged after. Known gaps: Alcaz Prison's
+Imported (2026-12-04, from Forever Dungeon Routes 1.5.6; first imported 2026-11-16 from 1.2.4): its routes for 41
+plans (every classic dungeon but Scholomance, whose routes are drawn on the client's later map; the 7 raids; the 9 new
+Forever dungeons): 254 of 274 legs follow its paths, 165 points placed, 29 stops added, 47 optional routes. Its
+classic routes say they were traced from the aetherflask.com walkthrough maps; the project includes them, and each of
+those files records it (`"traced"`). Where its route leaves a floor and comes back elsewhere on it (Dire Maul: West's
+Capital Gardens since 1.5.6), its pieces on that floor are joined where they cross. Parchment and water check: 4
+stretches re-routed (Wailing Caverns), 1 leg left to the computed bends (the Deadmines' entrance), 4 stops off the art
+left out (Wailing Caverns: Lord Pythas, Skum, the Deviate Faerie Dragon; Stratholme: Crimson Hammersmith); 0 stretches
+flagged after. Known gaps: Alcaz Prison's
 lower level (Maximum Security) is not a floor of our plan, so its stops there stay unplaced; Naxxramas' hub has no path
 in it; where our step order differs from its route (City of Dalaran, Shaper's Terrace, Wailing Caverns) the legs follow
 its paths and double back.

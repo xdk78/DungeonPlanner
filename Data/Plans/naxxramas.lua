@@ -123,7 +123,7 @@ ns.Bundled.Add({
 			{ 0.5455, 0.4553 },
 			{ 0.5683, 0.4215 },
 			{ 0.5684, 0.3194 },
-			{ 0.5917, 0.2843 },
+			{ 0.5919, 0.2841 },
 			{ 0.7602, 0.2835, step = 9, note = "Kill Loatheb" },
 		} },
 		{ id = "r4", name = "Construct Quarter", floor = 1, color = 4, points = {

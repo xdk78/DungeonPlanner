@@ -5,14 +5,16 @@
   "map": {"2": "game map tiles Stratholme\\Stratholme2_"},
   "overrides": {},
   "import": {
-    "from": "Forever Dungeon Routes 1.2.4, route 'default:undead' (aetherflask.com (via eintr.net))",
+    "from": "Forever Dungeon Routes 1.5.6, route 'default:undead' (aetherflask.com, checked against the game's map data)",
     "url": "https://github.com/Checkov23/ForeverDungeonRoutes",
     "licence": "MIT, Copyright (c) 2026 Checkov23 (docs/licenses/ForeverDungeonRoutes-LICENSE.txt)",
     "note": "Route: Forever Dungeon Routes (MIT), by Checkov23.",
     "traced": "its credits say this route was traced from the aetherflask.com walkthrough maps (mirrored at eintr.net)",
     "check": {"rerouted": 0, "legs_ours": 0, "sides_left_out": 0, "flagged": 0},
     "fill": [
-      {"point": "p2", "floor": 2, "at": [0.6595, 0.906], "approx": true, "name": "Entrance (inside)"}
+      {"point": "p2", "floor": 2, "at": [0.6595, 0.906], "approx": true, "name": "Entrance (inside)"},
+      {"point": "p3", "floor": 2, "at": [0.6641, 0.5105], "approx": true, "name": "Stonespine"},
+      {"point": "p9", "floor": 2, "at": [0.391, 0.203], "approx": true, "name": "Baron Rivendare"}
     ],
     "add": [
       {"after": 4, "floor": 2, "at": [0.72, 0.495], "note": "Black Guard Swordsmith (optional)", "approx": true}
@@ -29,11 +31,13 @@
     {"floor": 2, "from": [0.4847, 0.1577], "to": [0.485, 0.1617], "kind": "position", "generated": true}
   ],
   "legs": [
-    {"floor": 2, "from": [0.6595, 0.906], "to": [0.5724, 0.4611], "bends": [[0.6617, 0.8776], [0.6768, 0.8651], [0.6847, 0.8508], [0.6845, 0.8366], [0.6735, 0.7955], [0.6836, 0.7759], [0.6838, 0.7669], [0.6768, 0.7563], [0.6557, 0.7533], [0.6453, 0.741], [0.6321, 0.6546], [0.6154, 0.5909], [0.62, 0.5805], [0.647, 0.5503], [0.6501, 0.5404], [0.6491, 0.5315], [0.6369, 0.4948], [0.6235, 0.4731], [0.6132, 0.4668], [0.5885, 0.4635], [0.5802, 0.4592]], "import": "fdr"},
+    {"floor": 2, "from": [0.6595, 0.906], "to": [0.6641, 0.5105], "bends": [[0.6617, 0.8776], [0.6768, 0.8651], [0.6847, 0.8508], [0.6845, 0.8366], [0.6735, 0.7955], [0.6836, 0.7759], [0.6838, 0.7669], [0.6768, 0.7563], [0.6557, 0.7533], [0.6453, 0.741], [0.6321, 0.6546], [0.6154, 0.5909], [0.62, 0.5805], [0.647, 0.5503], [0.6501, 0.5404], [0.6491, 0.5315]], "import": "fdr"},
+    {"floor": 2, "from": [0.6641, 0.5105], "to": [0.5724, 0.4611], "bends": [[0.6465, 0.5237], [0.6369, 0.4948], [0.6235, 0.4731], [0.6132, 0.4668], [0.5885, 0.4635], [0.5802, 0.4592]], "import": "fdr"},
     {"floor": 2, "from": [0.5724, 0.4611], "to": [0.7459, 0.4693], "bends": [[0.6187, 0.4606], [0.6685, 0.4833], [0.6901, 0.4877], [0.7128, 0.4824], [0.7362, 0.4637]], "import": "fdr"},
     {"floor": 2, "from": [0.7459, 0.4693], "to": [0.72, 0.495], "bends": [[0.7362, 0.4637], [0.7158, 0.4805]], "import": "fdr"},
     {"floor": 2, "from": [0.72, 0.495], "to": [0.6749, 0.2275], "bends": [[0.7158, 0.4805], [0.7362, 0.4637], [0.7381, 0.459], [0.7367, 0.4472], [0.6996, 0.3707], [0.68, 0.3161], [0.6748, 0.2667]], "import": "fdr"},
-    {"floor": 2, "from": [0.6749, 0.2275], "to": [0.5669, 0.1619], "bends": [[0.6737, 0.2185], [0.6612, 0.228], [0.6293, 0.2411], [0.6164, 0.2427], [0.605, 0.2416], [0.5887, 0.2333], [0.5521, 0.2051]], "import": "fdr"},
-    {"floor": 2, "from": [0.5669, 0.1619], "to": [0.4563, 0.1988], "bends": [[0.5403, 0.196], [0.5235, 0.1871], [0.4563, 0.1931]], "import": "fdr"}
+    {"floor": 2, "from": [0.6749, 0.2275], "to": [0.5669, 0.1619], "bends": [[0.6737, 0.2186], [0.6561, 0.2311], [0.6296, 0.2411], [0.6103, 0.2422], [0.5955, 0.2376], [0.5823, 0.2233], [0.5744, 0.2076]], "import": "fdr"},
+    {"floor": 2, "from": [0.5669, 0.1619], "to": [0.4563, 0.1988], "bends": [[0.5542, 0.1783], [0.5376, 0.1874], [0.4564, 0.1947]], "import": "fdr"},
+    {"floor": 2, "from": [0.4563, 0.1988], "to": [0.391, 0.203], "bends": [[0.4564, 0.1947], [0.4347, 0.1936]], "import": "fdr"}
   ]
 }

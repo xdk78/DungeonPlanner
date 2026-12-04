@@ -57,6 +57,9 @@ NOTE = "Route: Forever Dungeon Routes (MIT), by Checkov23."
 TRACED = ("aetherflask", "eintr.net")  # its classic routes say they were traced from these walkthrough maps
 NEAR = 0.035  # plan units: a stop this close to its path is on it; two stops this close are the same spot
 FIX_RUN = 4  # px: a stretch of path at least this long over parchment or water is re-routed
+# Its floors drawn without the game's map art since its 1.5.2 (Upper Blackrock Spire's first two levels, whose art is
+# the lower part's), by the floor whose art their rooms and routes are still placed on (the same `world` rectangle).
+ART_OF = {1002295: 254, 1002296: 255}
 
 LUA_DUMP = r"""
 local root = arg[1]
@@ -92,7 +95,26 @@ io.write(enc({ dungeons = DR.Dungeons, floors = DR.Floors, routes = DR.DefaultRo
 """
 
 
+LAST_MIT = (1, 5, 6)  # its versions after this one are under the GPL (docs/DATA-SOURCES.md)
+
+
+def check_licence(root: Path):
+    """Stop unless the Forever Dungeon Routes at root (a clone, or the game's AddOns folder) is an MIT version."""
+    toc = (root / "ForeverDungeonRoutes" / "ForeverDungeonRoutes.toc").read_text(encoding="utf-8", errors="replace")
+    if not re.search(r"^## X-License:\s*MIT\s*$", toc, re.MULTILINE):
+        raise SystemExit(f"{root}: its TOC does not say X-License: MIT; use Forever Dungeon Routes 1.5.6")
+    m = re.search(r"^## Version:\s*v?(\d+)\.(\d+)\.(\d+)", toc, re.MULTILINE)
+    if not m or tuple(map(int, m.groups())) > LAST_MIT:
+        raise SystemExit(f"{root}: its TOC version is not 1.5.6 or older (later versions are GPL); use 1.5.6")
+    for path in (root / "LICENSE", root / "ForeverDungeonRoutes" / "LICENSE.txt"):
+        if path.exists():
+            text = path.read_text(encoding="utf-8", errors="replace")
+            if "Permission is hereby granted, free of charge" not in text or "GNU GENERAL PUBLIC LICENSE" in text:
+                raise SystemExit(f"{path}: not the MIT licence; use Forever Dungeon Routes 1.5.6")
+
+
 def load_fdr(root: Path):
+    check_licence(root)
     out = subprocess.run(
         ["lua", "-", str(root)], input=LUA_DUMP, capture_output=True, text=True, encoding="utf-8", check=True
     ).stdout
@@ -168,8 +190,12 @@ def floor_map(fdr, fdr_root, dungeon, plan, pictures, casc, instances, log):
     picture_floors = [f for f in dungeon["floors"] if fdr["floors"].get(f, {}).get("image")]
     for fid_floor in dungeon["floors"]:
         info = fdr["floors"].get(fid_floor) or {}
-        if info.get("tiles"):
-            pf = fids.get(info["tiles"][0])
+        tiles = info.get("tiles")
+        art = fdr["floors"].get(ART_OF.get(fid_floor)) or {}
+        if not tiles and art.get("world") and art.get("world") == info.get("world"):
+            tiles = art.get("tiles")
+        if tiles:
+            pf = fids.get(tiles[0])
             if pf:
                 out[fid_floor] = (pf, lambda x, y: (x, y))
     # Picture floors: the plan floor whose provider picture the adapters pick by name (Providers.PickFloor).
@@ -407,10 +433,23 @@ def _closest(poly, q):
 JOIN = 12.0  # px: a path whose end lies this close to another path joins it there (a side path off the main one)
 
 
-def network_path(polys, a, b, near_px):
+def _crossing(p1, p2, q1, q2):
+    """Where segments p1-p2 and q1-q2 cross, else None."""
+    rx, ry = p2[0] - p1[0], p2[1] - p1[1]
+    sx, sy = q2[0] - q1[0], q2[1] - q1[1]
+    den = rx * sy - ry * sx
+    if den == 0:
+        return None
+    qx, qy = q1[0] - p1[0], q1[1] - p1[1]
+    t, u = (qx * sy - qy * sx) / den, (qx * ry - qy * rx) / den
+    return (p1[0] + t * rx, p1[1] + t * ry) if 0 <= t <= 1 and 0 <= u <= 1 else None
+
+
+def network_path(polys, a, b, near_px, cross=False):
     """The shortest way from a to b (px) along a network of polylines (its main path pieces and side paths on one
-    floor; a polyline whose end lies on another joins it there), entering and leaving it at its closest points to a
-    and b. None when a or b is farther than near_px from every polyline. Returns the points between a and b."""
+    floor; a polyline whose end lies on another joins it there, and with `cross` two polylines also join where they
+    cross), entering and leaving it at its closest points to a and b. None when a or b is farther than near_px from
+    every polyline, or the network does not join them. Returns the points between a and b."""
     import heapq
 
     nodes, adj, segs = [], [], []
@@ -451,6 +490,14 @@ def network_path(polys, a, b, near_px):
             edge(n, i)
             edge(n, j)
             edge(e, n, d)
+    if cross:
+        for x, (i, j, k) in enumerate(segs):
+            for i2, j2, k2 in segs[x + 1 :]:
+                c = k2 != k and _crossing(nodes[i], nodes[j], nodes[i2], nodes[j2])
+                if c:
+                    n = node(c)
+                    for m in (i, j, i2, j2):
+                        edge(n, m)
     start, goal = node(a), node(b)
     for q, s in ((a, start), (b, goal)):
         hits = attach(q, near_px)
@@ -591,7 +638,9 @@ class Importer:
         polys = [[to_px(x, y) for x, y in piece] for piece in self.main.get(floor, [])]
         polys += [[to_px(x, y) for x, y in s["points"]] for s in self.sides if s["floor"] == floor]
         if polys:
-            sub = network_path(polys, pa, pb, near)
+            # Joined where they cross only when their ends do not join the stops (its route leaves the floor and
+            # comes back elsewhere on it).
+            sub = network_path(polys, pa, pb, near) or network_path(polys, pa, pb, near, cross=True)
             if not sub:
                 return None
             raw = [pa] + sub + [pb]
@@ -751,11 +800,6 @@ def main(argv=None):
         print(s)
 
     fdr = load_fdr(args.fdr)
-    licence = (
-        (args.fdr / "LICENSE").read_text(encoding="utf-8", errors="replace") if (args.fdr / "LICENSE").exists() else ""
-    )
-    if "MIT License" not in licence:
-        raise SystemExit("its LICENSE is not the MIT licence any more: check it before importing")
     casc = rp.Casc(args.game)
     fdj, openmap = rp.fdj_maps(args.game), rp.openmap_maps(args.game)
     plans, instances = rp.load_repo()
