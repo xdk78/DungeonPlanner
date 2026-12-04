@@ -54,18 +54,21 @@ with the other checks that need the game (`tools/walk_grids.py`, `tools/minimap_
 `route_paths.py` and `minimap_art.py` pin their Python dependencies to the versions the shipped files were last checked
 with (a newer filter or resampling can move a bend), as `walk_grids.py` does; raise a pin only together with a full
 `--check` run. When one reports a change, find which input moved before regenerating, and name in the pull request the provider
-versions the files were computed with. Last full run: 2026-12-04, with ForeverDungeonJournal 3.0.1, OpenMap v0.8.16
-and Forever Dungeon Routes 1.5.6 installed, and `import_routes.py` run on its clone at tag `v1.5.6` (commit
-`8ce7b6b175f4cb69e333b12ef604b7faa284291b`, the same `Data/` as the installed copy). ForeverDungeonJournal 3.0.1 added
-boss pins to Blackmaw Hold: its alignment label changed (`none` to `pins` or `same`) here and in
-`Data/MinimapArtData.lua`, with no bend, move or transform changed. The imported routes moved from Forever Dungeon
-Routes 1.2.4 to 1.5.6 ("Imported" below); with its estimated bosses at the new places, Krol'dok Stronghold's label
-changed from `pins` to `same`, again with no transform changed. Its 1.5.2 draws Upper Blackrock Spire's first two levels (its floors
-1002295 and 1002296) without the game's map art, which it says shows the lower part there; their rooms and routes keep
-that art's frame (the same world rectangle as the game's floors 254 and 255), so `import_routes.py` (and
-`tools/subzone_anchors.py` through it) matches them by that art's tiles (`ART_OF`). Previous full run: 2026-11-22
-(ForeverDungeonJournal 2.1.3, OpenMap v0.8.13, Forever Dungeon Routes 1.3.8), which changed only the alignment label of
-Alcaz Prison and Shaper's Terrace.
+versions the files were computed with.
+
+Last full run: 2026-12-04, with ForeverDungeonJournal 3.0.1, OpenMap v0.8.16 and Forever Dungeon Routes 1.5.6
+installed, and `import_routes.py` run on its clone at tag `v1.5.6` (commit `8ce7b6b175f4cb69e333b12ef604b7faa284291b`,
+the same `Data/` as the installed copy).
+
+- ForeverDungeonJournal 3.0.1 added boss pins to Blackmaw Hold: its alignment label changed (`none` to `pins` or
+  `same`) here and in `Data/MinimapArtData.lua`; no bend, move or transform changed.
+- The imported routes moved from Forever Dungeon Routes 1.2.4 to 1.5.6 ("Imported" below). With its estimated bosses at
+  the new places, Krol'dok Stronghold's label changed from `pins` to `same`; no transform changed.
+- Upper Blackrock Spire's first two levels have no map art in Forever Dungeon Routes since its 1.5.2; how they are still
+  matched is in docs/DATA-SOURCES.md ("Imported routes").
+
+Previous full run: 2026-11-22 (ForeverDungeonJournal 2.1.3, OpenMap v0.8.13, Forever Dungeon Routes 1.3.8): only the
+alignment label of Alcaz Prison and Shaper's Terrace changed.
 
 ## File format (schema 1)
 
@@ -103,7 +106,8 @@ both tools).
 files of the plans whose route it imports (41: the classic dungeons except Scholomance, the 7 raids and the 9 new
 Forever dungeons; docs/DATA-SOURCES.md has the licence check and the provenance of its classic routes), and legs marked `"import": "fdr"` with its path between our stops. It runs
 `route_paths.py`'s pipeline itself, so the legs its route does not cover are computed in the same run, and it runs
-`gen_plans.lua` and `gen_spawns.lua` at the end.
+`gen_plans.lua` and `gen_spawns.lua` at the end. Its versions after 1.5.6 are under the GPL: the tool (and the others
+that read Forever Dungeon Routes) stops unless the TOC says MIT and the version is 1.5.6 or older.
 
 ```sh
 uv run --script tools/import_routes.py --fdr <clone of ForeverDungeonRoutes> --game "<World of Warcraft>/_forever_" --work <scratch folder>

@@ -193,9 +193,9 @@ with "Route: Forever Dungeon Routes (MIT), by Checkov23.", and each routes file 
 **Versions after 1.5.6 are not under the MIT licence.** From 1.6.0 (in beta on 2026-12-04) Forever Dungeon Routes is
 under the GNU GPL, version 3 or later; its README says that versions up to 1.5.6 were released under the MIT licence and
 keep it. Nothing from a later version may be imported or read into this repository: `tools/import_routes.py`,
-`tools/subzone_anchors.py` and `tools/minimap_art.py` stop when its TOC does not say `X-License: MIT` (and the import
-also when the clone's `LICENSE` is not the MIT licence). Run the import on a clone checked out at tag `v1.5.6`, and the
-other two with 1.5.6 installed in the game.
+`tools/subzone_anchors.py` and `tools/minimap_art.py` stop unless its TOC says `X-License: MIT` and its version is
+1.5.6 or older, and, where its `LICENSE` file is present, unless that file is the MIT licence. Run the import on a
+clone checked out at tag `v1.5.6`, and the other two with 1.5.6 installed in the game.
 
 ### Licence check (2026-11-16, version 1.2.4; checked again 2026-12-04, version 1.5.6)
 
@@ -220,9 +220,11 @@ What the import does (`tools/import_routes.py`, run on a local clone; nothing of
 - Floors: classic floors are the game's dungeon map tiles in both addons, matched by the file ID of each floor's first
   tile (read from the game's local storage); Forever floors by name, after checking that its picture is the same as the
   one our plan is drawn on (correlation >= 0.9: all 16 of its pictures are the Dungeon Journal's, same crop), through
-  the same alignment the map adapters use (`Providers.Align`). Its two Upper Blackrock Spire floors that have no map art
-  since its 1.5.2 (1002295, 1002296) are matched by the art whose frame their coordinates keep (the game's floors 254
-  and 255, the same world rectangle).
+  the same alignment the map adapters use (`Providers.Align`). Upper Blackrock Spire: since its 1.5.2 it draws the first
+  two levels (its floors 1002295 and 1002296) without the game's map art, which it says shows the lower part there, and
+  their floors lost the tiles we match by. Their IDs, room boxes and route coordinates did not change and keep that
+  art's frame (the same world rectangle as the game's floors 254 and 255), so `tools/import_routes.py` (`ART_OF`), and
+  `tools/subzone_anchors.py` through it, match them by those floors' tiles while the world rectangles agree.
 - Stops: matched to our steps by name (also the name the game uses that its note gives, "Called Magmatus in the game")
   or nearness. Our measured positions stay; estimated or unplaced ones take its position ("fill"). Its stops our research
   lacks become added steps when they lie on its paths ("add"; rares off its paths are left out). Our step order, pulls

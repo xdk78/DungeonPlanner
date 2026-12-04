@@ -95,11 +95,26 @@ io.write(enc({ dungeons = DR.Dungeons, floors = DR.Floors, routes = DR.DefaultRo
 """
 
 
-def load_fdr(root: Path):
-    # Versions after 1.5.6 are under the GPL (docs/DATA-SOURCES.md): nothing of them may be read into this repository.
+LAST_MIT = (1, 5, 6)  # its versions after this one are under the GPL (docs/DATA-SOURCES.md)
+
+
+def check_licence(root: Path):
+    """Stop unless the Forever Dungeon Routes at root (a clone, or the game's AddOns folder) is an MIT version."""
     toc = (root / "ForeverDungeonRoutes" / "ForeverDungeonRoutes.toc").read_text(encoding="utf-8", errors="replace")
     if not re.search(r"^## X-License:\s*MIT\s*$", toc, re.MULTILINE):
-        raise SystemExit(f"{root}: this Forever Dungeon Routes is not under the MIT licence; use version 1.5.6")
+        raise SystemExit(f"{root}: its TOC does not say X-License: MIT; use Forever Dungeon Routes 1.5.6")
+    m = re.search(r"^## Version:\s*v?(\d+)\.(\d+)\.(\d+)", toc, re.MULTILINE)
+    if not m or tuple(map(int, m.groups())) > LAST_MIT:
+        raise SystemExit(f"{root}: its TOC version is not 1.5.6 or older (later versions are GPL); use 1.5.6")
+    for path in (root / "LICENSE", root / "ForeverDungeonRoutes" / "LICENSE.txt"):
+        if path.exists():
+            text = path.read_text(encoding="utf-8", errors="replace")
+            if "Permission is hereby granted, free of charge" not in text or "GNU GENERAL PUBLIC LICENSE" in text:
+                raise SystemExit(f"{path}: not the MIT licence; use Forever Dungeon Routes 1.5.6")
+
+
+def load_fdr(root: Path):
+    check_licence(root)
     out = subprocess.run(
         ["lua", "-", str(root)], input=LUA_DUMP, capture_output=True, text=True, encoding="utf-8", check=True
     ).stdout
@@ -625,7 +640,7 @@ class Importer:
         if polys:
             # Joined where they cross only when their ends do not join the stops (its route leaves the floor and
             # comes back elsewhere on it).
-            sub =network_path(polys, pa, pb, near) or network_path(polys, pa, pb, near, cross=True)
+            sub = network_path(polys, pa, pb, near) or network_path(polys, pa, pb, near, cross=True)
             if not sub:
                 return None
             raw = [pa] + sub + [pb]
@@ -785,11 +800,6 @@ def main(argv=None):
         print(s)
 
     fdr = load_fdr(args.fdr)
-    licence = (
-        (args.fdr / "LICENSE").read_text(encoding="utf-8", errors="replace") if (args.fdr / "LICENSE").exists() else ""
-    )
-    if "MIT License" not in licence:
-        raise SystemExit("its LICENSE is not the MIT licence any more: check it before importing")
     casc = rp.Casc(args.game)
     fdj, openmap = rp.fdj_maps(args.game), rp.openmap_maps(args.game)
     plans, instances = rp.load_repo()
