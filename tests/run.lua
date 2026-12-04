@@ -7,6 +7,8 @@
 --                     on a freshly loaded addon; one name runs that file alone
 --   --reverse         the files in reverse order; --shuffle <seed> in a seeded random order. Both catch a case that
 --                     passes only because another file's cases ran first.
+--   --without <paths> load the addon without these files (comma-separated, repo-relative, forward slashes): a client
+--                     that read its file list before an update added them (docs/COMPATIBILITY.md section 7)
 
 package.path = "./tests/?.lua;" .. package.path
 math.randomseed(42)
@@ -16,7 +18,25 @@ local mock = require("wowmock")
 mock.Install()
 
 local ns = {}
-mock.LoadAddon(".", "DungeonPlanner.toc", "DungeonPlanner", ns)
+do
+	local left = {}
+	for i, a in ipairs(arg) do
+		if a == "--without" then
+			for path in assert(arg[i + 1], "--without needs paths"):gmatch("[^,]+") do
+				left["./" .. path] = true
+			end
+		end
+	end
+	local realLoadfile = loadfile
+	loadfile = function(path, ...)
+		if left[path] then
+			return function() end
+		end
+		return realLoadfile(path, ...)
+	end
+	mock.LoadAddon(".", "DungeonPlanner.toc", "DungeonPlanner", ns)
+	loadfile = realLoadfile
+end
 mock.KnowArt(ns)
 
 local T = { passed = 0, failed = 0, failures = {}, mock = mock, ns = ns }
@@ -31,6 +51,8 @@ do
 				onlyFile[#onlyFile + 1] = "test_" .. name:gsub("%.lua$", ""):gsub("^test_", "") .. ".lua"
 			end
 			i = i + 1
+		elseif a == "--without" then
+			i = i + 1 -- read before the addon loaded
 		elseif a == "--reverse" then
 			order = "reverse"
 		elseif a == "--shuffle" then
@@ -55,6 +77,19 @@ function T.ok(value, msg)
 	if not value then
 		error(msg or "expected a true value", 2)
 	end
+end
+
+-- Runs the interpreter that runs this file on `args` (a command line tail, stderr merged in). Returns its output and
+-- whether it exited with status 0 (Lua 5.1's pclose answers true or nil, later versions true, "exit", code).
+function T.runLua(args)
+	local cmd = '"' .. (arg[-1] or "lua") .. '" ' .. args .. " 2>&1"
+	if package.config:sub(1, 1) == "\\" then
+		cmd = '"' .. cmd .. '"' -- cmd.exe strips one pair of quotes around a command that has others
+	end
+	local pipe = assert(io.popen(cmd))
+	local out = pipe:read("*a")
+	local ok, _, code = pipe:close()
+	return out, ok == true and (code == nil or code == 0)
 end
 
 function T.raises(fn, msg)
@@ -147,7 +182,7 @@ local files = { "test_model.lua", "test_share.lua", "test_db.lua", "test_v2.lua"
 	"test_walk.lua", "test_walk_ui.lua", "test_gearfilter.lua", "test_routes.lua",
 	"test_provider_pins.lua", "test_scroll.lua",
 	"test_routelegs.lua", "test_routelook.lua", "test_openmap_overlay.lua", "test_identity.lua", "test_zoom.lua",
-	"test_subzones.lua", "test_rooms.lua",
+	"test_subzones.lua", "test_rooms.lua", "test_oldclient.lua",
 	"test_release_changelog.lua", "test_recorder_names.lua", "test_instance_progress.lua" }
 if onlyFile then
 	local listed = {}

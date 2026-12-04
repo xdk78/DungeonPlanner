@@ -583,6 +583,30 @@ T.case("Sync, two clients: the leader's states wait out a lockdown as one messag
 	end)
 end)
 
+T.case("Sync, two clients: a new copy of the instance sends the leader's ordinary step report, back at step 0", function()
+	boot()
+	withGroup("player", function(outgoing)
+		local plan = ns.DB.GetPlan(ns.Bundled.PREFIX .. "hall-of-thanes")
+		ns.UI.SelectPlan(plan.id, true)
+		ns.UI.FocusStep(3, { stay = true })
+		ns.RunMode.Show()
+		ns.RunSync.Act("lead")
+		local sent = drain(outgoing)
+		T.eq(sent[#sent].msg.step, 3, "leading at step 3")
+		-- The instance is reset: run mode goes back to the start, and the group is told the way every step is told.
+		mock.Advance(2)
+		ns:Fire("INSTANCE_RESET", ns.Names.Instance(plan.instance), tostring(ns.Instances.InstanceMapID(plan)))
+		mock.Advance(2)
+		sent = drain(outgoing)
+		T.eq(#sent, 1, "one message")
+		T.eq(sent[1].msg.type, "run", "the ordinary run state (R)")
+		T.eq(sent[1].msg.step, 0, "back at the start")
+		T.eq(sent[1].msg.plan, plan.id)
+		T.eq(sent[1].channel, ns.Comm.GroupChannel(), "to the group")
+		T.eq(ns.RunSync.state.mode, "leading", "still leading")
+	end)
+end)
+
 T.case("Sync: saved data moves to schema 5 with the link store; data from a newer schema stays read-only", function()
 	local DB = ns.DB
 	-- The 4 -> 5 step itself starts the store.

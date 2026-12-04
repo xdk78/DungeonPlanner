@@ -7,10 +7,10 @@
 --   * Bosses already dead when the player enters or joins: the instance's lock (GetInstanceLockTimeRemaining and
 --     ...Encounter) lists its bosses by name and whether each is killed. They are matched to the plans' bosses by plain
 --     name, never guessed, and marked killed in this run as "found dead" (Progress.MarkDeadOnJoin), not as the
---     player's kills.
+--     player's kills. The lock never ends a run: a boss it called dead that starts only drops the lock's marks.
 --   * A reset: the system message INSTANCE_RESET_SUCCESS ("%s has been reset.") names the instance. A boss that starts
---     (ENCOUNTER_START) though this run has it dead also means a new copy of the instance. Both end the run, and
---     INSTANCE_RESET tells the recorder and run mode.
+--     (ENCOUNTER_START) though the game reported its kill in this run also means a new copy of the instance. Both end
+--     the run, and INSTANCE_RESET tells the recorder and run mode.
 -- Neither listens while idle: the lock events are registered only inside the instance of a run, the system message
 -- only while a run exists.
 
@@ -143,12 +143,11 @@ end
 
 local lastRequest
 
--- Is the boss dead in this run by something the game said (a kill it reported, or the lock), and not just marked by
--- hand? A kill the player made only just now does not count: a late or repeated event is not a new copy.
+-- Is the boss dead in this run by a kill the game reported, and not just marked by hand? A kill made only just now
+-- does not count: a late or repeated event is not a new copy.
 local function provenDead(encounterID)
 	local at = Progress.KilledAt(store(), encounterID)
-	return at ~= nil and not Progress.MarkedByHand(store(), encounterID)
-		and (Progress.WasDeadOnJoin(store(), encounterID) or ns.Now() - at >= Tracker.NEW_COPY_GRACE)
+	return at ~= nil and not Progress.MarkedByHand(store(), encounterID) and ns.Now() - at >= Tracker.NEW_COPY_GRACE
 end
 
 -- Mark the bosses the lock says are dead in this run. `request` first asks the game for fresh lock data (its answer,
@@ -220,9 +219,10 @@ function Tracker.OnInstanceReset(name)
 	return true
 end
 
--- A boss starts that this run has dead: a new copy, unless the kill is the player's own and only just happened. A
+-- A boss starts that this run has dead from a kill the game reported: a new copy, unless the kill only just happened. A
 -- wiped boss is not dead, so a retry never gets here. A boss marked dead by hand that starts is alive: only that mark
--- goes, never the run.
+-- goes, never the run. A boss only the lock called dead that starts shows the lock described another copy: its marks
+-- go, never the run, because a wrong reading must not split a valid run.
 function Tracker.OnEncounterStart(encounterID)
 	encounterID = Util.Plain(encounterID)
 	local run = enabled() and store().run
@@ -230,6 +230,11 @@ function Tracker.OnEncounterStart(encounterID)
 		return false
 	end
 	if Progress.DropMark(store(), encounterID) then
+		ns:Fire("PROGRESS_CHANGED")
+		return false
+	end
+	if Progress.WasDeadOnJoin(store(), encounterID) then
+		Progress.DropLockMarks(store())
 		ns:Fire("PROGRESS_CHANGED")
 		return false
 	end
@@ -323,6 +328,25 @@ end
 
 Tracker.sources = {}
 
+-- A zone event, or tracking turned on: start or resume the run of the instance the player is in and read its lock.
+function Tracker.OnZone()
+	if enabled() then
+		onZone()
+		Tracker.ReadDeadBosses(true)
+	end
+end
+
+-- Setting "Track boss kills and runs". Off stops listening at once (the lock's and encounter events, the reset
+-- message); on starts the run and reads the lock without waiting for the next zone event.
+function Tracker.SetEnabled(on)
+	ns.db.settings.tracker.enabled = on and true or false
+	if enabled() then
+		Tracker.OnZone()
+	else
+		syncSources()
+	end
+end
+
 function Tracker.Init()
 	ns:RegisterEvent("ENCOUNTER_END", function(_, encounterID, encounterName, difficultyID, _, success)
 		if Util.Plain(success) == 1 then
@@ -332,14 +356,8 @@ function Tracker.Init()
 	ns:RegisterEvent("BOSS_KILL", function(_, encounterID, encounterName)
 		Tracker.RecordKill(encounterID, encounterName, nil, "BOSS_KILL")
 	end)
-	local function zone()
-		if enabled() then
-			onZone()
-			Tracker.ReadDeadBosses(true)
-		end
-	end
-	ns:RegisterEvent("PLAYER_ENTERING_WORLD", zone)
-	ns:RegisterEvent("ZONE_CHANGED_NEW_AREA", zone)
+	ns:RegisterEvent("PLAYER_ENTERING_WORLD", Tracker.OnZone)
+	ns:RegisterEvent("ZONE_CHANGED_NEW_AREA", Tracker.OnZone)
 	Tracker.sources.dbm = hookDBM() and true or false
 	Tracker.sources.bigwigs = hookBigWigs() and true or false
 end

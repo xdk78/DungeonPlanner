@@ -120,7 +120,7 @@ function MapGroup.Install(view)
 			local cx, cy = a.px(room.x, room.y), a.py(room.y, room.x)
 			local mine = here ~= nil and math.abs(here.x - cx) < 0.5 and math.abs(here.y - cy) < 0.5
 			local ring = ns.MapLayout.Ring(#room.members, DOT + 2, mine and here.r or 0)
-			local spot = { members = room.members, dots = {}, mine = mine }
+			local spot = { key = room.key, members = room.members, dots = {}, mine = mine }
 			for i, m in ipairs(room.members) do
 				if n >= MapGroup.MAX then
 					break

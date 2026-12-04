@@ -422,7 +422,7 @@ local function options()
 							return get({ "tracker", "enabled" })
 						end,
 						set = function(_, v)
-							set({ "tracker", "enabled" }, v)
+							ns.Tracker.SetEnabled(v)
 						end,
 					},
 					announce = {

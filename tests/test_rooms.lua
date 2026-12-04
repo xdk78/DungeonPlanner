@@ -389,6 +389,73 @@ T.case("Rooms, in game: sent on a zone change through Comm, coalesced, held in a
 	end)
 end)
 
+T.case("Rooms, idle: solo outdoors the sub-zone events are not listened to and no game call is made", function()
+	boot()
+	T.quietComm()
+	local calls = { step = 0, locked = 0, members = 0, where = 0 }
+	local saved = { step = Rooms.Step, locked = ns.Comm.IsLockedDown, members = ns.Comm.GroupMembers,
+		where = ns.GroupRooms.Where, info = _G.GetInstanceInfo, sub = mock.subzone }
+	local function watch(owner, name, key)
+		local fn = owner[name]
+		owner[name] = function(...)
+			calls[key] = calls[key] + 1
+			return fn(...)
+		end
+	end
+	local function zoneHandlers()
+		return #(ns.EventTable().ZONE_CHANGED or {}) + #(ns.EventTable().ZONE_CHANGED_INDOORS or {})
+			+ #(ns.EventTable().ZONE_CHANGED_NEW_AREA or {})
+	end
+	local function total()
+		return calls.step + calls.locked + calls.members + calls.where
+	end
+	local ok, err = pcall(function()
+		inRuins(nil)
+		mock.FireEvent("GROUP_ROSTER_UPDATE")
+		local solo = zoneHandlers()
+		watch(Rooms, "Step", "step")
+		watch(ns.Comm, "IsLockedDown", "locked")
+		watch(ns.Comm, "GroupMembers", "members")
+		watch(ns.GroupRooms, "Where", "where")
+		for _ = 1, 3 do
+			for _, event in ipairs({ "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD",
+				"GROUP_ROSTER_UPDATE" }) do
+				mock.FireEvent(event)
+			end
+		end
+		T.eq(total(), 0, "solo outdoors: nothing stepped, no lock, roster or sub-zone read")
+		-- Joining a group listens to the sub-zone events; outdoors, with no room known, the roster is not read.
+		mock.inGroup = true
+		mock.units = { party1 = { name = "Ann", cls = "PRIEST" } }
+		mock.FireEvent("GROUP_ROSTER_UPDATE")
+		T.eq(zoneHandlers(), solo + 3, "in a group: the sub-zone events")
+		local steps = calls.step
+		mock.FireEvent("ZONE_CHANGED")
+		T.eq(calls.step - steps, 1, "one step for the player's own place")
+		T.eq(calls.members, 0, "no members' rooms known: no roster read")
+		-- A member's room is known: the roster is checked on every change.
+		ns.GroupRooms.Step({ type = "heard", from = "Ann", iid = RUINS.iid, area = "a" .. RUINS[1].a })
+		mock.FireEvent("ZONE_CHANGED")
+		T.eq(calls.members, 1)
+		-- Leaving the group: one last step to forget, then idle again.
+		mock.inGroup, mock.units = false, {}
+		mock.FireEvent("GROUP_ROSTER_UPDATE")
+		T.eq(zoneHandlers(), solo, "solo again: the sub-zone events are not listened to")
+		T.eq(next(ns.GroupRooms.state.members), nil)
+		local before = total()
+		mock.FireEvent("GROUP_ROSTER_UPDATE")
+		mock.FireEvent("PLAYER_ENTERING_WORLD")
+		T.eq(total(), before, "nothing to forget: idle")
+	end)
+	Rooms.Step, ns.Comm.IsLockedDown, ns.Comm.GroupMembers, ns.GroupRooms.Where = saved.step, saved.locked,
+		saved.members, saved.where
+	_G.GetInstanceInfo, mock.subzone = saved.info, saved.sub
+	mock.inGroup, mock.units = false, {}
+	mock.FireEvent("GROUP_ROSTER_UPDATE")
+	ns.GroupRooms.state = Rooms.New()
+	assert(ok, err)
+end)
+
 T.case("Rooms, two clients: rooms both ways through Comm; outsiders, whispers and junk ignored; leaving clears", function()
 	boot()
 	withGroup(function(outgoing)
@@ -660,9 +727,46 @@ T.case("Rooms on the map: several in a room spread, the player's room around the
 		T.eq(view:GroupWithMe(), "Cid")
 		-- The tooltip, from the map's hover update: over a dot it names that room's members.
 		view:HereHover(d1.x, d1.y)
-		T.eq(view.hereTip, two, "a dot's room")
-		view:HereHover(at.x, at.y)
-		T.eq(view.hereTip, at, "the marker's own tooltip inside it")
+		T.eq(view.hereTip, "room:" .. two.key .. "|Ann,Bob", "a dot's room, with its members")
+		-- A redraw makes new spot tables; the pointer still on the dot keeps its tooltip (no rebuild).
+		local tip, builds = ns.Widgets.Tip(), 0
+		local setOwner = tip.SetOwner
+		tip.SetOwner = function(...)
+			builds = builds + 1
+			return setOwner(...)
+		end
+		view:DrawContent()
+		local again
+		for _, spot in ipairs(view.groupAt) do
+			again = again or (spot.key == two.key and spot)
+		end
+		T.ok(again and again ~= two, "the redraw made new spots")
+		view:HereHover(again.dots[1].x, again.dots[1].y)
+		T.eq(builds, 0, "a redraw while hovering does not show the tooltip again")
+		T.eq(view.hereTip, "room:" .. two.key .. "|Ann,Bob")
+		view:HereHover(view.hereAt.x, view.hereAt.y)
+		T.eq(builds, 1, "another thing under the pointer does")
+		T.eq(view.hereTip, "here:" .. view.hereAt.name .. "|Cid", "the marker's own tooltip inside it, with who is with you")
+		-- Who is in the room changes under a resting pointer: the tooltip shows the new list.
+		for _, spot in ipairs(view.groupAt) do
+			if spot.mine then
+				spot.members[1].name = "Cida"
+			end
+		end
+		view:HereHover(view.hereAt.x, view.hereAt.y)
+		T.eq(builds, 2, "the marker's tooltip follows who is with you")
+		view:HereHover(view.hereAt.x, view.hereAt.y)
+		T.eq(builds, 2, "and rests again")
+		view:HereHover(again.dots[1].x, again.dots[1].y)
+		T.eq(builds, 3)
+		for _, spot in ipairs(view.groupAt) do
+			if spot.key == two.key then
+				spot.members[2].name = "Bobby"
+			end
+		end
+		view:HereHover(again.dots[1].x, again.dots[1].y)
+		T.eq(builds, 4, "a room's tooltip follows its members")
+		tip.SetOwner = setOwner
 		view:HereHover(nil)
 		local lines = {}
 		local tt = { SetText = function(_, text)

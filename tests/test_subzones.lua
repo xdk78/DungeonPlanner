@@ -335,6 +335,20 @@ T.case("Subzones: the map's marker, its events only while the map shows, a zone 
 		end
 		view:HereHover(at.x, at.y)
 		T.ok(tt:IsShown() and owner == view and view.hereTip, "tooltip inside the marker")
+		-- A redraw makes a new marker table; the pointer still inside it keeps the tooltip as it is (no rebuild).
+		local shown = 0
+		local build = tt.SetOwner
+		tt.SetOwner = function(...)
+			shown = shown + 1
+			return build(...)
+		end
+		view:DrawContent()
+		T.ok(view.hereAt ~= at, "the redraw made a new marker table")
+		view:HereHover(view.hereAt.x, view.hereAt.y)
+		tt.SetOwner = build
+		T.eq(shown, 0, "a redraw while hovering does not show the tooltip again")
+		T.ok(tt:IsShown() and view.hereTip, "and it stays")
+		at = view.hereAt
 		view:HereHover(at.x + at.r * 2, at.y)
 		T.ok(not view.hereTip and not tt:IsShown(), "gone outside it")
 		view.routeTip = true
@@ -489,8 +503,6 @@ T.case("Subzones: the generator checks its files, applies the hand fixes and is 
 	T.eq(#G.Collisions(G.Anchors(twins), "x.json"), 1, "deDE shared, other anchors")
 	twins.areas[2].at = { { floor = 1, x = 0.1, y = 0.1 } }
 	T.eq(#G.Collisions(G.Anchors(twins), "x.json"), 0, "the same anchors")
-	local p = assert(io.popen("lua tools/gen_subzones.lua --check 2>&1"))
-	local out = p:read("*a")
-	p:close()
-	T.ok(out:find("up to date", 1, true), "Data/SubzoneData.lua matches data-src/subzones: " .. out)
+	local out, exited = T.runLua("tools/gen_subzones.lua --check")
+	T.ok(exited and out:find("up to date", 1, true), "Data/SubzoneData.lua matches data-src/subzones: " .. out)
 end)
