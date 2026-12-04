@@ -25,9 +25,9 @@ end
 -- Newest first by the entry's version; each entry is a function so the text follows the language chosen at runtime.
 -- items = { { heading, text, settingsGroup? } } (the card's Open Settings button goes to the first group named)
 local ENTRIES = {
-	["0.2.3"] = function()
+	["0.3.0"] = function()
 		return {
-			title = L["What's new in 0.2.3"],
+			title = L["What's new in 0.3.0"],
 			items = {
 				{ L["Names of enemies you fought"],
 					L["A recorded pull names the enemies you fought, read from the game's kill messages and your casts where nameplates hide their names."] },
