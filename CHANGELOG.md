@@ -5,17 +5,27 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
+Upgrade notes, known limitations and the in-game test checklist: `docs/RELEASE-NOTES-0.3.0.md`.
+
+**Restart the game after updating** (a `/reload` is not enough): this version adds six files that WoW loads only when
+the client starts. Until then the "You are here" marker and the group's dots on the map are missing, and `/dp debug`
+says to restart.
+
 ### Added
-- **Bosses already dead when you join, and instance resets**: when you enter an instance, or join a group in one, the
+- **Bosses already dead when you join, and instance resets**: when you enter an instance (or the game updates its
+  lock, for example after you join a group inside), the
   bosses the game's instance lock lists as dead count as killed in the run: the Bosses and Progress sections say "killed
   before you joined", and run mode moves past their steps (not while following a leader). A boss is matched to the
   plan's by its name as the game gives it, and only when that name belongs to exactly one boss; otherwise nothing is
-  marked. When the game says an instance was reset ("... has been reset"), or a boss starts that your run has dead for
-  more than half a minute, the run's kills are cleared, run mode goes back to the first step and the recorder starts a
-  new run. A boss you marked by hand with the "Boss killed" key that then starts only loses its mark. Resets are
-  recognised while tracking is on in the settings (it is by default). A group follows the leader's step, so a reset
-  needs no message of its own. The game's answers are not verified on Forever yet: `/dp scan` inside an instance
-  records them.
+  marked. When the game says an instance was reset ("... has been reset"), or a boss starts that the game reported
+  killed in your run more than half a minute ago, the run's kills are cleared, run mode goes back to the first step and
+  the recorder starts a new run. Two cases keep the run: a boss you marked by hand with the "Mark the next boss killed"
+  key loses only that mark when it starts, and a boss that only the instance lock called dead, when it starts, takes
+  back the marks the lock gave. Resets are recognised while "Track boss kills and runs" is on in the settings (it is by
+  default). A group follows the leader's step, so a reset needs no message of its own. The game's answers are not
+  verified on Forever yet.
 - **Enemies your group killed, per pull**: with "Record my runs" on, the Runs section shows "12 killed" for a pull and
   for the whole run, counted from the game's group kill event. It is a count of its own, apart from the enemies the
   nameplates saw at once.
@@ -27,15 +37,23 @@ follow [Semantic Versioning](https://semver.org/).
 - **You are here, roughly**: inside a dungeon, the map and run mode's mini map ring the area the game says you are in
   ("You are here (approx.)"; its tooltip names the area). The game gives addons no position inside dungeons, only the
   area's name, so the ring sits in the middle of that area, on the floor the area is on. It covers 30 recommended
-  plans, among them Hall of Thanes, Ruins of Lordaeron and Blackmaw Hold (data-src/subzones/README.md lists them). Turn
-  it off with "Show where you are on dungeon maps (approx.)" in the settings. New files: restart the game after
-  updating.
-- **Your group, room by room**: inside a dungeon, the map and run mode's mini map show group members who also use
-  Dungeon Planner as small dots in their class colour, with their initial, in the area the game says each of them is
-  in. Several in one area sit around its middle; those in your own area sit on the edge of your marker. Hover a dot to
-  see who is there. Each member's addon tells the group only the area's ID, a few seconds after a change, and only
-  inside a dungeon. "Share my room with my group" (Sharing) and "Show where your group is on dungeon maps (approx.)"
-  turn either side off. Older versions ignore the new message. New files: restart the game after updating.
+  plans (dungeons and raids), among them Hall of Thanes, Ruins of Lordaeron and Blackmaw Hold. Turn it off with "Show where you are on
+  dungeon maps (approx.)" in the settings.
+- **Your group, room by room**: inside a dungeon or raid the marker covers, when you are in a group (party, raid or
+  group finder), the map and run mode's mini map show group members who also use Dungeon Planner as small dots in their class colour, with their initial, in the
+  area the game says each of them is in. Several in one area sit around its middle; those in your own area sit on the
+  edge of your marker. Hover a dot to see who is there. Your Dungeon Planner tells the group two IDs, the instance and
+  the area, never a name. A change goes out at once (at most one message every few seconds, held during a boss fight
+  and sent after it), a member who stays put repeats it every minute, and a last message goes out when you leave the
+  instance. When you enter, your addon also asks the group where they are; that question goes out even when sharing is
+  off (it then says you are nowhere). Nothing is sent outside a group or outside those instances. "Share my room with my
+  group" (Sharing) stops sending your room (the one question on entering still goes out); "Show where your group is on
+  dungeon maps (approx.)" hides the dots. Older versions ignore the new message.
+- **`/dp scan` and `/dp debug` report more**: `/dp scan` now also records what the game says is restricted (its
+  secrets functions, the addon restriction state, the distance to a party member) and, when run inside an instance,
+  what the instance lock says about its bosses. `/dp debug` lists whether your client has the kill message texts, the
+  instance lock functions, the reset message, the area and sub-zone functions and the events the new features listen
+  to. Please attach their output to bug reports.
 
 ### Changed
 - **Routes updated from Forever Dungeon Routes 1.5.6**: the 41 recommended plans whose routes come from Forever
@@ -44,6 +62,11 @@ follow [Semantic Versioning](https://semver.org/).
   its change in WoW: Forever, Maraudon, and The Drowned City, whose route stays on land. Some estimated boss positions
   moved to its places, and a few stops were added (Lord Hel'nurath in Dire Maul: West, optional). The order of the steps
   is still the plan's own.
+
+### Fixed
+- **"Track boss kills and runs" takes effect at once**: turning it off in the settings now stops the game's
+  instance lock, boss start and reset messages from being listened to, and turning it on starts the run and reads the
+  lock without waiting for the next zone change. Before, the setting was saved but the listening did not follow.
 
 ## [0.2.2] - 2026-11-23
 
