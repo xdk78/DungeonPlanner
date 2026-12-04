@@ -1,6 +1,6 @@
 # Dungeon Planner 0.3.0
 
-The third version of Dungeon Planner for **World of Warcraft: Forever**: a "You are here" marker inside dungeons, your
+A feature release of Dungeon Planner for **World of Warcraft: Forever**: a "You are here" marker inside dungeons, your
 group's dots on the map room by room, bosses already dead when you join a run, instance resets, the enemies you fought
 named in recorded runs, and updated routes. The full list of changes is in [CHANGELOG.md](../CHANGELOG.md).
 
@@ -8,14 +8,15 @@ named in recorded runs, and updated routes. The full list of changes is in [CHAN
 
 - **You are here, roughly.** Inside a dungeon, the map and run mode's mini map ring the area the game says you are in;
   the tooltip names it. The game gives addons no position there, only an area's name, so the ring sits in the middle of
-  the area, on the floor it belongs to. It covers 30 recommended plans, among them Hall of Thanes, Ruins of Lordaeron
+  the area, on the floor it belongs to. It covers 30 recommended plans (dungeons and raids), among them Hall of Thanes, Ruins of Lordaeron
   and Blackmaw Hold. "Show where you are on dungeon maps (approx.)" in the settings turns it off.
-- **Your group, room by room.** In a party or a raid inside such a dungeon, members who also use Dungeon Planner show as
-  dots in their class colour in the area they are in. Each addon sends the group two IDs (the instance and the area),
-  at once when they change, again every minute while you stay, and once when you leave. "Share my room with my group"
-  and "Show where your group is on dungeon maps (approx.)" turn either side off. Older versions ignore the message.
-- **Bosses already dead, and resets.** On entering an instance, or joining a group in one, the bosses the game's
-  instance lock lists as dead count as killed ("killed before you joined"), and run mode moves past their steps. When
+- **Your group, room by room.** In a group (party, raid or group finder) inside such a dungeon or raid, members who also use
+  Dungeon Planner show as dots in their class colour in the area they are in. Each addon sends the group two IDs (the
+  instance and the area), at once when they change, again every minute while you stay, and once when you leave.
+  "Share my room with my group" stops sending your room (the one question on entering still goes out); "Show where
+  your group is on dungeon maps (approx.)" hides the dots. Older versions ignore the message.
+- **Bosses already dead, and resets.** On entering an instance (or when the game updates its lock, for example after you join
+  a group inside), the bosses the game's instance lock lists as dead count as killed ("killed before you joined"), and run mode moves past their steps. When
   the instance is reset, or a boss the game reported killed more than half a minute ago starts again, the run's kills
   clear, run mode goes back to the first step and a new run is recorded.
 - **Enemies you fought, and your group's kills.** A recorded pull can name the enemies you fought (from the game's kill
@@ -35,7 +36,8 @@ named in recorded runs, and updated routes. The full list of changes is in [CHAN
   nothing errors, and `/dp debug` lists the missing files with "restart the game after updating".
 - **Your data carries over.** The saved data stays at schema 6; nothing is migrated.
 - **Going back to 0.2.2** keeps your plans and runs: the saved data has the same schema, and 0.2.2 does not use the new
-  settings or what 0.3.0 added to recorded runs (kill counts, enemy names).
+  settings or what 0.3.0 added to recorded runs (kill counts, enemy names). A boss that 0.3.0 found dead by the
+  instance lock stays marked killed in 0.2.2's run.
 - **Sharing between 0.2.x and 0.3.0 works**: the in-game protocol (2) and export strings (`!DP2!`) are unchanged. The
   new room message is ignored by older versions, which show no dots for members who send it.
 
@@ -72,9 +74,11 @@ Out of combat unless the step says otherwise. Each line: what to do, then what t
    with my group" off on one side: the other drops that dot.
 4. **Group rooms, quiet.** Outside a group and outside an instance, `/dp debug`'s addon message line counts no new
    messages. In a boss fight the rooms are held and sent after it. A group member on 0.2.2 sees no error.
-5. **Bosses already dead.** Kill a boss, leave, and enter again (or join a group that has killed some), then `/dp scan`
-   inside: do the lock answers show plain boss names and killed flags? The Bosses and Progress sections say "killed
-   before you joined" for exactly those bosses, and run mode's step moves past them (not while following a leader).
+5. **Bosses already dead.** Kill a boss, leave, and enter again, then `/dp scan` inside: do the lock answers show
+   plain boss names and killed flags? The Bosses and Progress sections say "killed before you joined" for exactly those
+   bosses, and run mode's step moves past them (not while following a leader). Then join a group inside an instance
+   that has killed some bosses: the marks appear once the game updates its lock (they may need a moment, or a zone
+   change).
 6. **Reset.** Reset the instance: the Progress kills clear, run mode shows "Start" again and a new run is recorded.
    Wipe and pull the same boss again: nothing clears. Kill a boss, reset, pull it again: a new run starts.
 7. **Hand mark and lock mark.** Mark a boss with the "Mark the next boss killed" key and pull it: only its mark goes.

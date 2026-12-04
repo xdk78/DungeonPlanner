@@ -14,7 +14,8 @@ the client starts. Until then the "You are here" marker and the group's dots on 
 says to restart.
 
 ### Added
-- **Bosses already dead when you join, and instance resets**: when you enter an instance, or join a group in one, the
+- **Bosses already dead when you join, and instance resets**: when you enter an instance (or the game updates its
+  lock, for example after you join a group inside), the
   bosses the game's instance lock lists as dead count as killed in the run: the Bosses and Progress sections say "killed
   before you joined", and run mode moves past their steps (not while following a leader). A boss is matched to the
   plan's by its name as the game gives it, and only when that name belongs to exactly one boss; otherwise nothing is
@@ -36,18 +37,18 @@ says to restart.
 - **You are here, roughly**: inside a dungeon, the map and run mode's mini map ring the area the game says you are in
   ("You are here (approx.)"; its tooltip names the area). The game gives addons no position inside dungeons, only the
   area's name, so the ring sits in the middle of that area, on the floor the area is on. It covers 30 recommended
-  plans, among them Hall of Thanes, Ruins of Lordaeron and Blackmaw Hold. Turn it off with "Show where you are on
+  plans (dungeons and raids), among them Hall of Thanes, Ruins of Lordaeron and Blackmaw Hold. Turn it off with "Show where you are on
   dungeon maps (approx.)" in the settings.
-- **Your group, room by room**: inside a dungeon the marker covers, in a party or a raid, the map and run mode's mini
-  map show group members who also use Dungeon Planner as small dots in their class colour, with their initial, in the
+- **Your group, room by room**: inside a dungeon or raid the marker covers, when you are in a group (party, raid or
+  group finder), the map and run mode's mini map show group members who also use Dungeon Planner as small dots in their class colour, with their initial, in the
   area the game says each of them is in. Several in one area sit around its middle; those in your own area sit on the
   edge of your marker. Hover a dot to see who is there. Your Dungeon Planner tells the group two IDs, the instance and
   the area, never a name. A change goes out at once (at most one message every few seconds, held during a boss fight
   and sent after it), a member who stays put repeats it every minute, and a last message goes out when you leave the
   instance. When you enter, your addon also asks the group where they are; that question goes out even when sharing is
-  off (it then says you are nowhere). Nothing is sent outside a group or outside those dungeons. "Share my room with my
-  group" (Sharing) and "Show where your group is on dungeon maps (approx.)" turn either side off. Older versions
-  ignore the new message.
+  off (it then says you are nowhere). Nothing is sent outside a group or outside those instances. "Share my room with my
+  group" (Sharing) stops sending your room (the one question on entering still goes out); "Show where your group is on
+  dungeon maps (approx.)" hides the dots. Older versions ignore the new message.
 - **`/dp scan` and `/dp debug` report more**: `/dp scan` now also records what the game says is restricted (its
   secrets functions, the addon restriction state, the distance to a party member) and, when run inside an instance,
   what the instance lock says about its bosses. `/dp debug` lists whether your client has the kill message texts, the
