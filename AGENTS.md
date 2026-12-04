@@ -25,6 +25,7 @@ lua tests/run.lua                          # all offline tests; must pass
 lua tests/run.lua Discord                  # only tests whose name contains "Discord"
 lua tests/run.lua --file native            # one test file alone (comma-separated: several, in that order)
 lua tests/run.lua --reverse                # files in reverse order (or --shuffle <seed>): finds order dependence
+lua tests/run.lua --without <files>        # load the addon without these files (a client that missed an update's new files)
 lua tools/locale_keys.lua --all             # every UI string translated in every locale (names what is missing)
 lua tools/validate_plans.lua               # community plans
 lua tools/gen_plans.lua [--check|--report] # regenerate Data/Plans from data-src (docs/DATA-SOURCES.md)
@@ -70,8 +71,10 @@ uv run --script tools/render_logo.py       # logo PNGs and Media/LogoIcon.tga fr
 - New logic goes in pure modules with tests; UI files stay thin and call Model/Share functions.
 - New UI strings: write English in `L["..."]`, add the line to every file in `Locales/` (`lua tools/locale_keys.lua --missing-lines Locales/xxXX.lua`; the locale check fails
   otherwise). Format strings must keep the same `%s`/`%d` order (a test checks).
-- New saved fields or format changes: bump `DB.SCHEMA` with a migration (+ test), or the export header `!DP1!` and
-  `docs/SHARING-FORMAT.md`, or `ns.PROTOCOL_VERSION`.
+- Saved fields and formats: an optional, additive field that older versions ignore and that is normalised on load needs
+  no bump, and neither does a new message type that older versions drop. A changed meaning or a required field does:
+  bump `DB.SCHEMA` with a migration (+ test), or the export header `!DP1!` and `docs/SHARING-FORMAT.md`, or
+  `ns.PROTOCOL_VERSION`.
 
 ## State and performance
 

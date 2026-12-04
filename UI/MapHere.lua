@@ -165,7 +165,10 @@ function MapHere.Install(view)
 			hideTip()
 			return
 		end
-		if self.hereTip == hit then
+		-- The marker and the group's spots are new tables on every draw, so what is shown is told by the area or room:
+		-- a redraw under a still pointer keeps the tooltip as it is.
+		local key = hit == at and ("here:" .. at.name) or ("room:" .. hit.key)
+		if self.hereTip == key then
 			return
 		end
 		local tt = W.Tip()
@@ -186,7 +189,7 @@ function MapHere.Install(view)
 				1, 1, 1, true)
 		end
 		W.TipShow(tt)
-		self.hereTip = hit
+		self.hereTip = key
 	end
 
 	-- UI/MapGroup.lua may be new to a running client (docs/COMPATIBILITY.md section 7): no group dots until a restart.

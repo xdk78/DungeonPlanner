@@ -351,9 +351,12 @@ feed it, none of them from the combat log:
 - **A new copy of the instance.** `CHAT_MSG_SYSTEM` with the client's `INSTANCE_RESET_SUCCESS` as a pattern
   (`Tracker.ResetName`, the same format-string reading as the recorder's kill messages) names the reset instance; a run
   of that name ends. `ENCOUNTER_START` of a boss the run has dead ends it too, unless the kill is the player's own and
-  under `NEW_COPY_GRACE` seconds old (a boss found dead ends it at once; a wiped boss is not dead, so a retry never
-  does). Only what the game said counts as evidence: a kill marked by hand (`run.hand`) that starts is alive and loses
-  just its mark. The lock never ends a run: its list may be cached or the prompt's copy's.
+  under `NEW_COPY_GRACE` seconds old (a wiped boss is not dead, so a retry never does). Only a kill the game reported
+  (`ENCOUNTER_END`, `BOSS_KILL`, DBM, BigWigs) counts as evidence: a kill marked by hand (`run.hand`) that starts is
+  alive and loses just its mark. The lock never ends a run: its list may be cached or the prompt's copy's, so a boss
+  only the lock called dead that starts means the lock described another copy. `Progress.DropLockMarks` then takes
+  back every kill that came only from the lock (`run.pre`) and the run stops reading it (`run.lockDropped`); the run,
+  its recorder run and the kills the game reported stay.
   `Tracker.NewCopy` archives the run, starts a new one inside an instance and fires `INSTANCE_RESET`: the recorder
   finishes its run of that instance (`Recorder.OnInstanceReset`) and run mode goes back to the first step
   (`RunMode.OnInstanceReset`; a follower keeps the leader's step). Group sync has no message for it: a leader's step
@@ -593,7 +596,7 @@ section (rows with the spell icon and name from `C_Spell`, tags, our note, the g
 | UI/Panels/PrepPanel.lua, UI/GettingThere.lua | the Prep section; the Getting there card and its window |
 | Share/Acks.lua | shared-plan tracking: acks of imported plans, versions per member, the group's status (current, outdated, missing, unknown); links from received copies to their sender's plan |
 | Share/Sync.lua, UI/RunSync.lua | group sync for run mode: the state machine (leading, following, free, mismatch), plan matching and the steps revision; the glue (messages, timers, step focus) and run mode's sync line |
-| Share/Rooms.lua, UI/GroupRooms.lua, UI/MapGroup.lua | the group's rooms inside dungeons: the state machine (a member's area key sent on change, coalesced and throttled, asked for once, repeated while inside; the members' areas kept, dropped with the roster or when stale, never during a lockdown); the glue (zone and roster events, messages through the outbox, timers); the class-coloured dots on a map view, placed with the "You are here" marker |
+| Share/Rooms.lua, UI/GroupRooms.lua, UI/MapGroup.lua | the group's rooms inside dungeons: the state machine (a member's area key sent on change, coalesced and throttled, asked for once, repeated while inside; the members' areas kept, dropped with the roster or when stale, never during a lockdown); the glue (roster events, and zone events only while in a group; messages through the outbox, timers); the class-coloured dots on a map view, placed with the "You are here" marker |
 | Share/Roster.lua | the group's units and members, a sender's rank by its whole name (surnames on Forever), whisper targets as names arrived |
 | Share/SendStats.lua | what became of the addon messages sent: parts sent and refused per distribution, the last refusal's code, refusals in a row (`Comm.Problem` and `Comm.ProblemText` turn it and the game's lockdown answers into the line sharing and group sync show) |
 | Model/Pages.lua, UI/Panels/PagesEditor.lua, UI/NotesFrame.lua | raid pages: data, validation, keywords, permissions, the Notes window's state machine; the Party section's editor; the Notes window, sending and chat posting |

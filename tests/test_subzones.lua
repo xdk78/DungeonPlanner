@@ -335,6 +335,20 @@ T.case("Subzones: the map's marker, its events only while the map shows, a zone 
 		end
 		view:HereHover(at.x, at.y)
 		T.ok(tt:IsShown() and owner == view and view.hereTip, "tooltip inside the marker")
+		-- A redraw makes a new marker table; the pointer still inside it keeps the tooltip as it is (no rebuild).
+		local shown = 0
+		local build = tt.SetOwner
+		tt.SetOwner = function(...)
+			shown = shown + 1
+			return build(...)
+		end
+		view:DrawContent()
+		T.ok(view.hereAt ~= at, "the redraw made a new marker table")
+		view:HereHover(view.hereAt.x, view.hereAt.y)
+		tt.SetOwner = build
+		T.eq(shown, 0, "a redraw while hovering does not show the tooltip again")
+		T.ok(tt:IsShown() and view.hereTip, "and it stays")
+		at = view.hereAt
 		view:HereHover(at.x + at.r * 2, at.y)
 		T.ok(not view.hereTip and not tt:IsShown(), "gone outside it")
 		view.routeTip = true

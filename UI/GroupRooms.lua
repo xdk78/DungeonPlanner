@@ -4,17 +4,20 @@
 --   group channel, taken only from members of this client's own roster.
 -- * Out: "send" goes to the group through Comm.SendSync (the lockdown outbox; a newer room replaces one still waiting),
 --   "timer" through C_Timer, "changed" fires GROUP_ROOMS (map views place the dots again, UI/MapGroup.lua).
--- Outside a group nothing is read from the game but whether there is one. Nothing is sent outside an instance except
--- the one message that tells the group the player left it; a timer runs only while a change waits, a refresh is due
--- inside, or a member's room can go stale.
+-- Outside a group the sub-zone events are not listened to: only a roster change or a loading screen asks the game
+-- whether there is a group, and once the state has nothing left to forget nothing else is read or stepped. Nothing is
+-- sent outside an instance except the one message that tells the group the player left it; a timer runs only while a
+-- change waits, a refresh is due inside, or a member's room can go stale.
 
 local _, ns = ...
 local GroupRooms = ns:NewModule("GroupRooms")
 local Rooms = ns.Rooms
 
-GroupRooms.EVENTS = { "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD",
-	"GROUP_ROSTER_UPDATE" }
+GroupRooms.EVENTS = { "PLAYER_ENTERING_WORLD", "GROUP_ROSTER_UPDATE" }
+GroupRooms.ZONE_EVENTS = { "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA" }
 GroupRooms.state = Rooms.New()
+
+local listening = false
 
 local apply
 
@@ -46,15 +49,37 @@ function GroupRooms.Where()
 	return where.instanceID, nil
 end
 
+-- The sub-zone events matter only in a group.
+local function listen(want)
+	if listening == want then
+		return
+	end
+	listening = want
+	for _, event in ipairs(GroupRooms.ZONE_EVENTS) do
+		if want then
+			ns:RegisterEvent(event, GroupRooms.Update)
+		else
+			ns:UnregisterEvent(event, GroupRooms.Update)
+		end
+	end
+end
+
 -- On a zone or group change, and when the setting changes.
 function GroupRooms.Update()
+	local state = GroupRooms.state
 	local group = ns.Comm.IsAvailable() and ns.Comm.GroupChannel() ~= nil
+	listen(group)
+	if not group and state.mine == nil and next(state.members) == nil then
+		return
+	end
 	local iid, area
 	if group then
 		iid, area = GroupRooms.Where()
 	end
 	GroupRooms.Step({ type = "where", group = group, share = GroupRooms.Sharing(), iid = iid, area = area })
-	GroupRooms.Step({ type = "roster", members = group and ns.Comm.GroupMembers() or {} })
+	if next(state.members) then
+		GroupRooms.Step({ type = "roster", members = group and ns.Comm.GroupMembers() or {} })
+	end
 end
 
 -- What the other members said: { [name] = { iid, area, at } }. Read it, never change it.

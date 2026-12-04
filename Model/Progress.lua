@@ -5,7 +5,9 @@
 --   run        the current instance run or nil: { key, name, difficultyID, started, kills = { [encounterID] = time },
 --              pre = { [encounterID] = true } }; `pre` lists the kills that were already there when the player joined
 --              (the instance's lock says the boss is dead): they count as killed, but they are not the player's kills;
---              hand = { [encounterID] = true }, the kills the player marked by hand (the game did not report them)
+--              hand = { [encounterID] = true }, the kills the player marked by hand (the game did not report them);
+--              lockDropped = true once a boss the lock called dead started: the lock described another copy, so its
+--              marks were taken back and it is not read again for this run
 --   history    finished runs, newest last, at most MAX_HISTORY
 --   objectives [planId] = { [objectiveId] = true }
 -- A run is "the same" while the player stays in, or comes back to, the same instance within RESUME seconds.
@@ -42,6 +44,9 @@ function Progress.Normalize(store)
 		if store.run and type(store.run[field]) ~= "table" then
 			store.run[field] = nil
 		end
+	end
+	if store.run and store.run.lockDropped ~= true then
+		store.run.lockDropped = nil
 	end
 	for key, rec in pairs(store.kills) do
 		if type(rec) ~= "table" or type(rec.count) ~= "number" then
@@ -124,7 +129,7 @@ end
 -- kills (store.kills). Returns whether it was new.
 function Progress.MarkDeadOnJoin(store, encounterID, now)
 	local run = store.run
-	if not (run and Util.IsInteger(encounterID)) or run.kills[encounterID] ~= nil then
+	if not (run and Util.IsInteger(encounterID)) or run.kills[encounterID] ~= nil or run.lockDropped then
 		return false
 	end
 	run.kills[encounterID] = now
@@ -136,6 +141,20 @@ end
 function Progress.WasDeadOnJoin(store, encounterID)
 	local run = store.run
 	return run ~= nil and run.pre ~= nil and run.pre[encounterID] == true
+end
+
+-- The lock turned out to describe another copy of the instance: take back every kill that came only from it and stop
+-- reading it for this run (it would list the same bosses again). Kills the player or the game reported stay.
+function Progress.DropLockMarks(store)
+	local run = store.run
+	if not run then
+		return
+	end
+	for id in pairs(run.pre or {}) do
+		run.kills[id] = nil
+	end
+	run.pre = nil
+	run.lockDropped = true
 end
 
 function Progress.KilledAt(store, encounterID)

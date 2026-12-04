@@ -360,6 +360,50 @@ T.case("Lock: events are listened to only inside the instance of a run (and the 
 	end)
 end)
 
+T.case("Tracking setting: off stops listening at once, on reads the lock without waiting for a zone event", function()
+	scenario(function()
+		setLock({ { "Boss B", true } })
+		local base = { info = handlers("UPDATE_INSTANCE_INFO"), start = handlers("ENCOUNTER_START"), system = handlers("CHAT_MSG_SYSTEM"),
+			lockStart = handlers("INSTANCE_LOCK_START"), leaving = handlers("PLAYER_LEAVING_WORLD"), logout = handlers("PLAYER_LOGOUT") }
+		local function listening(extra)
+			extra = extra or 0
+			return handlers("UPDATE_INSTANCE_INFO") == base.info + extra and handlers("ENCOUNTER_START") == base.start + extra
+				and handlers("INSTANCE_LOCK_START") == base.lockStart + extra
+				and handlers("PLAYER_LEAVING_WORLD") == base.leaving + extra and handlers("PLAYER_LOGOUT") == base.logout + extra
+		end
+		local run = enter()
+		T.ok(run and listening(1), "inside a run: listening")
+		T.ok(Progress.IsKilledInRun(ns.char.progress, 502), "Boss B found dead")
+		-- Off inside the instance.
+		Tracker.SetEnabled(false)
+		T.eq(ns.db.settings.tracker.enabled, false)
+		T.ok(listening(0), "off: the lock, encounter and leaving events are unregistered")
+		T.eq(handlers("CHAT_MSG_SYSTEM"), base.system, "and the reset message")
+		T.ok(ns.char.progress.run == run, "the run is kept")
+		-- On again inside the instance, with a lock that now lists another boss: read at once.
+		setLock({ { "Boss A", true }, { "Boss B", true } })
+		Tracker.SetEnabled(true)
+		T.eq(ns.db.settings.tracker.enabled, true)
+		T.ok(listening(1), "on: listening again")
+		T.eq(handlers("CHAT_MSG_SYSTEM"), base.system + 1)
+		T.ok(ns.char.progress.run == run and Progress.WasDeadOnJoin(ns.char.progress, 501), "the lock was read, no zone event needed")
+		-- Off, then on with no run yet: the run starts and the lock is read.
+		Tracker.SetEnabled(false)
+		Tracker.EndRun()
+		setLock({ { "Boss C", true } })
+		Tracker.SetEnabled(true)
+		T.ok(ns.char.progress.run and ns.char.progress.run ~= run, "a new run")
+		T.ok(Progress.WasDeadOnJoin(ns.char.progress, 503) and listening(1))
+		-- Outside the instance, on: nothing registered.
+		Tracker.SetEnabled(false)
+		_G.GetInstanceInfo = OUTSIDE
+		Tracker.EndRun()
+		Tracker.SetEnabled(true)
+		T.ok(listening(0) and handlers("CHAT_MSG_SYSTEM") == base.system, "outside, no run: nothing registered")
+		_G.GetInstanceInfo = INSIDE
+	end)
+end)
+
 -- Reset ------------------------------------------------------------------------------------------------------------------
 
 T.case("Reset: the client's own message becomes a pattern, in English and German", function()
@@ -502,17 +546,50 @@ T.case("Reset: a boss that starts though the run has it dead is a new copy, a wi
 	end)
 end)
 
-T.case("Reset: a boss found dead that then starts means the lock was another copy's, at once", function()
+T.case("Lock: a boss found dead that then starts drops the lock's marks, the run stays", function()
 	scenario(function()
-		setLock({ { "Boss B", true } })
+		local listener, resets = {}, 0
+		ns:On("INSTANCE_RESET", listener, function()
+			resets = resets + 1
+		end)
+		setLock({ { "Boss A", true }, { "Boss B", true } })
 		local run = enter()
-		T.ok(Progress.WasDeadOnJoin(ns.char.progress, 502))
+		mock.FireEvent("ENCOUNTER_END", 503, "Boss C", 1, 5, 1)
+		T.ok(Progress.WasDeadOnJoin(ns.char.progress, 501) and Progress.WasDeadOnJoin(ns.char.progress, 502))
 		mock.FireEvent("ENCOUNTER_START", 503, "Boss C", 1, 5)
-		T.ok(ns.char.progress.run == run, "another boss starting changes nothing")
-		setLock({})
+		T.ok(ns.char.progress.run == run, "a boss the game reported dead, started again at once: inside the grace")
 		mock.FireEvent("ENCOUNTER_START", 502, "Boss B", 1, 5)
-		T.ok(ns.char.progress.run ~= run and next(ns.char.progress.run.kills) == nil, "found dead, yet alive: the lock was stale")
+		ns:Off("INSTANCE_RESET", listener)
+		T.ok(ns.char.progress.run == run, "the same run: a lock reading does not end it")
+		T.eq(resets, 0, "nothing was told to start over")
+		T.ok(not Progress.IsKilledInRun(ns.char.progress, 501) and not Progress.IsKilledInRun(ns.char.progress, 502),
+			"every mark that came only from the lock is gone")
+		T.eq(run.pre, nil)
+		T.ok(Progress.IsKilledInRun(ns.char.progress, 503), "the kill the game reported stays")
+		-- The lock still lists them: it is not read again for this run.
+		mock.Advance(Tracker.LOCK_REQUEST_EVERY + 1)
+		mock.FireEvent("UPDATE_INSTANCE_INFO")
+		T.ok(not Progress.IsKilledInRun(ns.char.progress, 501), "no new marks from the lock")
+		-- The boss is then killed like any other.
+		mock.FireEvent("ENCOUNTER_END", 502, "Boss B", 1, 5, 1)
+		T.ok(Progress.IsKilledInRun(ns.char.progress, 502) and not Progress.WasDeadOnJoin(ns.char.progress, 502))
+		T.eq(Progress.KillsOf(ns.char.progress, 502), 1)
 	end)
+end)
+
+T.case("Progress: DropLockMarks keeps the kills the game reported and stops further lock marks", function()
+	local s = Progress.NewStore()
+	T.eq(Progress.DropLockMarks(s), nil, "no run")
+	Progress.EnterInstance(s, "9001", "Test Dungeon", 1, 100)
+	Progress.MarkDeadOnJoin(s, 501, 110)
+	Progress.RecordKill(s, 502, 1, "Boss B", 120)
+	Progress.DropLockMarks(s)
+	T.ok(not Progress.IsKilledInRun(s, 501) and Progress.IsKilledInRun(s, 502))
+	T.eq(s.run.pre, nil)
+	T.eq(Progress.MarkDeadOnJoin(s, 503, 130), false, "the lock is not read again")
+	T.eq(Progress.Normalize(s).run.lockDropped, true)
+	s.run.lockDropped = "x"
+	T.eq(Progress.Normalize(s).run.lockDropped, nil, "a junk flag is repaired")
 end)
 
 T.case("Reset: with tracking off nothing is cleared, and an outside run is not touched", function()
