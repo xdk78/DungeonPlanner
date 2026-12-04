@@ -79,6 +79,19 @@ function T.ok(value, msg)
 	end
 end
 
+-- Runs the interpreter that runs this file on `args` (a command line tail, stderr merged in). Returns its output and
+-- whether it exited with status 0 (Lua 5.1's pclose answers true or nil, later versions true, "exit", code).
+function T.runLua(args)
+	local cmd = '"' .. (arg[-1] or "lua") .. '" ' .. args .. " 2>&1"
+	if package.config:sub(1, 1) == "\\" then
+		cmd = '"' .. cmd .. '"' -- cmd.exe strips one pair of quotes around a command that has others
+	end
+	local pipe = assert(io.popen(cmd))
+	local out = pipe:read("*a")
+	local ok, _, code = pipe:close()
+	return out, ok == true and (code == nil or code == 0)
+end
+
 function T.raises(fn, msg)
 	local ok = pcall(fn)
 	if ok then

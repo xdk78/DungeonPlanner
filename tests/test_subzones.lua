@@ -503,8 +503,6 @@ T.case("Subzones: the generator checks its files, applies the hand fixes and is 
 	T.eq(#G.Collisions(G.Anchors(twins), "x.json"), 1, "deDE shared, other anchors")
 	twins.areas[2].at = { { floor = 1, x = 0.1, y = 0.1 } }
 	T.eq(#G.Collisions(G.Anchors(twins), "x.json"), 0, "the same anchors")
-	local p = assert(io.popen("lua tools/gen_subzones.lua --check 2>&1"))
-	local out = p:read("*a")
-	p:close()
-	T.ok(out:find("up to date", 1, true), "Data/SubzoneData.lua matches data-src/subzones: " .. out)
+	local out, exited = T.runLua("tools/gen_subzones.lua --check")
+	T.ok(exited and out:find("up to date", 1, true), "Data/SubzoneData.lua matches data-src/subzones: " .. out)
 end)

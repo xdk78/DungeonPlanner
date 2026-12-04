@@ -570,6 +570,11 @@ T.case("Lock: a boss found dead that then starts drops the lock's marks, the run
 		mock.Advance(Tracker.LOCK_REQUEST_EVERY + 1)
 		mock.FireEvent("UPDATE_INSTANCE_INFO")
 		T.ok(not Progress.IsKilledInRun(ns.char.progress, 501), "no new marks from the lock")
+		_G.GetInstanceInfo = OUTSIDE
+		mock.FireEvent("PLAYER_ENTERING_WORLD", false, false)
+		_G.GetInstanceInfo = INSIDE
+		mock.Advance(Tracker.LOCK_REQUEST_EVERY + 1)
+		T.ok(enter() == run and not Progress.IsKilledInRun(ns.char.progress, 501), "nor when coming back within the resume window")
 		-- The boss is then killed like any other.
 		mock.FireEvent("ENCOUNTER_END", 502, "Boss B", 1, 5, 1)
 		T.ok(Progress.IsKilledInRun(ns.char.progress, 502) and not Progress.WasDeadOnJoin(ns.char.progress, 502))

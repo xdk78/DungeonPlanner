@@ -727,7 +727,7 @@ T.case("Rooms on the map: several in a room spread, the player's room around the
 		T.eq(view:GroupWithMe(), "Cid")
 		-- The tooltip, from the map's hover update: over a dot it names that room's members.
 		view:HereHover(d1.x, d1.y)
-		T.eq(view.hereTip, "room:" .. two.key, "a dot's room")
+		T.eq(view.hereTip, "room:" .. two.key .. "|Ann,Bob", "a dot's room, with its members")
 		-- A redraw makes new spot tables; the pointer still on the dot keeps its tooltip (no rebuild).
 		local tip, builds = ns.Widgets.Tip(), 0
 		local setOwner = tip.SetOwner
@@ -743,11 +743,30 @@ T.case("Rooms on the map: several in a room spread, the player's room around the
 		T.ok(again and again ~= two, "the redraw made new spots")
 		view:HereHover(again.dots[1].x, again.dots[1].y)
 		T.eq(builds, 0, "a redraw while hovering does not show the tooltip again")
-		T.eq(view.hereTip, "room:" .. two.key)
+		T.eq(view.hereTip, "room:" .. two.key .. "|Ann,Bob")
 		view:HereHover(view.hereAt.x, view.hereAt.y)
-		tip.SetOwner = setOwner
 		T.eq(builds, 1, "another thing under the pointer does")
-		T.eq(view.hereTip, "here:" .. view.hereAt.name, "the marker's own tooltip inside it")
+		T.eq(view.hereTip, "here:" .. view.hereAt.name .. "|Cid", "the marker's own tooltip inside it, with who is with you")
+		-- Who is in the room changes under a resting pointer: the tooltip shows the new list.
+		for _, spot in ipairs(view.groupAt) do
+			if spot.mine then
+				spot.members[1].name = "Cida"
+			end
+		end
+		view:HereHover(view.hereAt.x, view.hereAt.y)
+		T.eq(builds, 2, "the marker's tooltip follows who is with you")
+		view:HereHover(view.hereAt.x, view.hereAt.y)
+		T.eq(builds, 2, "and rests again")
+		view:HereHover(again.dots[1].x, again.dots[1].y)
+		T.eq(builds, 3)
+		for _, spot in ipairs(view.groupAt) do
+			if spot.key == two.key then
+				spot.members[2].name = "Bobby"
+			end
+		end
+		view:HereHover(again.dots[1].x, again.dots[1].y)
+		T.eq(builds, 4, "a room's tooltip follows its members")
+		tip.SetOwner = setOwner
 		view:HereHover(nil)
 		local lines = {}
 		local tt = { SetText = function(_, text)

@@ -71,10 +71,8 @@ uv run --script tools/render_logo.py       # logo PNGs and Media/LogoIcon.tga fr
 - New logic goes in pure modules with tests; UI files stay thin and call Model/Share functions.
 - New UI strings: write English in `L["..."]`, add the line to every file in `Locales/` (`lua tools/locale_keys.lua --missing-lines Locales/xxXX.lua`; the locale check fails
   otherwise). Format strings must keep the same `%s`/`%d` order (a test checks).
-- Saved fields and formats: an optional, additive field that older versions ignore and that is normalised on load needs
-  no bump, and neither does a new message type that older versions drop. A changed meaning or a required field does:
-  bump `DB.SCHEMA` with a migration (+ test), or the export header `!DP1!` and `docs/SHARING-FORMAT.md`, or
-  `ns.PROTOCOL_VERSION`.
+- New saved fields or format changes: bump `DB.SCHEMA` with a migration (+ test), or the export header `!DP1!` and
+  `docs/SHARING-FORMAT.md`, or `ns.PROTOCOL_VERSION`.
 
 ## State and performance
 

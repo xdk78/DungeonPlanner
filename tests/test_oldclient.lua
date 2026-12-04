@@ -22,11 +22,9 @@ if ns.Subzones then
 		for _, file in ipairs(WITHOUT) do
 			T.ok(listed[file], file .. " is in Compat.FILES, so /dp debug reports it")
 		end
-		local pipe = assert(io.popen("lua tests/run.lua --without " .. table.concat(WITHOUT, ",") .. " --file oldclient 2>&1"))
-		local out = pipe:read("*a")
-		pipe:close()
+		local out, exited = T.runLua("tests/run.lua --without " .. table.concat(WITHOUT, ",") .. " --file oldclient")
 		local passed, failed = out:match("(%d+) passed, (%d+) failed")
-		T.ok(passed and tonumber(passed) >= 1 and tonumber(failed) == 0, "the client without the files:\n" .. out)
+		T.ok(exited and passed and tonumber(passed) >= 1 and tonumber(failed) == 0, "the client without the files:\n" .. out)
 	end)
 	return
 end

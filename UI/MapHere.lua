@@ -165,9 +165,20 @@ function MapHere.Install(view)
 			hideTip()
 			return
 		end
-		-- The marker and the group's spots are new tables on every draw, so what is shown is told by the area or room:
-		-- a redraw under a still pointer keeps the tooltip as it is.
-		local key = hit == at and ("here:" .. at.name) or ("room:" .. hit.key)
+		-- The marker and the group's spots are new tables on every draw, so what is shown is told by the area or room
+		-- and the names the tooltip lists: a redraw under a still pointer keeps the tooltip as it is, a change of
+		-- who is in the room refreshes it.
+		local with = hit == at and self.GroupWithMe and self:GroupWithMe() or nil
+		local key
+		if hit == at then
+			key = "here:" .. at.name .. "|" .. (with or "")
+		else
+			local names = {}
+			for i, m in ipairs(hit.members) do
+				names[i] = m.name
+			end
+			key = "room:" .. hit.key .. "|" .. table.concat(names, ",")
+		end
 		if self.hereTip == key then
 			return
 		end
@@ -181,7 +192,6 @@ function MapHere.Install(view)
 		else
 			tt:SetText(L["You are here (approx.)"], 1, 0.82, 0)
 			tt:AddLine(at.name, 1, 1, 1, true)
-			local with = self.GroupWithMe and self:GroupWithMe()
 			if with then
 				tt:AddLine(string.format(L["With you: %s"], with), 1, 1, 1, true)
 			end

@@ -356,7 +356,8 @@ feed it, none of them from the combat log:
   alive and loses just its mark. The lock never ends a run: its list may be cached or the prompt's copy's, so a boss
   only the lock called dead that starts means the lock described another copy. `Progress.DropLockMarks` then takes
   back every kill that came only from the lock (`run.pre`) and the run stops reading it (`run.lockDropped`); the run,
-  its recorder run and the kills the game reported stay.
+  its recorder run and the kills the game reported stay. Once the lock has been shown wrong in a copy, it is not used
+  again for that copy, also after coming back in within the resume window (`run.lockDropped` lives as long as the run).
   `Tracker.NewCopy` archives the run, starts a new one inside an instance and fires `INSTANCE_RESET`: the recorder
   finishes its run of that instance (`Recorder.OnInstanceReset`) and run mode goes back to the first step
   (`RunMode.OnInstanceReset`; a follower keeps the leader's step). Group sync has no message for it: a leader's step
