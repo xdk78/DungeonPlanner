@@ -1,7 +1,8 @@
 -- Generates the bundled boss facts (Data/Bosses/<slug>.lua) from data-src/bosses/*.json (schema: data-src/bosses/README.md).
 --   lua tools/gen_bosses.lua            writes Data/Bosses/<slug>.lua and the TOC block
 --   lua tools/gen_bosses.lua --check    writes nothing; exits 1 when the JSON is invalid, a boss of a recommended plan
---                                       (data-src/dungeons/*.json) has no entry, or a file on disk differs
+--                                       (data-src/dungeons/*.json) has no entry, two bosses share an encounterID, or a
+--                                       file on disk differs
 --   lua tools/gen_bosses.lua --report   also prints the coverage per field
 -- Plain Lua 5.1, run from the repository root. The output is deterministic. Only IDs, numbers and short tags ship (the
 -- game supplies spell, item and creature text); quest titles, key names, the client's encounter names and the
@@ -428,6 +429,26 @@ function M.Render(doc, file)
 	return table.concat(out, "\n") .. "\n"
 end
 
+-- The errors for an encounter ID given to two bosses, in one file or in two: a kill would count for whichever is found
+-- first. `docs` = { { file, doc }, ... }.
+function M.DuplicateEncounters(docs)
+	local errs, first = {}, {}
+	for _, d in ipairs(docs) do
+		for _, b in ipairs(type(d.doc.bosses) == "table" and d.doc.bosses or {}) do
+			local id = b.encounterID
+			if id ~= nil then
+				local at = d.file .. " " .. tostring(b.name)
+				if first[id] then
+					errs[#errs + 1] = string.format("encounterID %s: both %s and %s", tostring(id), first[id], at)
+				else
+					first[id] = at
+				end
+			end
+		end
+	end
+	return errs
+end
+
 -- Main -------------------------------------------------------------------------------------------------------------------
 
 local function main(args)
@@ -460,6 +481,9 @@ local function main(args)
 		if not have[file] then
 			errors[#errors + 1] = file .. ": no file in " .. IN_DIR
 		end
+	end
+	for _, e in ipairs(M.DuplicateEncounters(docs)) do
+		errors[#errors + 1] = e
 	end
 	if #errors > 0 then
 		for _, e in ipairs(errors) do

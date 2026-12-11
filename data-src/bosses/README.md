@@ -65,10 +65,11 @@ Rules (docs/DATA-SOURCES.md has the credits):
   the lock find it. Two groups carry it:
   - The wings that share one instance ID (Scarlet Monastery, Dire Maul, Stratholme, Lower Blackrock Spire): the run
     recorder learns a run's wing from the first kill whose ID belongs to one wing (docs/ARCHITECTURE.md, Run recorder).
-    Taken from warcraft.wiki.gg's DungeonEncounterID list (classic IDs, not checked on Forever); a boss the list does
-    not name exactly (Bloodmage Thalnos, Scarlet Commander Mograine, Pusillin, Stratholme's Malor the Zealous, Cannon
-    Master Willey, Archivist Galford, Baron Rivendare, Postmaster Malown) or names only with a later expansion's ID
-    (Upper Blackrock Spire) is left out.
+    Taken from warcraft.wiki.gg's DungeonEncounterID list and checked against the Forever client's DungeonEncounter
+    table and hotfix rows (build 1.60.1.71346; 2026-12-11): every ID is there with the plan's instance map and the
+    boss's name. A boss the list does not name exactly is left out (Bloodmage Thalnos, Scarlet Commander Mograine,
+    Pusillin, Stratholme's Malor the Zealous, Cannon Master Willey, Archivist Galford, Baron Rivendare, Postmaster
+    Malown, Upper Blackrock Spire's bosses); the client's table has all of them but Mograine, not added yet.
   - Forever's raids (The Barrow Deeps, Hyjal Summit): read from the client's DungeonEncounter table and the hotfixes the
     client downloads (build 1.60.1.71346), which win over the table (it still names Chillhowl "Yeti"). The Barrow Deeps'
     Ravus and Darlissa has none: the client's two encounters left over, Torment of the Sayaad (3485) and Umbrinoth
