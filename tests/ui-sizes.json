@@ -158,6 +158,24 @@
     256
    ]
   },
+  "Interface\\AddOns\\DungeonPlanner\\Media\\Maps\\Reyes\\RuinsOfLordaeron1": {
+   "size": [
+    1024,
+    256
+   ]
+  },
+  "Interface\\AddOns\\DungeonPlanner\\Media\\Maps\\Reyes\\RuinsOfLordaeron2": {
+   "size": [
+    1024,
+    256
+   ]
+  },
+  "Interface\\AddOns\\DungeonPlanner\\Media\\Maps\\Reyes\\RuinsOfLordaeron3": {
+   "size": [
+    1024,
+    256
+   ]
+  },
   "Interface\\AddOns\\DungeonPlanner\\Media\\Maps\\Reyes\\ShapersTerracePrismaticTalus1": {
    "size": [
     1024,
@@ -871,6 +889,13 @@
   },
   "Interface\\WorldMap\\BlackrockSpire\\BlackrockSpire6_1": {
    "id": 447722,
+   "size": [
+    256,
+    256
+   ]
+  },
+  "Interface\\WorldMap\\BlackrockSpire\\BlackrockSpire7_1": {
+   "id": 447734,
    "size": [
     256,
     256

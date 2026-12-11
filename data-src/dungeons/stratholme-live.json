@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-16",
+ "updated": "2026-12-11",
  "slug": "stratholme-live",
  "name": "Stratholme: Live (Main Gate)",
  "kind": "dungeon",
@@ -99,6 +99,18 @@
    "approx": true,
    "source": 5,
    "note": "Rare, east side."
+  },
+  {
+   "id": "p11",
+   "kind": "boss",
+   "name": "Postmaster Malown",
+   "uiMapID": 317,
+   "floor": 1,
+   "x": 0.5581,
+   "y": 0.6841,
+   "approx": false,
+   "source": 1,
+   "note": "Optional: appears at the third postbox opened with the Stratholme Courier's keys, so his place varies; the pin is the journal's."
   },
   {
    "id": "p4",
@@ -210,6 +222,16 @@
    "step": 3,
    "uiMapID": 317,
    "floor": 1,
+   "x": 0.5581,
+   "y": 0.6841,
+   "note": "Kill Postmaster Malown (optional)",
+   "point": "p11",
+   "approx": false
+  },
+  {
+   "step": 4,
+   "uiMapID": 317,
+   "floor": 1,
    "x": 0.6052,
    "y": 0.3135,
    "note": "Kill Hearthsinger Forresten",
@@ -217,7 +239,7 @@
    "approx": false
   },
   {
-   "step": 4,
+   "step": 5,
    "uiMapID": 317,
    "floor": 1,
    "x": 0.735,
@@ -227,7 +249,7 @@
    "approx": false
   },
   {
-   "step": 5,
+   "step": 6,
    "uiMapID": 317,
    "floor": 1,
    "x": 0.5,
@@ -237,7 +259,7 @@
    "approx": false
   },
   {
-   "step": 6,
+   "step": 7,
    "uiMapID": 317,
    "floor": 1,
    "x": null,
@@ -247,7 +269,7 @@
    "approx": true
   },
   {
-   "step": 7,
+   "step": 8,
    "uiMapID": 317,
    "floor": 1,
    "x": null,
@@ -257,7 +279,7 @@
    "approx": true
   },
   {
-   "step": 8,
+   "step": 9,
    "uiMapID": 317,
    "floor": 1,
    "x": null,
@@ -267,7 +289,7 @@
    "approx": true
   },
   {
-   "step": 9,
+   "step": 10,
    "uiMapID": 317,
    "floor": 1,
    "x": 0.204,
@@ -281,26 +303,33 @@
   {
    "n": 1,
    "points": [
-    "p4"
+    "p11"
    ],
    "note": "Boss pull. Clear the trash between the previous stop and the boss first."
   },
   {
    "n": 2,
    "points": [
-    "p5"
+    "p4"
    ],
    "note": "Boss pull. Clear the trash between the previous stop and the boss first."
   },
   {
    "n": 3,
    "points": [
-    "p6"
+    "p5"
    ],
    "note": "Boss pull. Clear the trash between the previous stop and the boss first."
   },
   {
    "n": 4,
+   "points": [
+    "p6"
+   ],
+   "note": "Boss pull. Clear the trash between the previous stop and the boss first."
+  },
+  {
+   "n": 5,
    "points": [
     "p10"
    ],
@@ -308,6 +337,46 @@
   }
  ],
  "positions": [
+  {
+   "boss": "p11",
+   "role": "tank",
+   "uiMapID": 317,
+   "floor": 1,
+   "x": 0.5581,
+   "y": 0.7041,
+   "approx": true,
+   "note": "Hold the boss on the approach side so the group stays behind you."
+  },
+  {
+   "boss": "p11",
+   "role": "melee",
+   "uiMapID": 317,
+   "floor": 1,
+   "x": 0.5831,
+   "y": 0.6841,
+   "approx": true,
+   "note": "Beside or behind the boss, out of frontal cleaves."
+  },
+  {
+   "boss": "p11",
+   "role": "ranged",
+   "uiMapID": 317,
+   "floor": 1,
+   "x": 0.5281,
+   "y": 0.7241,
+   "approx": true,
+   "note": "A few steps back toward the entrance side, spread from the healer."
+  },
+  {
+   "boss": "p11",
+   "role": "healer",
+   "uiMapID": 317,
+   "floor": 1,
+   "x": 0.5781,
+   "y": 0.7441,
+   "approx": true,
+   "note": "Furthest back with line of sight to the tank."
+  },
   {
    "boss": "p4",
    "role": "tank",

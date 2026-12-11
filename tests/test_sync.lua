@@ -655,6 +655,52 @@ T.case("Sync: a plan received in game is linked to its sender's plan, a pasted o
 	ns.DB.DeletePlan(plan.id)
 end)
 
+T.case("Sync, two clients: a recommended plan whose steps another addon version numbers differently is not followed", function()
+	boot()
+	withGroup("party1", function(outgoing)
+		local plan = ns.DB.GetPlan(ns.Bundled.PREFIX .. "stratholme-live")
+		-- The leader's addon is older: its Stratholme plan has no Postmaster Malown (no boss, marker or stop), so every
+		-- later step index means another step here.
+		local older = ns.Util.DeepCopy(plan)
+		local malown
+		for i, enc in ipairs(older.encounters) do
+			if enc.name == "Postmaster Malown" then
+				malown = table.remove(older.encounters, i).id
+				break
+			end
+		end
+		T.ok(malown, "the plan has Postmaster Malown")
+		for i = #older.markers, 1, -1 do
+			if older.markers[i].encounter == malown then
+				table.remove(older.markers, i)
+			end
+		end
+		for _, route in ipairs(older.routes) do
+			for _, pt in ipairs(route.points) do
+				if pt.step and pt.note and pt.note:find("Malown", 1, true) then
+					pt.step = nil
+				end
+			end
+		end
+		local olderSig = Sync.Signature(ns.Steps.Build(older))
+		T.ok(olderSig ~= ns.RunSync.Signature(plan), "another steps revision")
+		ns.UI.SelectPlan(plan.id, true)
+		ns.UI.FocusStep(1, { stay = true })
+		ns.RunMode.Show()
+		drain(outgoing)
+		local leader = Sync.New()
+		for _, e in ipairs(Sync.Step(leader, { type = "lead", rank = LEADER, session = "old1", plan = plan.id,
+			version = olderSig, step = 4 }, 1000)) do
+			if e[1] == "send" then
+				ns.Comm.OnMessage(ns.prefix, Transfer.Encode(e[2]), "PARTY", "Lead")
+			end
+		end
+		T.eq(ns.RunSync.state.mode, "mismatch")
+		T.eq(ns.RunSync.state.why, "version")
+		T.eq(ns.UI.ctx:StepIndex(), 1, "the leader's step index is not applied")
+	end)
+end)
+
 T.case("Sync: an end held in an outbox does not end a newer lead; an ended session stays ended", function()
 	local s = Sync.New()
 	Sync.Step(s, runEvent("Lead", LEADER, runMsg("s1", 1, 2)), 0)

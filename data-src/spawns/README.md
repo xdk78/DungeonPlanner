@@ -47,12 +47,12 @@ instance are left out, as are plan markers without a position.
 | scarletmonasterylibrary | 1:2 |
 | shadowfangkeep | 1:4 2:1 4:1 6:2 7:1 |
 | stockade | 1:4 |
-| stratholmelivemaingate | 1:4 |
-| stratholmeundeadserviceentrance | 1:1 2:5 |
+| stratholmelivemaingate | 1:9 |
+| stratholmeundeadserviceentrance | 2:7 |
 | templeofahnqiraj | 1:6 2:1 3:1 |
 | templeofatalhakkar | 1:3 |
 | uldaman | 1:7 2:1 |
-| upperblackrockspire | 6:1 |
+| upperblackrockspire | 6:2 7:5 |
 | wailingcaverns | 1:12 |
 | zulfarrak | 1:6 |
 | zulgurub | 1:2 |

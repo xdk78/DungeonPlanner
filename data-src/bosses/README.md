@@ -65,11 +65,18 @@ Rules (docs/DATA-SOURCES.md has the credits):
   the lock find it. Two groups carry it:
   - The wings that share one instance ID (Scarlet Monastery, Dire Maul, Stratholme, Lower Blackrock Spire): the run
     recorder learns a run's wing from the first kill whose ID belongs to one wing (docs/ARCHITECTURE.md, Run recorder).
-    Taken from warcraft.wiki.gg's DungeonEncounterID list and checked against the Forever client's DungeonEncounter
-    table and hotfix rows (build 1.60.1.71346; 2026-12-11): every ID is there with the plan's instance map and the
-    boss's name. A boss the list does not name exactly is left out (Bloodmage Thalnos, Scarlet Commander Mograine,
-    Pusillin, Stratholme's Malor the Zealous, Cannon Master Willey, Archivist Galford, Baron Rivendare, Postmaster
-    Malown, Upper Blackrock Spire's bosses); the client's table has all of them but Mograine, not added yet.
+    Taken from warcraft.wiki.gg's DungeonEncounterID list where it names the boss exactly, the rest from the Forever
+    client's DungeonEncounter table (Bloodmage Thalnos 2779, Pusillin 2792, Isalien 3759, Cannon Master Willey 475,
+    Malor the Zealous 476, Archivist Galford 477, Baron Rivendare 484, Postmaster Malown 2798, Pyroguard Emberseer
+    3062, Warchief Rend Blackhand 3063, The Beast 3068, General Drakkisath 3069). Every ID was checked against that
+    table and the hotfix rows (build 1.60.1.71346; 2026-12-11): each is there with the plan's instance map and the
+    boss's name, so none needs an `encounterName`. Left without one, because the client has no encounter for them:
+    Scarlet Commander Mograine (Cathedral; the client's only Mograine row, 3296 "Spirit of Mograine", is on another
+    map), Solakar Flamewreath and Gyth (Upper Blackrock Spire: the client's rows for the spire are Emberseer, Rend,
+    the Beast, Drakkisath and the summoned Lord Valthalak, 3070). Postmaster Malown is a boss of the live (Main Gate)
+    plan: the wiki places him at the Main Gate, where the postboxes that summon him are. The client's rows for rares and
+    summoned bosses that are not plan bosses (Skul, Stonespine, Lord Hel'nurath, Tsu'zee, Lord Valthalak, Mor Grayhoof,
+    Jarien and Sothos, the two blacksmiths, Ezra Grimm) are not used.
   - Forever's raids (The Barrow Deeps, Hyjal Summit): read from the client's DungeonEncounter table and the hotfixes the
     client downloads (build 1.60.1.71346), which win over the table (it still names Chillhowl "Yeti"). The Barrow Deeps'
     Ravus and Darlissa has none: the client's two encounters left over, Torment of the Sayaad (3485) and Umbrinoth

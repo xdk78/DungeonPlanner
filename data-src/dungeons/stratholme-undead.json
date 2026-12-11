@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-16",
+ "updated": "2026-12-11",
  "slug": "stratholme-undead",
  "name": "Stratholme: Undead (Service Entrance)",
  "kind": "dungeon",
@@ -171,18 +171,6 @@
    "approx": true,
    "source": 5,
    "note": "Final boss past Slaughter Square."
-  },
-  {
-   "id": "p10",
-   "kind": "boss",
-   "name": "Postmaster Malown",
-   "uiMapID": 317,
-   "floor": 1,
-   "x": 0.5581,
-   "y": 0.6841,
-   "approx": false,
-   "source": 1,
-   "note": "Crusader's Square south-centre; reachable from the Gauntlet. Optional."
   }
  ],
  "route": [
@@ -265,16 +253,6 @@
    "note": "Kill Baron Rivendare",
    "point": "p9",
    "approx": true
-  },
-  {
-   "step": 9,
-   "uiMapID": 317,
-   "floor": 1,
-   "x": 0.5581,
-   "y": 0.6841,
-   "note": "Kill Postmaster Malown",
-   "point": "p10",
-   "approx": false
   }
  ],
  "pulls": [
@@ -310,13 +288,6 @@
    "n": 5,
    "points": [
     "p8"
-   ],
-   "note": "Boss pull. Clear the trash between the previous stop and the boss first."
-  },
-  {
-   "n": 6,
-   "points": [
-    "p10"
    ],
    "note": "Boss pull. Clear the trash between the previous stop and the boss first."
   }
@@ -521,46 +492,6 @@
    "y": 0.1988,
    "approx": true,
    "note": "Furthest back with line of sight to the tank."
-  },
-  {
-   "boss": "p10",
-   "role": "tank",
-   "uiMapID": 317,
-   "floor": 1,
-   "x": 0.5581,
-   "y": 0.7041,
-   "approx": true,
-   "note": "Hold the boss on the approach side so the group stays behind you."
-  },
-  {
-   "boss": "p10",
-   "role": "melee",
-   "uiMapID": 317,
-   "floor": 1,
-   "x": 0.5831,
-   "y": 0.6841,
-   "approx": true,
-   "note": "Beside or behind the boss, out of frontal cleaves."
-  },
-  {
-   "boss": "p10",
-   "role": "ranged",
-   "uiMapID": 317,
-   "floor": 1,
-   "x": 0.5281,
-   "y": 0.7241,
-   "approx": true,
-   "note": "A few steps back toward the entrance side, spread from the healer."
-  },
-  {
-   "boss": "p10",
-   "role": "healer",
-   "uiMapID": 317,
-   "floor": 1,
-   "x": 0.5781,
-   "y": 0.7441,
-   "approx": true,
-   "note": "Furthest back with line of sight to the tank."
   }
  ],
  "strategies": [
@@ -582,8 +513,8 @@
   },
   {
    "boss": "p9",
-   "text": "Summons skeletons and a death-knight style mount; use defensive cooldowns and kill the adds."
+   "text": "His shadow aura hurts everyone near him: tank him against one wall, ranged and healers at the other. Kill the skeletons he raises at once (area damage), or he sacrifices them to heal himself. Timed run: kill him within 45 minutes of his ultimatum to save Ysida Harmon."
   }
  ],
- "notes": "OpenMap (MIT) positions except Rivendare and Stonespine. Same floors as the live wing; the service entrance is on floor 2. Route is typical; Postmaster Malown is optional and on floor 1. Coordinates come from OpenMap (MIT), AllTheThings or web guides only; spots those lack are null. NeedRoll (GPL-3.0) was used only to cross-check; no values were copied."
+ "notes": "OpenMap (MIT) positions except Rivendare and Stonespine. Same floors as the live wing; the service entrance is on floor 2. Route is typical. Postmaster Malown is summoned at the postboxes of the Main Gate side, so he is in the live plan. Coordinates come from OpenMap (MIT), AllTheThings or web guides only; spots those lack are null. NeedRoll (GPL-3.0) was used only to cross-check; no values were copied."
 }

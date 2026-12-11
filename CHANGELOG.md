@@ -24,6 +24,12 @@ map's Enemies layer) that WoW loads only when the client starts; until then that
   encounters by the game's own names ("Priestess of the Eclipse" for Anara Chillwind, "The Restoration of Ala'ro" for
   Elder Minderel, "Sylvestris and Stormwraith", "Bandalar, Summit Guardian"); those match on an English client, and
   in other languages once you have killed that boss in an earlier run. Ravus and Darlissa has no encounter ID yet.
+- **Kills of the last wing bosses count**: Bloodmage Thalnos, Pusillin and Isalien, Stratholme's Malor the Zealous,
+  Cannon Master Willey, Archivist Galford, Baron Rivendare and Postmaster Malown, and Upper Blackrock Spire's Pyroguard
+  Emberseer, Warchief Rend Blackhand, The Beast and General Drakkisath now carry the game's encounter IDs: a kill marks
+  them in the plan and run mode, and a run in Scarlet Monastery, Dire Maul, Stratholme or Blackrock Spire learns its
+  wing from them. Solakar Flamewreath and Gyth have no encounter in the game, so they still count only when marked by
+  hand.
 
 ### Changed
 - **Hyjal Summit**: the plan follows the live raid: Bandalar first, then three wings of three bosses in any order, then
@@ -31,6 +37,13 @@ map's Enemies layer) that WoW loads only when the client starts; until then that
   abilities, drops), the entrance at the top of Mount Hyjal and the raid's instance ID, so walking in is noticed.
 - **Onyxia's Lair**: the plan has her three phases, the Onyxian Warders in the tunnel and the whelp caves (estimates),
   both attunement chains as Forever has them, and her two new Forever drops.
+- **Upper Blackrock Spire**: its top floor (Rend's arena, the Beast, Drakkisath) uses the game's old map of it, which
+  is in the game's files (not yet checked in game; where the client lacks it, the floor keeps its grid), with
+  Goraluk Anvilcrack, Jed Runewatcher, Rend, the Beast and Drakkisath on it (estimates) and the route through it from
+  Forever Dungeon Routes, with Lord Valthalak as an optional stop. Gyth has no spot of his own yet.
+- **Stratholme**: Postmaster Malown moves to the live (Main Gate) plan, where the postboxes that summon him are.
+  Baron Rivendare's tactic now covers his shadow aura, his skeletons and the 45-minute timed run for Ysida Harmon.
+- **Dire Maul East**: Pusillin's tactic describes the chase: talk to him each time he stops until he fights.
 
 ## [0.3.1] - 2026-12-04
 

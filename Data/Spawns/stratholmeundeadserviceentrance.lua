@@ -5,9 +5,6 @@
 
 local _, ns = ...
 ns.Spawns.Add("stratholmeundeadserviceentrance", {
-	[1] = {
-		{ 0.5581, 0.6841, "Postmaster Malown", "boss", false, false, false },
-	},
 	[2] = {
 		{ 0.5724, 0.4611, "Nerub'enkan", "boss", false, false, false },
 		{ 0.7459, 0.4693, "Baroness Anastari", "boss", false, false, false },

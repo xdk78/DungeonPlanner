@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-16",
+ "updated": "2026-12-11",
  "slug": "upper-blackrock-spire",
  "name": "Upper Blackrock Spire",
  "kind": "dungeon",
@@ -253,8 +253,8 @@
    "floor": 7,
    "x": null,
    "y": null,
-   "note": "Kill Jed Runewatcher",
-   "point": "p5",
+   "note": "Kill Goraluk Anvilcrack",
+   "point": "p6",
    "approx": true
   },
   {
@@ -263,8 +263,8 @@
    "floor": 7,
    "x": null,
    "y": null,
-   "note": "Kill Goraluk Anvilcrack",
-   "point": "p6",
+   "note": "Kill Jed Runewatcher",
+   "point": "p5",
    "approx": true
   },
   {

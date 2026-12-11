@@ -2,7 +2,7 @@
   "schema": 1,
   "slug": "upper-blackrock-spire",
   "about": "Route bends through walkable space between consecutive stops (tools/route_paths.py). Moves and legs marked generated are redone by the tool; the others and the overrides are kept. The import block and the legs marked import come from an imported route (tools/import_routes.py); this tool computes only the legs that route does not cover.",
-  "map": {"6": "game map tiles BlackrockSpire\\BlackrockSpire6_"},
+  "map": {"6": "game map tiles BlackrockSpire\\BlackrockSpire6_", "7": "game map tiles BlackrockSpire\\BlackrockSpire7_"},
   "overrides": {},
   "import": {
     "from": "Forever Dungeon Routes 1.5.6, route 'default' (aetherflask.com, checked against the game's map data)",
@@ -13,9 +13,15 @@
     "check": {"rerouted": 0, "legs_ours": 0, "sides_left_out": 0, "flagged": 0},
     "fill": [
       {"point": "p2", "floor": 6, "at": [0.302, 0.215], "approx": true, "name": "Entrance (inside)"},
-      {"point": "p4", "floor": 6, "at": [0.3844, 0.3747], "approx": true, "name": "Solakar Flamewreath"}
+      {"point": "p4", "floor": 6, "at": [0.3844, 0.3747], "approx": true, "name": "Solakar Flamewreath"},
+      {"point": "p6", "floor": 7, "at": [0.3278, 0.249], "approx": true, "name": "Goraluk Anvilcrack"},
+      {"point": "p5", "floor": 7, "at": [0.3707, 0.2516], "approx": true, "name": "Jed Runewatcher"},
+      {"point": "p8", "floor": 7, "at": [0.4842, 0.2551], "approx": true, "name": "Warchief Rend Blackhand"},
+      {"point": "p9", "floor": 7, "at": [0.6349, 0.3102], "approx": true, "name": "The Beast"},
+      {"point": "p10", "floor": 7, "at": [0.3462, 0.5019], "approx": true, "name": "General Drakkisath"}
     ],
     "add": [
+      {"after": 8, "floor": 7, "at": [0.6458, 0.3736], "note": "Lord Valthalak (optional)", "approx": true}
     ],
     "side": [
       {"floor": 5, "name": "Way through this floor", "points": [[0.3711, 0.2972], [0.3666, 0.2501], [0.3669, 0.2387], [0.366, 0.2308], [0.3639, 0.2262], [0.3538, 0.215], [0.3522, 0.211], [0.3428, 0.1686], [0.3369, 0.1522], [0.331, 0.1402], [0.3255, 0.1356], [0.3177, 0.1347], [0.3082, 0.138], [0.3043, 0.144], [0.3024, 0.1567], [0.302, 0.215]]}
@@ -27,6 +33,11 @@
   ],
   "legs": [
     {"floor": 6, "from": [0.302, 0.215], "to": [0.3033, 0.2664], "bends": [[0.2998, 0.2652]], "import": "fdr"},
-    {"floor": 6, "from": [0.3033, 0.2664], "to": [0.3844, 0.3747], "bends": [[0.2998, 0.2666], [0.3002, 0.2792], [0.3098, 0.3575], [0.3206, 0.3627], [0.368, 0.3666], [0.3753, 0.3713], [0.376, 0.3752]], "import": "fdr"}
+    {"floor": 6, "from": [0.3033, 0.2664], "to": [0.3844, 0.3747], "bends": [[0.2998, 0.2666], [0.3002, 0.2792], [0.3098, 0.3575], [0.3206, 0.3627], [0.368, 0.3666], [0.3753, 0.3713], [0.376, 0.3752]], "import": "fdr"},
+    {"floor": 7, "from": [0.3278, 0.249], "to": [0.3707, 0.2516], "bends": [[0.3279, 0.2517]], "import": "fdr"},
+    {"floor": 7, "from": [0.3707, 0.2516], "to": [0.4842, 0.2551], "bends": [[0.3703, 0.2538], [0.382, 0.2625], [0.3881, 0.263], [0.4121, 0.2825], [0.4354, 0.2837], [0.4459, 0.2787], [0.4611, 0.2788], [0.4684, 0.2818], [0.4768, 0.2924], [0.484, 0.265]], "import": "fdr"},
+    {"floor": 7, "from": [0.4842, 0.2551], "to": [0.6349, 0.3102], "bends": [[0.484, 0.2732], [0.4801, 0.2742], [0.4782, 0.2802], [0.4761, 0.3345], [0.4775, 0.3513], [0.4845, 0.3732], [0.4925, 0.3613], [0.5241, 0.3591], [0.5378, 0.3619], [0.5425, 0.3723], [0.5443, 0.3931], [0.5441, 0.4381], [0.5498, 0.4533], [0.5634, 0.4698], [0.5754, 0.4714], [0.5844, 0.4654], [0.6079, 0.4244], [0.6205, 0.3956], [0.6313, 0.3527]], "import": "fdr"},
+    {"floor": 7, "from": [0.6349, 0.3102], "to": [0.6458, 0.3736], "bends": [[0.6312, 0.3716]], "import": "fdr"},
+    {"floor": 7, "from": [0.6458, 0.3736], "to": [0.3462, 0.5019], "bends": [[0.6309, 0.3763], [0.6235, 0.4319], [0.6143, 0.4588], [0.6029, 0.4763], [0.5753, 0.482], [0.5101, 0.4641], [0.4029, 0.4623], [0.3828, 0.4704]], "import": "fdr"}
   ]
 }
