@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-16",
+ "updated": "2026-12-11",
  "slug": "onyxias-lair",
  "name": "Onyxia's Lair",
  "kind": "raid",
@@ -19,6 +19,13 @@
    "url": "https://warcraft.wiki.gg/wiki/World_of_Warcraft:_Forever",
    "licence": "CC BY-SA 4.0, facts only; no text copied",
    "what": "The raid attunements Forever keeps (Seal of Ascension, Drakefire Amulet)"
+  },
+  {
+   "id": 4,
+   "name": "Method raid loot",
+   "url": "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair",
+   "licence": "web guide; facts only (item IDs); no text copied",
+   "what": "Onyxia's new Forever drops; their names and quality checked on Wowhead Forever's tooltips"
   }
  ],
  "bosses": [
@@ -145,6 +152,18 @@
      "item": 16939,
      "src": 1,
      "notable": true
+    },
+    {
+     "item": 278551,
+     "src": 4,
+     "notable": true,
+     "forever": true
+    },
+    {
+     "item": 278550,
+     "src": 4,
+     "notable": true,
+     "forever": true
     }
    ],
    "src": {

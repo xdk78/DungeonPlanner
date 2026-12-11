@@ -25,6 +25,17 @@ end
 -- Newest first by the entry's version; each entry is a function so the text follows the language chosen at runtime.
 -- items = { { heading, text, settingsGroup? } } (the card's Open Settings button goes to the first group named)
 local ENTRIES = {
+	["0.3.2"] = function()
+		return {
+			title = L["What's new in 0.3.2"],
+			items = {
+				{ L["Forever's first raids"],
+					L["Plans for The Barrow Deeps and Hyjal Summit: boss order, wings, the brooch door, tactics, ways in. Bosses not on the map yet."] },
+				{ L["Onyxia's Lair in more detail"],
+					L["Onyxia's plan now has her phases, the whelp caves, the Warders and both attunement chains."] },
+			},
+		}
+	end,
 	["0.3.1"] = function()
 		return {
 			title = L["What's new in 0.3.1"],

@@ -29,6 +29,13 @@
    "url": "https://github.com/openmap-world/openmap",
    "licence": "MIT",
    "what": "The game's uiMapID of each zone and city: the map an entrance and a summoning stone are placed on"
+  },
+  {
+   "id": 5,
+   "name": "Warcraft Tavern: WoW Forever raid guides (Hyjal Summit, Barrow Deeps)",
+   "url": "https://www.warcrafttavern.com/forever/guides/raids/",
+   "licence": "web guide; facts only (map spots, place names); hints in our own words",
+   "what": "The entrance spots of Forever's raids that OpenMap does not have yet, on the zone's map (0-100), and the other ways in"
   }
  ],
  "places": {
@@ -43,6 +50,22 @@
     1,
     2,
     4
+   ]
+  },
+  "barrow-deeps": {
+   "zone": "Mount Hyjal",
+   "zoneMap": 2482,
+   "zoneFaction": "neutral",
+   "entrance": {
+    "x": 70,
+    "y": 62
+   },
+   "hint": "Hills of east-central Hyjal; also from Winterspring and Blackmaw Hold",
+   "src": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "blackfathom-deeps": {
@@ -190,11 +213,18 @@
   "hyjal-summit": {
    "zone": "Mount Hyjal",
    "zoneMap": 2482,
+   "subzone": "Summit of Eternity",
    "zoneFaction": "neutral",
+   "entrance": {
+    "x": 89,
+    "y": 32
+   },
+   "hint": "At the very top of the mountain, near Nordrassil",
    "src": [
     1,
     2,
-    4
+    4,
+    5
    ]
   },
   "kroldok-stronghold": {

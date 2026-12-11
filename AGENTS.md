@@ -234,7 +234,8 @@ uv run --script $H/python/wowui.py render --game "$G" --dump $W/dump --out $W/pn
 with drawings and the drawing tools), `map-snap` (an own copy of the Deadmines with a route snapped to the corridors,
 the Route tool on), `map-min` (880 x 560), `map-large`, `notes-min`, `notes-own`, `runmode-first`,
 `runmode-middle`, `runmode-last`, `runmode-drift` (recording, off plan), `runmode-follow`, `runmode-lead` and `runmode-ask` (group sync: following the leader, leading, a plan the member lacks), `runs-plan` and `runs-compare` (two recorded
-runs), `party-pages` and `party-pages-min` (raid pages), `notes-window`, `share-tracking` (who has the plan), `share-sync` (the same while leading its run), `debug`,
+runs), `party-pages` and `party-pages-min` (raid pages), `map-unplaced-raid`, `runmode-unplaced-raid` and
+`party-pages-unplaced-raid` (Forever's raids, whose bosses have no position), `notes-window`, `share-tracking` (who has the plan), `share-sync` (the same while leading its run), `debug`,
 `confirm`; `--only a,b` draws some of them.
 Textures, atlases and fonts are the game's; the Settings panel and Blizzard templates are not drawn (use `/dp shots`).
 A grey placeholder is a game file this install has not downloaded; magenta, a file the client does not have.

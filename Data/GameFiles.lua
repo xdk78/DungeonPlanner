@@ -22,8 +22,9 @@
 -- (build 70938, read offline from a local install): Map.db2 gives each instance map its LoadingScreens row, and that row
 -- the file. Hall of Thanes (map 3065) -> row 693 -> 7963781; Ruins of Lordaeron (2999) -> 650 -> 7963782; Onyxia's Lair
 -- (249) -> 61 -> LoadScreenRaid; Ruins of Ahn'Qiraj (509) -> 184 -> LoadScreenAhnQiraj20man; Ahn'Qiraj Temple (531) ->
--- 185 -> LoadScreenAhnQiraj40man; Stratholme (329) -> 101 -> LoadScreenStrathome (sic). Hyjal Summit has no map row
--- with a loading screen; LoadScreenHyjal is the game's own Mount Hyjal picture. The file names are the community
+-- 185 -> LoadScreenAhnQiraj40man; Stratholme (329) -> 101 -> LoadScreenStrathome (sic). Hyjal Summit (2981) and The
+-- Barrow Deeps (3052) point at rows 649 and 646, which build 71346's table does not hold yet, so Hyjal Summit keeps
+-- LoadScreenHyjal, the game's own Mount Hyjal picture, and The Barrow Deeps has none. The file names are the community
 -- listfile's (wowdev/wow-listfile); each name's hash and file ID were checked in the client's root.
 
 local _, ns = ...

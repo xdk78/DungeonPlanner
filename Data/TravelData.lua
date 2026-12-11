@@ -123,9 +123,13 @@ ns.TravelData = {
 			iid = 3065,
 		},
 		["Hyjal Summit"] = {
+			e = { map = 2482, x = 0.89, y = 0.32 },
 			zone = "Mount Hyjal",
 			zm = 2482,
+			sub = "Summit of Eternity",
 			fac = "neutral",
+			hint = "At the very top of the mountain, near Nordrassil",
+			iid = 2981,
 		},
 		["Krol'dok Stronghold"] = {
 			e = { map = 2548, x = 0.375, y = 0.373 },
@@ -328,6 +332,14 @@ ns.TravelData = {
 			fac = "neutral",
 			hint = "Through the Gates, take the right portal",
 			iid = 531,
+		},
+		["The Barrow Deeps"] = {
+			e = { map = 2482, x = 0.7, y = 0.62 },
+			zone = "Mount Hyjal",
+			zm = 2482,
+			fac = "neutral",
+			hint = "Hills of east-central Hyjal; also from Winterspring and Blackmaw Hold",
+			iid = 3052,
 		},
 		["The Deadmines"] = {
 			e = { c = 0, x = -11207.8, y = 1681.2 },

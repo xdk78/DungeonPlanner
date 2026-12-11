@@ -1165,6 +1165,48 @@ V.views = {
 	runModeSync("ask"),
 	pagesView("party-pages"),
 	pagesView("party-pages-min", 880, 560),
+	-- Forever's raids, whose bosses have no position: the map, run mode on a boss and the raid pages of a copy.
+	{
+		name = "map-unplaced-raid",
+		setup = function()
+			openPlan("hyjal-summit", "map")
+		end,
+		window = window,
+	},
+	{
+		name = "runmode-unplaced-raid",
+		setup = function()
+			openPlan("barrow-deeps", "map")
+			ns.UI.FocusStep(3, { stay = true })
+			ns.RunMode.Show()
+			ns.RunMode.Refresh()
+			window():Hide()
+		end,
+		window = function()
+			return rawget(_G, "DungeonPlannerRunFrame")
+		end,
+		teardown = function()
+			closeAll()
+			window():Show()
+		end,
+	},
+	{
+		name = "party-pages-unplaced-raid",
+		setup = function()
+			closeAll()
+			ns.UI.SelectPlan(ns.Bundled.PREFIX .. "barrow-deeps")
+			local copy = ns.UI.CopyPlan(ns.UI.ctx:Plan())
+			ns.Pages.Add(copy, "Chillhowl", "e1")
+			ns.UI.SelectPlan(copy.id)
+			ns.db.ui.partyMode = "pages"
+			ns.UI.SelectTab("assignments")
+			ns.UI.RefreshPage()
+		end,
+		window = window,
+		teardown = function()
+			ns.db.ui.partyMode = "assignments"
+		end,
+	},
 	notesWindow(),
 	notesEmpty(),
 	shareTracking(),

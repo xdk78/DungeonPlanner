@@ -5,6 +5,19 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **The Barrow Deeps**: a recommended plan for Forever's 10-player raid, which opened on 9 December: the boss order, the
+  door to the last three bosses and the Brooch of the Wardens that opens it, tactics for the first five bosses, the
+  three ways in, and boss facts (abilities, drops, the brooch as a key).
+
+### Changed
+- **Hyjal Summit**: the plan follows the live raid: Bandalar first, then three wings of three bosses in any order, then
+  the Council of Thorns, Nythus the Dreambound and the Wild King. It has tactics for six bosses, boss facts (NPC IDs,
+  abilities, drops), the entrance at the top of Mount Hyjal and the raid's instance ID, so walking in is noticed.
+  The bosses of both raids are not on the map yet.
+- **Onyxia's Lair**: the plan has her three phases, the Onyxian Warders in the tunnel and the whelp caves (estimates),
+  both attunement chains as Forever has them, and her two new Forever drops.
+
 ## [0.3.1] - 2026-12-04
 
 No new files: a `/reload` is enough after updating from 0.3.0.

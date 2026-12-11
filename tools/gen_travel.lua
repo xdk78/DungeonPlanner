@@ -310,6 +310,14 @@ function M.Validate(openmap, placesDoc, slugs)
 			and num(p.stone.x) and num(p.stone.y)) then
 			err("%s: bad stone", at)
 		end
+		if p.entrance ~= nil then
+			local e = p.entrance
+			if not (type(e) == "table" and num(e.x) and num(e.y) and e.x >= 0 and e.x <= 100 and e.y >= 0 and e.y <= 100) then
+				err("%s: bad entrance", at)
+			elseif (openmap.entrances or {})[slug] then
+				err("%s: an entrance of its own while openmap.json has one", at)
+			end
+		end
 		for _, s in ipairs(p.src or {}) do
 			if not sources[s] then
 				err("%s: unknown source %s", at, tostring(s))
@@ -366,8 +374,9 @@ function M.Render(openmap, placesDoc, names, planInfo)
 		return names[a] < names[b]
 	end)
 	for _, slug in ipairs(slugs) do
-		local e = openmap.entrances[slug]
 		local p = placesDoc.places[slug]
+		local e = openmap.entrances[slug]
+			or (p and p.entrance and { map = p.zoneMap, x = p.entrance.x / 100, y = p.entrance.y / 100 })
 		if e or p then
 			local f = {}
 			if e and e.map then
@@ -492,7 +501,7 @@ local function main(args)
 	if report then
 		local e, p, s, noIid = 0, 0, 0, {}
 		for slug in pairs(slugs) do
-			e = e + (openmap.entrances[slug] and 1 or 0)
+			e = e + ((openmap.entrances[slug] or (placesDoc.places[slug] or {}).entrance) and 1 or 0)
 			p = p + (placesDoc.places[slug] and 1 or 0)
 			s = s + ((placesDoc.places[slug] or {}).stone and 1 or 0)
 			if placesDoc.places[slug] and not planInfo[slug].iid then
