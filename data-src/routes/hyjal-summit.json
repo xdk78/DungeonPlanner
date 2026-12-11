@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "slug": "hyjal-summit",
+  "about": "Route bends through walkable space between consecutive stops (tools/route_paths.py). Moves and legs marked generated are redone by the tool; the others and the overrides are kept.",
+  "map": {"2": "game minimap pictures, floor 2"},
+  "overrides": {},
+  "moves": [
+  ],
+  "legs": [
+  ]
+}

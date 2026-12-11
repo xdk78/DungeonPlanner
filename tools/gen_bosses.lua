@@ -1,11 +1,12 @@
 -- Generates the bundled boss facts (Data/Bosses/<slug>.lua) from data-src/bosses/*.json (schema: data-src/bosses/README.md).
 --   lua tools/gen_bosses.lua            writes Data/Bosses/<slug>.lua and the TOC block
 --   lua tools/gen_bosses.lua --check    writes nothing; exits 1 when the JSON is invalid, a boss of a recommended plan
---                                       (data-src/dungeons/*.json) has no entry, or a file on disk differs
+--                                       (data-src/dungeons/*.json) has no entry, two bosses share an encounterID, or a
+--                                       file on disk differs
 --   lua tools/gen_bosses.lua --report   also prints the coverage per field
 -- Plain Lua 5.1, run from the repository root. The output is deterministic. Only IDs, numbers and short tags ship (the
--- game supplies spell, item and creature text); quest titles, key names and the researcher's own notes on abilities
--- and keys are the exceptions.
+-- game supplies spell, item and creature text); quest titles, key names, the client's encounter names and the
+-- researcher's own notes on abilities and keys are the exceptions.
 
 local OUT_DIR = "Data/Bosses"
 local IN_DIR = "data-src/bosses"
@@ -122,6 +123,15 @@ function M.Validate(doc, file, plan)
 		if b.encounterID ~= nil and not (type(b.src) == "table" and b.src.encounterID ~= nil) then
 			err("%s: encounterID needs its source (src.encounterID)", at)
 		end
+		if b.encounterName ~= nil then
+			if type(b.encounterName) ~= "string" or b.encounterName == "" or #b.encounterName > 64 then
+				err("%s: encounterName must be a name of at most 64 bytes", at)
+			elseif b.encounterName == b.name then
+				err("%s: encounterName equals the name; leave it out", at)
+			elseif not (type(b.src) == "table" and b.src.encounterName ~= nil) then
+				err("%s: encounterName needs its source (src.encounterName)", at)
+			end
+		end
 		for _, m in ipairs(b.members or {}) do
 			if not isInt(m) then
 				err("%s: members must be integers", at)
@@ -165,8 +175,8 @@ function M.Validate(doc, file, plan)
 		for k, v in pairs(b.src or {}) do
 			src(v, at .. " " .. k)
 		end
-		local has = b.npcID or b.displayID or b.level or b.class or (b.abilities and #b.abilities > 0)
-			or (b.loot and #b.loot > 0)
+		local has = b.npcID or b.displayID or b.encounterID or b.level or b.class
+			or (b.abilities and #b.abilities > 0) or (b.loot and #b.loot > 0)
 		if not has and type(b.gap) ~= "string" then
 			err("%s: no data and no gap reason", at)
 		end
@@ -285,6 +295,9 @@ local function renderBoss(b)
 	end
 	if b.encounterID then
 		head[#head + 1] = "enc = " .. b.encounterID
+	end
+	if b.encounterName then
+		head[#head + 1] = "en = " .. q(b.encounterName)
 	end
 	if b.level then
 		head[#head + 1] = "lv = " .. (b.level == "??" and '"??"' or string.format("{ %d, %d }", b.level[1], b.level[2]))
@@ -416,6 +429,26 @@ function M.Render(doc, file)
 	return table.concat(out, "\n") .. "\n"
 end
 
+-- The errors for an encounter ID given to two bosses, in one file or in two: a kill would count for whichever is found
+-- first. `docs` = { { file, doc }, ... }.
+function M.DuplicateEncounters(docs)
+	local errs, first = {}, {}
+	for _, d in ipairs(docs) do
+		for _, b in ipairs(type(d.doc.bosses) == "table" and d.doc.bosses or {}) do
+			local id = b.encounterID
+			if id ~= nil then
+				local at = d.file .. " " .. tostring(b.name)
+				if first[id] then
+					errs[#errs + 1] = string.format("encounterID %s: both %s and %s", tostring(id), first[id], at)
+				else
+					first[id] = at
+				end
+			end
+		end
+	end
+	return errs
+end
+
 -- Main -------------------------------------------------------------------------------------------------------------------
 
 local function main(args)
@@ -448,6 +481,9 @@ local function main(args)
 		if not have[file] then
 			errors[#errors + 1] = file .. ": no file in " .. IN_DIR
 		end
+	end
+	for _, e in ipairs(M.DuplicateEncounters(docs)) do
+		errors[#errors + 1] = e
 	end
 	if #errors > 0 then
 		for _, e in ipairs(errors) do

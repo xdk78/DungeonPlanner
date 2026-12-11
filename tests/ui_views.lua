@@ -1165,16 +1165,24 @@ V.views = {
 	runModeSync("ask"),
 	pagesView("party-pages"),
 	pagesView("party-pages-min", 880, 560),
-	-- Forever's raids, whose bosses have no position: the map, run mode on a boss and the raid pages of a copy.
+	-- Forever's raids on the game's minimap pictures: Hyjal Summit's outdoor floor, The Barrow Deeps' caves, run mode on
+	-- a boss and the raid pages of a copy.
 	{
-		name = "map-unplaced-raid",
+		name = "map-hyjal-summit",
 		setup = function()
 			openPlan("hyjal-summit", "map")
 		end,
 		window = window,
 	},
 	{
-		name = "runmode-unplaced-raid",
+		name = "map-barrow-deeps",
+		setup = function()
+			openPlan("barrow-deeps", "map")
+		end,
+		window = window,
+	},
+	{
+		name = "runmode-barrow-deeps",
 		setup = function()
 			openPlan("barrow-deeps", "map")
 			ns.UI.FocusStep(3, { stay = true })
@@ -1191,7 +1199,7 @@ V.views = {
 		end,
 	},
 	{
-		name = "party-pages-unplaced-raid",
+		name = "party-pages-barrow-deeps",
 		setup = function()
 			closeAll()
 			ns.UI.SelectPlan(ns.Bundled.PREFIX .. "barrow-deeps")

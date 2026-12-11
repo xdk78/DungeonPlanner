@@ -52,6 +52,12 @@
    "forever": true
   },
   {
+   "id": 6,
+   "url": "local: the game's own files (minimap pictures, WMO rooms)",
+   "what": "the client's own files, read from a local install: the raid's minimap pictures and room layout (its WMO parts, named by the client's WMOAreaTable, wago.tools export of build 1.60.1.71346); every boss spot is an estimate read off these pictures",
+   "forever": true
+  },
+  {
    "id": 90,
    "url": "https://warcraft.wiki.gg/wiki/World_of_Warcraft:_Forever",
    "what": "instance origin: the dungeon and raid list marks each instance new in WoW: Forever or from the original game; the nine new dungeons confirmed by Warcraft Tavern's Forever dungeon announcement, the instance map IDs (2959-3065) by the client's DungeonEncounter table",
@@ -66,11 +72,11 @@
    "name": "Entrance (inside)",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.045,
+   "y": 0.175,
    "approx": true,
-   "source": 2,
-   "note": "Three ways in: Mount Hyjal, Winterspring and a portal in Blackmaw Hold."
+   "source": 6,
+   "note": "The hall the client names after the raid; which of the three ways in arrives here is not known. Three ways in: Mount Hyjal, Winterspring and a portal in Blackmaw Hold."
   },
   {
    "id": "p2",
@@ -78,11 +84,11 @@
    "name": "Chillhowl",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.33,
+   "y": 0.5,
    "approx": true,
-   "source": 2,
-   "note": "Drops a shard for the Brooch of the Wardens."
+   "source": 6,
+   "note": "In the big snow cavern, a guess from its frost fight. Drops a shard for the Brooch of the Wardens."
   },
   {
    "id": "p3",
@@ -90,11 +96,11 @@
    "name": "Elder Tangleclaw",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.536,
+   "y": 0.745,
    "approx": true,
-   "source": 2,
-   "note": "Drops a shard for the Brooch of the Wardens."
+   "source": 6,
+   "note": "The round den in the furbolg caves, south. Drops a shard for the Brooch of the Wardens."
   },
   {
    "id": "p4",
@@ -102,11 +108,11 @@
    "name": "Khalith the Dreadspinner",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.345,
+   "y": 0.17,
    "approx": true,
-   "source": 2,
-   "note": "Fought together with Broodweaver Arrax. Drops a shard for the Brooch of the Wardens."
+   "source": 6,
+   "note": "The web-covered dome in the north-west. Fought together with Broodweaver Arrax. Drops a shard for the Brooch of the Wardens."
   },
   {
    "id": "p5",
@@ -114,11 +120,11 @@
    "name": "Well of Sorrow",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.334,
+   "y": 0.245,
    "approx": true,
-   "source": 2,
-   "note": "Drops a shard for the Brooch of the Wardens."
+   "source": 6,
+   "note": "The round room with the dark well. Drops a shard for the Brooch of the Wardens."
   },
   {
    "id": "p6",
@@ -126,11 +132,11 @@
    "name": "Amethrax",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.5,
+   "y": 0.46,
    "approx": true,
-   "source": 2,
-   "note": "Drops a shard for the Brooch of the Wardens."
+   "source": 6,
+   "note": "Among the purple crystals at the cavern's east end. Drops a shard for the Brooch of the Wardens."
   },
   {
    "id": "p7",
@@ -138,11 +144,11 @@
    "name": "Warden door",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.555,
+   "y": 0.48,
    "approx": true,
-   "source": 2,
-   "note": "Opens with the Brooch of the Wardens, made from the five shards with standing with The Watchers. The last three bosses are behind it."
+   "source": 6,
+   "note": "Between the crystal cavern and the prison halls. Opens with the Brooch of the Wardens, made from the five shards with standing with The Watchers. The last three bosses are behind it."
   },
   {
    "id": "p8",
@@ -150,11 +156,11 @@
    "name": "Del'lynar Songwood",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.67,
+   "y": 0.48,
    "approx": true,
-   "source": 2,
-   "note": "Behind the warden door."
+   "source": 6,
+   "note": "The round hall in the middle of the prison. Behind the warden door."
   },
   {
    "id": "p9",
@@ -162,11 +168,11 @@
    "name": "Ravus and Darlissa",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.647,
+   "y": 0.334,
    "approx": true,
-   "source": 2,
-   "note": "Behind the warden door."
+   "source": 6,
+   "note": "A round hall on the prison's north side. Behind the warden door."
   },
   {
    "id": "p10",
@@ -174,11 +180,11 @@
    "name": "Sonya Darkhallow",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.79,
+   "y": 0.28,
    "approx": true,
-   "source": 4,
-   "note": "The end boss, behind the warden door."
+   "source": 6,
+   "note": "The octagon in the great hall to the east. The end boss, behind the warden door."
   }
  ],
  "route": [
@@ -186,8 +192,8 @@
    "step": 1,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.045,
+   "y": 0.175,
    "note": "Enter",
    "point": "p1",
    "approx": true
@@ -196,8 +202,8 @@
    "step": 2,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.33,
+   "y": 0.5,
    "note": "Chillhowl",
    "point": "p2",
    "approx": true
@@ -206,8 +212,8 @@
    "step": 3,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.536,
+   "y": 0.745,
    "note": "Elder Tangleclaw",
    "point": "p3",
    "approx": true
@@ -216,8 +222,8 @@
    "step": 4,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.345,
+   "y": 0.17,
    "note": "Khalith the Dreadspinner and Broodweaver Arrax",
    "point": "p4",
    "approx": true
@@ -226,8 +232,8 @@
    "step": 5,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.334,
+   "y": 0.245,
    "note": "Well of Sorrow",
    "point": "p5",
    "approx": true
@@ -236,8 +242,8 @@
    "step": 6,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.5,
+   "y": 0.46,
    "note": "Amethrax",
    "point": "p6",
    "approx": true
@@ -246,8 +252,8 @@
    "step": 7,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.555,
+   "y": 0.48,
    "note": "Open the warden door with the Brooch of the Wardens",
    "point": "p7",
    "approx": true
@@ -256,8 +262,8 @@
    "step": 8,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.67,
+   "y": 0.48,
    "note": "Del'lynar Songwood",
    "point": "p8",
    "approx": true
@@ -266,8 +272,8 @@
    "step": 9,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.647,
+   "y": 0.334,
    "note": "Ravus and Darlissa",
    "point": "p9",
    "approx": true
@@ -276,8 +282,8 @@
    "step": 10,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.79,
+   "y": 0.28,
    "note": "Sonya Darkhallow",
    "point": "p10",
    "approx": true
@@ -307,5 +313,5 @@
    "text": "Tanks swap after each Crystal Breaker. He pulses twice, attunes, breaks three times and then expels crystals: the raid turns clockwise around him, away from the crystals, and the fight is lost once they fill the room."
   }
  ],
- "notes": "A 10-player level 60 raid new in WoW: Forever, opened on 2026-12-09: an old night elf prison deep under Mount Hyjal; no attunement. Three ways in: the hills of east-central Mount Hyjal (about 70, 62), the Ruins of Kel'Theril south of Lake Kel'Theril in Winterspring (about 51, 47), and a raid portal inside Blackmaw Hold, behind its last boss. The first five bosses each drop a shard; with standing with The Watchers the shards become the Brooch of the Wardens, which opens the door to the last three (Del'lynar Songwood, Ravus and Darlissa, Sonya Darkhallow), so those take more than a first visit to reach. Whether the first five must be done in this order is not known. Early lists name the first boss Deepscar Matriarch; in the live raid it is Chillhowl. No boss is placed on the map yet."
+ "notes": "A 10-player level 60 raid new in WoW: Forever, opened on 2026-12-09: an old night elf prison deep under Mount Hyjal; no attunement. Three ways in: the hills of east-central Mount Hyjal (about 70, 62), the Ruins of Kel'Theril south of Lake Kel'Theril in Winterspring (about 51, 47), and a raid portal inside Blackmaw Hold, behind its last boss. The first five bosses each drop a shard; with standing with The Watchers the shards become the Brooch of the Wardens, which opens the door to the last three (Del'lynar Songwood, Ravus and Darlissa, Sonya Darkhallow), so those take more than a first visit to reach. Whether the first five must be done in this order is not known. Early lists name the first boss Deepscar Matriarch; in the live raid it is Chillhowl. Every boss spot is an estimate read off the raid's own minimap pictures."
 }

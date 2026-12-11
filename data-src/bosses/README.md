@@ -60,13 +60,25 @@ Rules (docs/DATA-SOURCES.md has the credits):
 - `npcID`, `displayID`: positive integers (`displayID` feeds `SetPortraitTextureFromCreatureDisplayID`). `level`:
   `[min, max]` or `"??"` (a skull level). `class`: `normal`, `elite`, `rareelite`, `worldboss`, `rare` (the game's
   `UnitClassification` names).
-- `encounterID` (optional, with `src.encounterID`): the encounter ID `ENCOUNTER_END` and `BOSS_KILL` report. Only the
-  wings that share one instance ID carry it (Scarlet Monastery, Dire Maul, Stratholme, Lower Blackrock Spire): the run
-  recorder learns a run's wing from the first kill whose ID belongs to one wing (docs/ARCHITECTURE.md, Run recorder).
-  Taken from warcraft.wiki.gg's DungeonEncounterID list (classic IDs, not checked on Forever); a boss the list does not
-  name exactly (Bloodmage Thalnos, Scarlet Commander Mograine, Pusillin, Stratholme's Malor the Zealous, Cannon Master
-  Willey, Archivist Galford, Baron Rivendare, Postmaster Malown) or names only with a later expansion's ID (Upper
-  Blackrock Spire) is left out.
+- `encounterID` (optional, with `src.encounterID`): the encounter ID `ENCOUNTER_END`, `BOSS_KILL` and the instance lock
+  report. A plan boss without an ID of its own or from the journal takes this one (`Journal.EncounterIds`), so kills and
+  the lock find it. Two groups carry it:
+  - The wings that share one instance ID (Scarlet Monastery, Dire Maul, Stratholme, Lower Blackrock Spire): the run
+    recorder learns a run's wing from the first kill whose ID belongs to one wing (docs/ARCHITECTURE.md, Run recorder).
+    Taken from warcraft.wiki.gg's DungeonEncounterID list and checked against the Forever client's DungeonEncounter
+    table and hotfix rows (build 1.60.1.71346; 2026-12-11): every ID is there with the plan's instance map and the
+    boss's name. A boss the list does not name exactly is left out (Bloodmage Thalnos, Scarlet Commander Mograine,
+    Pusillin, Stratholme's Malor the Zealous, Cannon Master Willey, Archivist Galford, Baron Rivendare, Postmaster
+    Malown, Upper Blackrock Spire's bosses); the client's table has all of them but Mograine, not added yet.
+  - Forever's raids (The Barrow Deeps, Hyjal Summit): read from the client's DungeonEncounter table and the hotfixes the
+    client downloads (build 1.60.1.71346), which win over the table (it still names Chillhowl "Yeti"). The Barrow Deeps'
+    Ravus and Darlissa has none: the client's two encounters left over, Torment of the Sayaad (3485) and Umbrinoth
+    (3488), are not known to be that fight.
+- `encounterName` (optional, with `src.encounterName`): the client's English name of the encounter where it differs
+  from `name` (Hyjal Summit's "Priestess of the Eclipse" is Anara Chillwind). The instance lock lists encounters by that
+  name, so the tracker offers it besides the plan's (`Tracker.hereBosses`). It is the enUS client's name: on other
+  clients the lock gives a translated one, which matches only after a kill of that boss has told the addon its name in
+  that language.
 - `abilities`: at most 8, in the order a source lists them. `spell` is a spell ID. `tags` (any of `interrupt`, `dispel`,
   `tank`, `healer`, `enrage`, `deadly`, `bleed`, `control`, `aoe`, `adds`) say what a player should do or watch for;
   the UI shows them localised. `note` (at most 160 characters, plain text) is ours. Tags a source states (the wiki marks

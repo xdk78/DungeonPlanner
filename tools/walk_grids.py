@@ -20,13 +20,14 @@ Which pictures (docs/DATA-SOURCES.md, "Walkability grids"):
      under the MIT licence (docs/licenses/SantiagoReyes-maps.md). Key "r:<file>". The Dungeon Journal and Forever Dungeon Routes
      addons draw these same pictures, so their floors use this grid; nothing is derived from those addons' files. His
      open outdoor maps get none (data-src/walkgrids.json says why).
-  3. The game's minimap pictures, composed as Data/MinimapArtData.lua places them, for floors that have neither (the
-     old Scholomance's four floors). Key "m:<instance key>:<floor>", in the minimap map's own space.
+  3. The game's minimap pictures, composed as Data/MinimapArtData.lua places them, for building floors that have
+     neither (the old Scholomance's four floors, the raids' indoor floors). Key "m:<instance key>:<floor>", in the
+     minimap map's own space.
 
 How: the walkable mask of tools/route_paths.py (lighter, less saturated floor; only what is drawn on the blank parchment
 the old dungeon maps, and Santiago Reyes' maps, are painted on; the "overrides" of data-src/routes/*.json apply to the
 pictures they were made on, data-src/walkgrids.json's settings over them), all its large parts kept; for the minimap
-floors, what the pictures draw. A cell is floor when enough of it is floor, or when the floor's middle line (its
+floors, what the pictures draw, with the same overrides' fixes. A cell is floor when enough of it is floor, or when the floor's middle line (its
 skeleton) runs through it, so corridors narrower than a cell stay open. A cell that is not floor but drawn (walls,
 doors, outlines inside the dungeon) is rough: a path crosses it only at a high price, where the floor alone does not
 connect two stops; the blank parchment is never crossed.
@@ -154,42 +155,6 @@ def floor_key(instances, reyes, minimap, plan, index):
 def reyes_picture(reyes_work: Path, file: str) -> Image.Image:
     """Santiago Reyes' published map at the size the addon draws it (tools/reyes_maps.py strips())."""
     return reyes_maps.source(reyes_work, file).resize((reyes_maps.WIDTH, reyes_maps.HEIGHT), Image.LANCZOS)
-
-
-def minimap_picture(world, d, px_per_yard):
-    """The floor composed from its minimap pictures as Data/MinimapArt.lua draws it (RGBA, transparent outside)."""
-    W, H = max(1, round(d["w"] * px_per_yard)), max(1, round(d["h"] * px_per_yard))
-    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    for p in d["pieces"]:
-        fid, x, y, w, h = p[:5]
-        ulx, uly, llx, lly, urx, ury = p[5:11]
-        im = world.image(fid)
-        if im is None:
-            continue
-        tw, th = im.size
-        x0, y0 = round(x * px_per_yard), round(y * px_per_yard)
-        bw, bh = max(1, round(w * px_per_yard)), max(1, round(h * px_per_yard))
-        # Output pixel (i, j) of the box -> texture (u, v) -> picture pixel; outside the picture stays transparent.
-        coeffs = ((urx - ulx) * tw / bw, (llx - ulx) * tw / bh, ulx * tw,
-                  (ury - uly) * th / bw, (lly - uly) * th / bh, uly * th)
-        patch = im.transform((bw, bh), Image.Transform.AFFINE, coeffs, resample=Image.Resampling.BILINEAR,
-                             fillcolor=(0, 0, 0, 0))
-        canvas.alpha_composite(patch, (max(0, x0), max(0, y0)), (max(0, -x0), max(0, -y0)))
-    return canvas
-
-
-def minimap_mask(img: Image.Image):
-    """What a building's minimap pictures draw is its floor: opaque and not black, cleaned like route_paths' masks."""
-    a = np.asarray(img).astype(np.float32)
-    drawn = (a[..., 3] > 128) & (a[..., :3].max(2) > 24)
-    drawn = ndimage.binary_opening(drawn, rp._disk(1))
-    drawn = ndimage.binary_closing(drawn, rp._disk(2), border_value=0)
-    holes = ndimage.binary_fill_holes(drawn) & ~drawn
-    lab, n = ndimage.label(holes)
-    if n:
-        sizes = ndimage.sum(holes, lab, range(1, n + 1))
-        drawn |= np.isin(lab, 1 + np.flatnonzero(sizes <= 200))
-    return drawn
 
 
 def big_parts(mask, part):
@@ -465,7 +430,7 @@ def main(argv=None):
         for index, d in items:
             if d and d.get("source") == "building":
                 scale = 1000.0 / max(d["w"], d["h"])
-                pictures[f"m:{key}:{index}"], kinds[f"m:{key}:{index}"] = minimap_picture(world, d, scale), "minimap"
+                pictures[f"m:{key}:{index}"], kinds[f"m:{key}:{index}"] = mm.minimap_picture(world, d, scale), "minimap"
     # The routes files' overrides, on the pictures they were made on; the plans' legs, for --measure.
     overrides, legs = {}, []
     for plan in plans:
@@ -500,11 +465,12 @@ def main(argv=None):
         if mine.get("skip"):
             log(f"{key}: no grid: {mine['skip']}")
             continue
+        opts = dict(overrides.get(key, {}), **mine)
         if kinds[key] == "minimap":
-            mask = minimap_mask(img)
+            mask = mm.minimap_mask(img)
+            rp.hand_fixes(mask, opts)
             region = mask
         else:
-            opts = dict(overrides.get(key, {}), **mine)
             o = dict(rp.DEFAULTS, **{k: v for k, v in opts.items() if k in rp.DEFAULTS})
             mask, _t, region = rp.walkable(img, [], opts, backgrounds[kinds[key]], keep_all=True)
             mask = big_parts(mask, o["part"])

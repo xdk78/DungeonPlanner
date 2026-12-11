@@ -30,7 +30,8 @@ How (formats: wowdev.wiki ADT/v18, WDT, WMO, Minimap; the client's own tables):
      affine transform per floor (6 numbers), stored with the floor; the addon draws the plan through it. Classic floors
      whose plans are in the old dungeon map's space (Scholomance) use the game's map rectangle (UiMapAssignment, as
      Forever Dungeon Routes lists it) instead. The boss positions Forever Dungeon Routes gives are compared with the
-     plan's after the transform (the log says how far apart they are, in yards).
+     plan's after the transform (the log says how far apart they are, in yards). Plans placed on this map itself
+     (planSpace "map": the raids, which no provider draws) keep the given rectangle and the identity transform.
   5. Preview pictures (map with the plan's route, stops and markers drawn on it) in the work folder, to check each floor
      by eye. Keep the work folder outside the repository: it holds game art.
 
@@ -53,6 +54,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import import_routes as ir
@@ -489,6 +491,9 @@ def plan_to_world(entry, plan, fdr, fdj, game, log):
     """A function plan (x, y) -> world (north, west) for this floor, and a description, or (None, reason)."""
     fl = entry["floor"]
     src = entry.get("planSpace", "provider")
+    if src == "map":
+        nmax, wmax, nmin, wmin = entry["rect"]
+        return (lambda x, y: (nmax - y * (nmax - nmin), wmax - x * (wmax - wmin))), "the map's own rectangle"
     info = fdr["floors"].get(entry.get("fdr")) if entry.get("fdr") else None
     if src == "uimap":
         if not info or not info.get("world"):
@@ -524,6 +529,44 @@ def plan_points(plan, floor):
             for p in r["points"]:
                 pts.append((p["x"], p["y"], "stop" if p.get("step") else "bend", ""))
     return pts
+
+
+def minimap_picture(world, d, px_per_yard):
+    """The floor composed from its minimap pictures as Data/MinimapArt.lua draws it (RGBA, transparent outside)."""
+    W, H = max(1, round(d["w"] * px_per_yard)), max(1, round(d["h"] * px_per_yard))
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for p in d["pieces"]:
+        fid, x, y, w, h = p[:5]
+        ulx, uly, llx, lly, urx, ury = p[5:11]
+        im = world.image(fid)
+        if im is None:
+            # A hole in the floor would become wall in the masks and grids made from it.
+            raise SystemExit(f"minimap picture {fid} cannot be read (not downloaded, or encrypted with a key the client's "
+                             "hotfix cache does not hold)")
+        tw, th = im.size
+        x0, y0 = round(x * px_per_yard), round(y * px_per_yard)
+        bw, bh = max(1, round(w * px_per_yard)), max(1, round(h * px_per_yard))
+        # Output pixel (i, j) of the box -> texture (u, v) -> picture pixel; outside the picture stays transparent.
+        coeffs = ((urx - ulx) * tw / bw, (llx - ulx) * tw / bh, ulx * tw,
+                  (ury - uly) * th / bw, (lly - uly) * th / bh, uly * th)
+        patch = im.transform((bw, bh), Image.Transform.AFFINE, coeffs, resample=Image.Resampling.BILINEAR,
+                             fillcolor=(0, 0, 0, 0))
+        canvas.alpha_composite(patch, (max(0, x0), max(0, y0)), (max(0, -x0), max(0, -y0)))
+    return canvas
+
+
+def minimap_mask(img: Image.Image):
+    """What a building's minimap pictures draw is its floor: opaque and not black, cleaned like route_paths' masks."""
+    a = np.asarray(img).astype(np.float32)
+    drawn = (a[..., 3] > 128) & (a[..., :3].max(2) > 24)
+    drawn = ndimage.binary_opening(drawn, rp._disk(1))
+    drawn = ndimage.binary_closing(drawn, rp._disk(2), border_value=0)
+    holes = ndimage.binary_fill_holes(drawn) & ~drawn
+    lab, n = ndimage.label(holes)
+    if n:
+        sizes = ndimage.sum(holes, lab, range(1, n + 1))
+        drawn |= np.isin(lab, 1 + np.flatnonzero(sizes <= 200))
+    return drawn
 
 
 def preview(world, pieces, rect, plan, floor, xf, fdr_bosses, path: Path):
@@ -646,24 +689,30 @@ def main(argv=None):
         pts = plan_points(plan, fl)
         wpts = [to_world(x, y) for x, y, *_ in pts]
         mode = entry.get("rect", "content")
-        if isinstance(mode, list):
-            rect = list(mode)
-        elif mode == "fdr":
-            n0, w0, n1, w1 = fdr["floors"][entry["fdr"]]["world"]
-            rect = [n1, w1, n0, w0]
+        if entry.get("planSpace") == "map":
+            rect = list(mode)  # the plan's own frame: kept as it is
         else:
-            rect = content_rect(world, pieces)
-        for n, w in wpts:
-            rect = [max(rect[0], n), max(rect[1], w), min(rect[2], n), min(rect[3], w)]
-        pad = entry.get("pad", 0.04) * max(rect[0] - rect[2], rect[1] - rect[3])
-        rect = [round(rect[0] + pad, 1), round(rect[1] + pad, 1), round(rect[2] - pad, 1), round(rect[3] - pad, 1)]
+            if isinstance(mode, list):
+                rect = list(mode)
+            elif mode == "fdr":
+                n0, w0, n1, w1 = fdr["floors"][entry["fdr"]]["world"]
+                rect = [n1, w1, n0, w0]
+            else:
+                rect = content_rect(world, pieces)
+            for n, w in wpts:
+                rect = [max(rect[0], n), max(rect[1], w), min(rect[2], n), min(rect[3], w)]
+            pad = entry.get("pad", 0.04) * max(rect[0] - rect[2], rect[1] - rect[3])
+            rect = [round(rect[0] + pad, 1), round(rect[1] + pad, 1), round(rect[2] - pad, 1), round(rect[3] - pad, 1)]
         W, H = rect[1] - rect[3], rect[0] - rect[2]
 
         def to_map(n, w, rect=rect, W=W, H=H):
             return (rect[1] - w) / W, (rect[0] - n) / H
 
         grid = [(x / 4, y / 4) for x in range(5) for y in range(5)]
-        xf = affine_fit(grid, [to_map(*to_world(x, y)) for x, y in grid])
+        if entry.get("planSpace") == "map":
+            xf = [1, 0, 0, 0, 1, 0]
+        else:
+            xf = affine_fit(grid, [to_map(*to_world(x, y)) for x, y in grid])
         # Forever Dungeon Routes' own boss positions on this floor, through its frame, against the plan's bosses.
         fdr_bosses = []
         info = fdr["floors"].get(entry.get("fdr")) if entry.get("fdr") else None

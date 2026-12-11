@@ -58,7 +58,7 @@ import route_paths as rp
 
 REPO = rp.REPO
 OUT_DIR = REPO / "data-src" / "subzones"
-BUILD = "1.60.1.71037"
+BUILD = "1.60.1.71346"
 LOCALES = ["enUS", "deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"]
 WAGO = "https://wago.tools/db2/{table}/csv?build={build}&locale={locale}"
 MIN_SHARE = 0.25
@@ -486,7 +486,7 @@ def main(argv=None):
     fdr = ir.load_fdr(fdr_root)
     plans, instances = rp.load_repo()
     minimaps = json.loads((REPO / "data-src" / "minimaps.json").read_text(encoding="utf-8"))["floors"]
-    game_slugs = {e["slug"] for e in minimaps if e.get("planSpace", "provider") == "provider"}
+    game_slugs = {e["slug"] for e in minimaps if e.get("planSpace", "provider") in ("provider", "map")}
     by_key = {ir.norm_key(instances, d["name"]): d for d in fdr["dungeons"]}
     changed = []
 

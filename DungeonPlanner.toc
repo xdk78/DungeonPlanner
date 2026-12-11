@@ -153,6 +153,7 @@ Data\Plans\zulgurub.lua
 
 # BEGIN generated spawns (tools/gen_spawns.lua)
 Data\Spawns\alcazprison.lua
+Data\Spawns\barrowdeeps.lua
 Data\Spawns\blackfathomdeeps.lua
 Data\Spawns\blackmawhold.lua
 Data\Spawns\blackrockdepths.lua
@@ -166,6 +167,7 @@ Data\Spawns\drownedcity.lua
 Data\Spawns\excavationsitewetlands.lua
 Data\Spawns\gnomeregan.lua
 Data\Spawns\hallofthanes.lua
+Data\Spawns\hyjalsummit.lua
 Data\Spawns\kroldokstronghold.lua
 Data\Spawns\lowerblackrockspire.lua
 Data\Spawns\maraudon.lua

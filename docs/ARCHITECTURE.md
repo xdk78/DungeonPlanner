@@ -343,8 +343,11 @@ feed it, none of them from the combat log:
   `Util.Plain`; `RequestRaidInfo` is asked for at most every 10 s, and the read its answer triggers does not ask again).
   The lock lists bosses by name only, so `Progress.DeadByName` matches a name to a plan boss (every plan made for the
   instance, saved or recommended) by its plain name, and only when that name belongs to exactly one boss ID: the
-  journal's name, the plan's own, and the name `ENCOUNTER_END` gave at the player's earlier kill (`Progress.NameOf`; the
-  only one in the client's language while the journal is empty). A secret, missing or unknown name marks nothing. A
+  journal's name, the plan's own, the game's English encounter name from the bundled boss facts where it differs
+  (`BossData.GameEncounter`: Hyjal Summit's "Priestess of the Eclipse" is Anara Chillwind), and the name
+  `ENCOUNTER_END` gave at the player's earlier kill (`Progress.NameOf`; the only one in the client's language while the
+  journal is empty). A boss has an ID from the plan, the journal, or else the bundled boss facts (`Journal.EncounterIds`;
+  Forever's raids and the wings that share an instance ID carry one). A secret, missing or unknown name marks nothing. A
   match is `Progress.MarkDeadOnJoin`: killed in the run (`run.pre[id]`), not in the lifetime counts, and no
   run-recorder kill. `BOSSES_FOUND_DEAD` moves run mode past their steps (`RunMode.OnFoundDead`, never back, not while
   following a leader).

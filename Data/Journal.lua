@@ -372,7 +372,8 @@ function Journal.EncounterFor(plan, enc)
 	return pairing(plan)[enc.id]
 end
 
--- The IDs to use for a plan boss: its own, else the matched journal boss's. Returns ejEncounterID, dungeonEncounterID.
+-- The IDs to use for a plan boss: its own, else the matched journal boss's; the encounter ID last from the bundled boss
+-- facts (Forever's journal is empty). Returns ejEncounterID, dungeonEncounterID.
 function Journal.EncounterIds(plan, enc)
 	if type(enc) ~= "table" then
 		return nil, nil
@@ -385,7 +386,7 @@ function Journal.EncounterIds(plan, enc)
 			dungeon = dungeon or j.dungeonEncounterID
 		end
 	end
-	return ej, dungeon
+	return ej, dungeon or ns.BossData.GameEncounter(plan, enc)
 end
 
 -- function(enc) -> the encounter ID ENCOUNTER_END reports for a boss of `plan` (its own, else the journal's).

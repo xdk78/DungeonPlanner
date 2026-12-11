@@ -10,17 +10,18 @@ placed.
 
 | Kind | Count | Where it comes from | Accuracy |
 |---|---|---|---|
-| `boss` | 178 | the recommended plans' boss markers (`data-src/dungeons`; OpenMap's boss pins, MIT, for most) | 152 measured pins, 26 estimates read off the map art |
+| `boss` | 198 | the recommended plans' boss markers (`data-src/dungeons`; OpenMap's boss pins, MIT, for most) | 152 measured pins, 46 estimates read off the map art |
 | `mob` | 19 | the plans' trash packs (named after the pack, not one creature) | estimates (`approx`) |
 | `npc` | 5 | the plans' quest NPCs inside the dungeon | estimates (`approx`) |
 | `rare`, `elite` | 0 | nothing placed yet | |
 
-303 points in 41 of the 44 instances (77 floors; `--report`, 2026-12-11); 47 of the bosses carry an NPC ID (checked on Wowhead Classic). No
+323 points in 43 of the 44 instances (82 floors; `--report`, 2026-12-11); 47 of the bosses carry an NPC ID (checked on Wowhead Classic). No
 levels. `elite` is set for bosses only (the research does not say which trash is elite). Points of the zone outside an
 instance are left out, as are plan markers without a position.
 
 | Instance key | Spawns per floor (floor:count) |
 |---|---|
+| barrowdeeps | 1:8 |
 | blackfathomdeeps | 1:7 2:2 3:1 |
 | blackrockdepths | 1:7 2:12 |
 | blackwinglair | 1:2 3:3 4:3 |
@@ -32,6 +33,7 @@ instance are left out, as are plan markers without a position.
 | excavationsitewetlands | 1:3 |
 | gnomeregan | 1:2 2:2 3:2 4:1 |
 | hallofthanes | 1:6 |
+| hyjalsummit | 1:8 2:2 3:1 4:1 |
 | lowerblackrockspire | 1:1 2:2 3:1 4:1 5:3 6:1 |
 | maraudon | 1:4 2:4 |
 | moltencore | 1:10 |
@@ -58,8 +60,9 @@ instance are left out, as are plan markers without a position.
 `lua tools/gen_spawns.lua --report` prints this table from the current data.
 
 **Gaps.** Nothing at all for Alcaz Prison, Blackmaw Hold, The Drowned City, Krol'dok Stronghold, The Shaper's Terrace,
-Hyjal Summit, The Barrow Deeps, Naxxramas, Scholomance and the Scarlet Monastery Armory and Cathedral (their research
-has no positions; no source with a permissive licence places the two Forever raids' enemies yet).
+Naxxramas, Scholomance and the Scarlet Monastery Armory and Cathedral (their research has no positions). Hyjal Summit
+and The Barrow Deeps have their bosses only, at estimated spots; no source with a permissive licence places the two
+Forever raids' trash yet.
 Everywhere else ordinary trash is missing except the few packs above: the layer is far from the mob-by-mob picture
 Questie draws in the open world.
 

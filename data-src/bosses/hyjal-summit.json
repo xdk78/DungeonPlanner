@@ -33,12 +33,21 @@
    "url": "https://warcraft.wiki.gg/wiki/Hyjal_Summit_(instance)",
    "licence": "CC BY-SA 4.0, facts and IDs only; no text copied",
    "what": "The raid's bosses at skull level (??); Bandalar's and Valdrus Blackthorne's (the Wild King's) NPC pages"
+  },
+  {
+   "id": 5,
+   "name": "Game client",
+   "url": "local: the game client's DungeonEncounter table (build 1.60.1.71346) and the hotfixes the client downloads",
+   "licence": "facts only (encounter IDs and the game's own encounter names)",
+   "what": "The encounter ID ENCOUNTER_END and the instance lock report for each boss, and the English name the client gives the encounter where it differs from the boss's (read from a local install, enUS)"
   }
  ],
  "bosses": [
   {
    "point": "p2",
    "name": "Bandalar",
+   "encounterID": 3337,
+   "encounterName": "Bandalar, Summit Guardian",
    "npcID": 249790,
    "level": "??",
    "class": "elite",
@@ -97,12 +106,15 @@
    "src": {
     "npcID": 4,
     "level": 4,
-    "class": 1
+    "class": 1,
+    "encounterID": 5,
+    "encounterName": 5
    }
   },
   {
    "point": "p3",
    "name": "Ancient of Decay",
+   "encounterID": 3344,
    "npcID": 250076,
    "level": "??",
    "class": "elite",
@@ -150,12 +162,14 @@
    "src": {
     "npcID": 1,
     "level": 4,
-    "class": 1
+    "class": 1,
+    "encounterID": 5
    }
   },
   {
    "point": "p4",
    "name": "Time-Lost Battalion",
+   "encounterID": 3339,
    "level": "??",
    "loot": [
     {
@@ -165,12 +179,15 @@
     }
    ],
    "src": {
-    "level": 4
+    "level": 4,
+    "encounterID": 5
    }
   },
   {
    "point": "p5",
    "name": "Sylvestris Dusksong",
+   "encounterID": 3340,
+   "encounterName": "Sylvestris and Stormwraith",
    "npcID": 257638,
    "level": "??",
    "class": "elite",
@@ -189,12 +206,15 @@
    "src": {
     "npcID": 1,
     "level": 4,
-    "class": 1
+    "class": 1,
+    "encounterID": 5,
+    "encounterName": 5
    }
   },
   {
    "point": "p6",
    "name": "Old Gloomlurker",
+   "encounterID": 3338,
    "npcID": 250070,
    "level": "??",
    "class": "elite",
@@ -208,12 +228,14 @@
    "src": {
     "npcID": 1,
     "level": 4,
-    "class": 1
+    "class": 1,
+    "encounterID": 5
    }
   },
   {
    "point": "p7",
    "name": "Gharalis the Abyssal",
+   "encounterID": 3345,
    "npcID": 250075,
    "level": "??",
    "class": "elite",
@@ -227,12 +249,14 @@
    "src": {
     "npcID": 1,
     "level": 4,
-    "class": 1
+    "class": 1,
+    "encounterID": 5
    }
   },
   {
    "point": "p8",
    "name": "Kathris the Haunted",
+   "encounterID": 3346,
    "level": "??",
    "loot": [
     {
@@ -242,12 +266,15 @@
     }
    ],
    "src": {
-    "level": 4
+    "level": 4,
+    "encounterID": 5
    }
   },
   {
    "point": "p9",
    "name": "Anara Chillwind",
+   "encounterID": 3341,
+   "encounterName": "Priestess of the Eclipse",
    "npcID": 249787,
    "level": "??",
    "class": "elite",
@@ -266,12 +293,16 @@
    "src": {
     "npcID": 1,
     "level": 4,
-    "class": 1
+    "class": 1,
+    "encounterID": 5,
+    "encounterName": 5
    }
   },
   {
    "point": "p10",
    "name": "Elder Minderel",
+   "encounterID": 3342,
+   "encounterName": "The Restoration of Ala'ro",
    "npcID": 253861,
    "level": "??",
    "class": "elite",
@@ -285,12 +316,15 @@
    "src": {
     "npcID": 1,
     "level": 4,
-    "class": 1
+    "class": 1,
+    "encounterID": 5,
+    "encounterName": 5
    }
   },
   {
    "point": "p11",
    "name": "Tracker Stillwind",
+   "encounterID": 3343,
    "npcID": 250074,
    "level": "??",
    "class": "elite",
@@ -308,12 +342,14 @@
    "src": {
     "npcID": 1,
     "level": 4,
-    "class": 1
+    "class": 1,
+    "encounterID": 5
    }
   },
   {
    "point": "p12",
    "name": "Council of Thorns",
+   "encounterID": 3347,
    "level": "??",
    "loot": [
     {
@@ -323,12 +359,14 @@
     }
    ],
    "src": {
-    "level": 4
+    "level": 4,
+    "encounterID": 5
    }
   },
   {
    "point": "p13",
    "name": "Nythus the Dreambound",
+   "encounterID": 3348,
    "npcID": 250078,
    "level": "??",
    "class": "elite",
@@ -347,12 +385,14 @@
    "src": {
     "npcID": 1,
     "level": 4,
-    "class": 1
+    "class": 1,
+    "encounterID": 5
    }
   },
   {
    "point": "p14",
    "name": "The Wild King",
+   "encounterID": 3349,
    "npcID": 250079,
    "level": "??",
    "class": "elite",
@@ -366,7 +406,8 @@
    "src": {
     "npcID": 4,
     "level": 4,
-    "class": 1
+    "class": 1,
+    "encounterID": 5
    }
   }
  ]

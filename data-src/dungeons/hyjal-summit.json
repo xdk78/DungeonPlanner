@@ -18,6 +18,24 @@
    "floor": 1,
    "name": "Hyjal Summit",
    "instanceMapID": 2981
+  },
+  {
+   "uiMapID": null,
+   "floor": 2,
+   "name": "The Undergrove",
+   "instanceMapID": 2981
+  },
+  {
+   "uiMapID": null,
+   "floor": 3,
+   "name": "Emerald Antechamber",
+   "instanceMapID": 2981
+  },
+  {
+   "uiMapID": null,
+   "floor": 4,
+   "name": "Dreambound Pinnacle",
+   "instanceMapID": 2981
   }
  ],
  "sources": [
@@ -58,6 +76,12 @@
    "forever": true
   },
   {
+   "id": 7,
+   "url": "local: the game's own files (minimap pictures, WMO rooms)",
+   "what": "the client's own files, read from a local install: the raid's minimap pictures and room layout (its WMO parts, named by the client's WMOAreaTable, wago.tools export of build 1.60.1.71346) and its sound emitters (SoundEmitters, the same build), which mark the Time-Lost Battalion's and the Verdant Labyrinth's areas; every boss spot is an estimate read off these pictures",
+   "forever": true
+  },
+  {
    "id": 90,
    "url": "https://warcraft.wiki.gg/wiki/World_of_Warcraft:_Forever",
    "what": "instance origin: the dungeon and raid list marks each instance new in WoW: Forever or from the original game; the nine new dungeons confirmed by Warcraft Tavern's Forever dungeon announcement, the instance map IDs (2959-3065) by the client's DungeonEncounter table",
@@ -84,11 +108,11 @@
    "name": "Bandalar",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.336,
+   "y": 0.479,
    "approx": true,
-   "source": 2,
-   "note": "Bandalar, Summit Guardian, at the Rootspire. Always first: his fall opens the three wings."
+   "source": 7,
+   "note": "On the Rootspire's platform. Bandalar, Summit Guardian, at the Rootspire. Always first: his fall opens the three wings."
   },
   {
    "id": "p3",
@@ -96,11 +120,11 @@
    "name": "Ancient of Decay",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.57,
+   "y": 0.47,
    "approx": true,
-   "source": 2,
-   "note": "East wing, the Verdant Labyrinth: first of three."
+   "source": 7,
+   "note": "In the ruins east of the Rootspire. East wing, the Verdant Labyrinth: first of three."
   },
   {
    "id": "p4",
@@ -108,11 +132,11 @@
    "name": "Time-Lost Battalion",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.747,
+   "y": 0.478,
    "approx": true,
-   "source": 2,
-   "note": "East wing, the Verdant Labyrinth: second of three."
+   "source": 7,
+   "note": "In the columned court to the east. East wing, the Verdant Labyrinth: second of three."
   },
   {
    "id": "p5",
@@ -120,11 +144,11 @@
    "name": "Sylvestris Dusksong",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.927,
+   "y": 0.475,
    "approx": true,
-   "source": 2,
-   "note": "East wing, the Verdant Labyrinth: last of three."
+   "source": 7,
+   "note": "At the far east end. East wing, the Verdant Labyrinth: last of three."
   },
   {
    "id": "p6",
@@ -132,35 +156,35 @@
    "name": "Old Gloomlurker",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.45,
+   "y": 0.14,
    "approx": true,
-   "source": 2,
-   "note": "North wing, the Undergrove: first of three, in a misty lake."
+   "source": 7,
+   "note": "Over the misty lake to the north. North wing, the Undergrove: first of three, in a misty lake."
   },
   {
    "id": "p7",
    "kind": "boss",
    "name": "Gharalis the Abyssal",
    "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
+   "floor": 2,
+   "x": 0.3,
+   "y": 0.33,
    "approx": true,
-   "source": 2,
-   "note": "North wing, the Undergrove: second of three."
+   "source": 7,
+   "note": "Below the sinkhole north of the lake, on the round platform. North wing, the Undergrove: second of three."
   },
   {
    "id": "p8",
    "kind": "boss",
    "name": "Kathris the Haunted",
    "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
+   "floor": 2,
+   "x": 0.88,
+   "y": 0.735,
    "approx": true,
-   "source": 6,
-   "note": "North wing, the Undergrove: last of three; she first shows up during the Gharalis fight."
+   "source": 7,
+   "note": "The round burial chamber in the south-east of the caverns. North wing, the Undergrove: last of three; she first shows up during the Gharalis fight."
   },
   {
    "id": "p9",
@@ -168,11 +192,11 @@
    "name": "Anara Chillwind",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.27,
+   "y": 0.71,
    "approx": true,
-   "source": 2,
-   "note": "South wing, the Southern Peaks: first of three."
+   "source": 7,
+   "note": "Among the snowy buildings to the south-west. South wing, the Southern Peaks: first of three."
   },
   {
    "id": "p10",
@@ -180,11 +204,11 @@
    "name": "Elder Minderel",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.2,
+   "y": 0.9,
    "approx": true,
-   "source": 2,
-   "note": "South wing, the Southern Peaks: second of three."
+   "source": 7,
+   "note": "By the frozen lake in the south. South wing, the Southern Peaks: second of three."
   },
   {
    "id": "p11",
@@ -192,35 +216,35 @@
    "name": "Tracker Stillwind",
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.1,
+   "y": 0.88,
    "approx": true,
-   "source": 2,
-   "note": "South wing, the Southern Peaks: last of three."
+   "source": 7,
+   "note": "At the west end of the snowy peaks. South wing, the Southern Peaks: last of three."
   },
   {
    "id": "p12",
    "kind": "boss",
    "name": "Council of Thorns",
    "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
+   "floor": 3,
+   "x": 0.3,
+   "y": 0.5,
    "approx": true,
-   "source": 2,
-   "note": "Finale at the Rootspire, open once all three wings are done."
+   "source": 7,
+   "note": "In the hall beneath the Rootspire, reached through the circle that opens under it. Finale at the Rootspire, open once all three wings are done."
   },
   {
    "id": "p13",
    "kind": "boss",
    "name": "Nythus the Dreambound",
    "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
+   "floor": 4,
+   "x": 0.5,
+   "y": 0.5,
    "approx": true,
-   "source": 2,
-   "note": "Finale at the Rootspire, after the Council of Thorns."
+   "source": 7,
+   "note": "At the top of the great tree, through the portal in the hall beneath the Rootspire. Finale at the Rootspire, after the Council of Thorns."
   },
   {
    "id": "p14",
@@ -250,8 +274,8 @@
    "step": 2,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.336,
+   "y": 0.479,
    "note": "Bandalar, then take the quest that opens the wings",
    "point": "p2",
    "approx": true
@@ -260,8 +284,8 @@
    "step": 3,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.57,
+   "y": 0.47,
    "note": "East wing: Ancient of Decay",
    "point": "p3",
    "approx": true
@@ -270,8 +294,8 @@
    "step": 4,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.747,
+   "y": 0.478,
    "note": "East wing: Time-Lost Battalion",
    "point": "p4",
    "approx": true
@@ -280,8 +304,8 @@
    "step": 5,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.927,
+   "y": 0.475,
    "note": "East wing: Sylvestris Dusksong",
    "point": "p5",
    "approx": true
@@ -290,8 +314,8 @@
    "step": 6,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.45,
+   "y": 0.14,
    "note": "North wing: Old Gloomlurker",
    "point": "p6",
    "approx": true
@@ -299,9 +323,9 @@
   {
    "step": 7,
    "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
+   "floor": 2,
+   "x": 0.3,
+   "y": 0.33,
    "note": "North wing: Gharalis the Abyssal",
    "point": "p7",
    "approx": true
@@ -309,9 +333,9 @@
   {
    "step": 8,
    "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
+   "floor": 2,
+   "x": 0.88,
+   "y": 0.735,
    "note": "North wing: Kathris the Haunted",
    "point": "p8",
    "approx": true
@@ -320,8 +344,8 @@
    "step": 9,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.27,
+   "y": 0.71,
    "note": "South wing: Anara Chillwind",
    "point": "p9",
    "approx": true
@@ -330,8 +354,8 @@
    "step": 10,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.2,
+   "y": 0.9,
    "note": "South wing: Elder Minderel",
    "point": "p10",
    "approx": true
@@ -340,8 +364,8 @@
    "step": 11,
    "uiMapID": null,
    "floor": 1,
-   "x": null,
-   "y": null,
+   "x": 0.1,
+   "y": 0.88,
    "note": "South wing: Tracker Stillwind",
    "point": "p11",
    "approx": true
@@ -349,9 +373,9 @@
   {
    "step": 12,
    "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
+   "floor": 3,
+   "x": 0.3,
+   "y": 0.5,
    "note": "Back to the Rootspire: Council of Thorns",
    "point": "p12",
    "approx": true
@@ -359,9 +383,9 @@
   {
    "step": 13,
    "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
+   "floor": 4,
+   "x": 0.5,
+   "y": 0.5,
    "note": "Nythus the Dreambound",
    "point": "p13",
    "approx": true
@@ -405,5 +429,5 @@
    "text": "Lunar (arcane) and umbral (shadow) phases take turns. Dispel her fire from the tank, and take marked players to the edge of the room before their mark is dispelled. Do not hit her Bulwark (it drains mana), and never get pulled into the Singularity."
   }
  ],
- "notes": "A 20-player level 60 raid new in WoW: Forever, opened on 2026-12-09, at the top of Mount Hyjal near Nordrassil; no attunement. Bandalar comes first; his fall brings Jereman the Wild God, whose quest The Gods of the Summit opens three wings of three bosses each: east (Verdant Labyrinth), north (Undergrove) and south (Southern Peaks), in any order. With all three done, the circle under the Rootspire opens for the Council of Thorns, Nythus the Dreambound and the Wild King. The wing order here is one choice of three. No boss is placed on the map yet."
+ "notes": "A 20-player level 60 raid new in WoW: Forever, opened on 2026-12-09, at the top of Mount Hyjal near Nordrassil; no attunement. Bandalar comes first; his fall brings Jereman the Wild God, whose quest The Gods of the Summit opens three wings of three bosses each: east (Verdant Labyrinth), north (Undergrove) and south (Southern Peaks), in any order. With all three done, the circle under the Rootspire opens for the Council of Thorns, Nythus the Dreambound and the Wild King. The wing order here is one choice of three. Every boss spot is an estimate read off the raid's own minimap pictures; the Wild King's is not known."
 }

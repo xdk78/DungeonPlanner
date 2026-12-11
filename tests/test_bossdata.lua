@@ -82,6 +82,55 @@ T.case("BossData: the generator refuses bad data", function()
 	T.eq(#noData, 1, "an empty entry needs a gap reason")
 end)
 
+T.case("BossData: the generator checks the game's encounter names and refuses an encounter ID given twice", function()
+	local named = [[{ "schema": 1, "updated": "2026-12-11", "slug": "x", "name": "X", "kind": "raid", "origin": "forever",
+		"sources": [ { "id": 1, "name": "S", "url": "u", "licence": "facts" } ],
+		"bosses": [ { "point": "p1", "name": "A", "encounterID": 9001, "encounterName": "The Trial of A",
+			"src": { "encounterID": 1, "encounterName": 1 } } ] }]]
+	local plan = { points = { { id = "p1", kind = "boss", name = "A" } } }
+	local function errs(from, to)
+		return #G.Validate(P.DecodeJSON((named:gsub(from, to))), "x.json", plan)
+	end
+	T.eq(errs("", ""), 0, "an ID alone counts as data, and a name with its source is good")
+	T.ok(errs('"The Trial of A"', '"A"') > 0, "a name equal to the boss's")
+	T.ok(errs('"The Trial of A"', '"' .. string.rep("a", 65) .. '"') > 0, "a name over 64 bytes")
+	T.ok(errs(', "encounterName": 1', "") > 0, "a name without its source")
+
+	local one = P.DecodeJSON(named)
+	local two = P.DecodeJSON((named:gsub('"A"', '"B"')))
+	T.eq(#G.DuplicateEncounters({ { file = "x.json", doc = one } }), 0, "one boss, one ID")
+	T.eq(#G.DuplicateEncounters({ { file = "x.json", doc = one }, { file = "y.json", doc = two } }), 1, "across files")
+	table.insert(one.bosses, two.bosses[1])
+	T.eq(#G.DuplicateEncounters({ { file = "x.json", doc = one } }), 1, "within a file")
+	local all = {}
+	for _, slug in ipairs(slugs()) do
+		all[#all + 1] = { file = slug .. ".json", doc = P.DecodeJSON(read("data-src/bosses/" .. slug .. ".json")) }
+	end
+	local dup = G.DuplicateEncounters(all)
+	T.eq(#dup, 0, table.concat(dup, "; "))
+end)
+
+T.case("BossData: a wing plan's bosses take the bundled encounter IDs, also with the facts switched off", function()
+	local B, was = ns.BossData, ns.BossData.enabled
+	local plan = ns.Bundled.Get("b:scarlet-monastery-library")
+	local idOf = ns.Journal.GameIdOf(plan)
+	local ids = {}
+	for _, enc in ipairs(plan.encounters) do
+		ids[#ids + 1] = tostring(idOf(enc))
+	end
+	T.eq(table.concat(ids, ","), "446,447", "the Library's Houndmaster Loksey and Arcanist Doan")
+	T.eq(ns.Plan.FindEncounterByGameID(plan, 447, idOf).name, "Arcanist Doan")
+	T.eq(ns.Plan.FindEncounterByGameID(plan, 448, idOf), nil, "the Armory's Herod is not a Library boss")
+	B.enabled = false
+	local ok, err = pcall(function()
+		T.eq(B.Entry(plan, plan.encounters[1]), nil, "Entry is a display: off")
+		T.eq(B.GameEncounter(plan, plan.encounters[1]), 446, "GameEncounter is a fact about the game: still there")
+		T.eq(idOf(plan.encounters[2]), 447, "and so is the kill-tracking ID")
+	end)
+	B.enabled = was
+	assert(ok, err)
+end)
+
 T.case("BossData: the generated Lua files match the JSON", function()
 	for _, slug in ipairs(slugs()) do
 		local doc = P.DecodeJSON(read("data-src/bosses/" .. slug .. ".json"))

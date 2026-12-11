@@ -25,7 +25,7 @@ Treat everything as a starting point: check it in game and adjust it in an edita
 | [Wowhead Classic](https://www.wowhead.com/classic) NPC and item pages | web | NPC and item IDs: each ID was opened and its page title matched the name (they have no coordinates for instance NPCs) |
 | [Warcraft Wiki](https://warcraft.wiki.gg/wiki/UiMapID) `UiMapID` table | web | Map IDs of Classic dungeon floors |
 | [Warcraft Wiki: World of Warcraft: Forever](https://warcraft.wiki.gg/wiki/World_of_Warcraft:_Forever) | web | Which instances are new in WoW: Forever (`origin`, shown as the "Forever" tag): the page marks the nine new dungeons (The Hall of Thanes, Ruins of Lordaeron, Excavation Site: Wetlands, City of Dalaran, The Drowned City, Krol'dok Stronghold, Alcaz Prison, Blackmaw Hold, Shaper's Terrace) and the raids Hyjal Summit and Barrow Deeps as new, the others as old, and describes no reworked classic dungeon. Checked against [Warcraft Tavern's announcement of the nine dungeons](https://www.warcrafttavern.com/news/nine-new-dungeons-coming-to-world-of-warcraft-forever/) and the game's own data: those nine have instance map IDs 2959-3065 in the client's encounter table (as Forever Dungeon Routes exports it) and the Group Finder (`/dp scan`), where every classic instance is 533 or below. The two raids' instance map IDs (Hyjal Summit 2981, The Barrow Deeps 3052) come from the client's Map table (a wago.tools export of build 1.60.1.71346) |
-| [Warcraft Tavern](https://www.warcrafttavern.com/forever/guides/raids/) and [Method](https://www.method.gg/wow-forever) Forever raid guides, [Blizzard's raid overview](https://news.blizzard.com/en-us/article/24303009), the wiki's raid pages | web guide | Hyjal Summit and The Barrow Deeps: boss order, wings, the warden door, tactics and entrances (paraphrased); Onyxia's phases, Warders and Forever changes. The raids' entrance spots on Mount Hyjal (`data-src/travel/places.json`) are the guides' map spots |
+| [Warcraft Tavern](https://www.warcrafttavern.com/forever/guides/raids/) and [Method](https://www.method.gg/wow-forever) Forever raid guides, [Blizzard's raid overview](https://news.blizzard.com/en-us/article/24303009), the wiki's raid pages | web guide | Hyjal Summit and The Barrow Deeps: boss order, wings, the warden door, tactics and entrances (paraphrased); Onyxia's phases, Warders and Forever changes. The raids' entrance spots on Mount Hyjal (`data-src/travel/places.json`) are the guides' map spots. The raids' boss spots are our own estimates on the game's minimap pictures ("Maps from the game's minimap pictures" below) |
 | [Wowhead Forever](https://www.wowhead.com/forever) tooltips (`nether.wowhead.com/forever/tooltip/...`) | web; facts only | Each Forever raid NPC, spell and item ID in `data-src/bosses/` was opened there and its name matched before it was kept; classification and item quality from the same tooltips |
 | Dungeon map pictures (the game's map art; community-made art for the Forever-only dungeons) | not copied | Viewed to read where rooms and portals are; every position read this way is an estimate marked "(approx.)". No picture or data file of them is shipped, except the walkability grids (section "Walkability grids" below); Santiago Reyes' maps ship separately, by his permission (section "Bundled maps" below) |
 | The same pictures, analysed by `tools/route_paths.py` on a local install (the game's dungeon map tiles; the Dungeon Journal and OpenMap addons' maps of the Forever-only dungeons) | not copied | Route bends that keep each route on the floor, and estimated spots moved off walls (`data-src/routes/`). Only coordinates ship; no picture, mask or grid derived from them, except the walkability grids of the game's own map tiles (section "Walkability grids" below) |
@@ -82,6 +82,7 @@ from the wording of a spell (a tag, not stated by a source) are marked `inferred
 | [Wowhead Classic](https://www.wowhead.com/classic) NPC and zone pages | web; facts only | Creature display IDs, levels, classification, drop lists (non-world drops of quality uncommon and up), dungeon quest IDs, levels and sides. Fetched once each, politely rate limited; nothing else was taken from the site |
 | [Wowhead Forever](https://www.wowhead.com/forever) Dungeon Journal pages and dungeon guide pages | web; facts only | Boss NPC IDs, ability spell IDs and the flags Wowhead gives them (tags), drop lists, quest IDs, levels, sides, quest givers and objective items, creature display IDs, and which classic drops Forever adds. One request about every 8 seconds, standard pages only; its NPC, item, spell and quest pages sit behind a bot check and were not used. No text, screenshot or map is copied; every `note` is ours |
 | [Warcraft Wiki](https://warcraft.wiki.gg) boss, instance, item and quest pages | CC BY-SA 4.0; facts and IDs only | Ability spell IDs and the type tags the pages give them (interruptible, dispellable, tank, healer), NPC IDs of Forever bosses, the items Forever adds to classic bosses, the loot tables and quest lists of Forever's new dungeons, item and quest IDs, and the classic encounter IDs of the wings that share an instance ID (its DungeonEncounterID list; bosses it names exactly only). No wiki text is copied: every `note` is written by us |
+| The game client's DungeonEncounter table (build 1.60.1.71346) and the hotfixes the client downloads, read from a local install (enUS) | facts only | The encounter IDs of Forever's raids (The Barrow Deeps, Hyjal Summit) and the client's English name of an encounter where it differs from the boss's (`encounterName`), so the instance lock and the kill events find the plan's bosses. The hotfix rows win over the table's (its names for some new bosses are placeholders). The wings' encounter IDs from the wiki were checked against it: each is there, on the plan's instance map, under the boss's name |
 | Questie (GPL), AtlasLoot (GPL), NeedRoll (GPL), ForeverDungeonJournal (no licence) | not used as sources | Not read for these tables; a value that disagreed with them was looked at again on the sources above |
 
 Method and Warcraft Tavern's Forever guides were read for the order and kind of mechanics only; no value of this
@@ -121,7 +122,7 @@ middle of its ground) on the plan's floors.
 
 | Source | Licence | Used for |
 |---|---|---|
-| [wago.tools](https://wago.tools/db2) DB2 exports of the WoW: Forever client, build 1.60.1.71037 (`AreaTable`, `WMOAreaTable` in every client language, `Map`) | facts from the game's tables | The AreaTable and WMO area IDs, which instance and WMO each belongs to, and the names of WMO areas, which no game function returns by ID: the tool hashes each name (32-bit FNV-1a) and keeps the names in its work folder, so only the hashes are in the repository and the addon, and the sub-zone text is hashed in game to match them (AreaTable names are read in game with `C_Map.GetAreaInfo`) |
+| [wago.tools](https://wago.tools/db2) DB2 exports of the WoW: Forever client, build 1.60.1.71346 (`AreaTable`, `WMOAreaTable` in every client language, `Map`) | facts from the game's tables | The AreaTable and WMO area IDs, which instance and WMO each belongs to, and the names of WMO areas, which no game function returns by ID: the tool hashes each name (32-bit FNV-1a) and keeps the names in its work folder, so only the hashes are in the repository and the addon, and the sub-zone text is hashed in game to match them (AreaTable names are read in game with `C_Map.GetAreaInfo`) |
 | The client's own files on a local install (WDT, terrain tiles, WMOs), read by `tools/subzone_anchors.py` | facts measured by us | Anchors in Forever's new dungeons: the area ID of each terrain chunk and the WMO area row of each placed WMO part, moved into plan space through the floors' transform of `tools/minimap_art.py`. Only IDs and coordinates ship; no picture |
 | [Forever Dungeon Routes](https://github.com/Checkov23/ForeverDungeonRoutes) `Data/Rooms.lua` | MIT ([copy](licenses/ForeverDungeonRoutes-LICENSE.txt)) | Anchors in classic dungeons and raids: its room boxes on the old dungeon maps (generated by its author from the same client tables) |
 
@@ -252,7 +253,7 @@ What the import does (`tools/import_routes.py`, run on a local clone; nothing of
 
 ## Maps from the game's minimap pictures
 
-The floors that have no map art in the client (Forever's nine new dungeons, Scholomance's old layout) are drawn at
+The floors that have no map art in the client (Forever's nine new dungeons and two raids, Scholomance's old layout) are drawn at
 runtime from the client's own minimap pictures, the ones the minimap shows in the corner of the screen inside those
 instances (`Data/MinimapArt.lua`). `Data/MinimapArtData.lua` holds only file IDs and numbers: which pictures make up
 each floor, the box each covers, its texture coordinates, and a transform from the plan's coordinates to the map's.
@@ -265,7 +266,11 @@ building) on a local game install, read-only:
 | [Forever Dungeon Routes](https://github.com/Checkov23/ForeverDungeonRoutes) `Data/Pictures.lua` (frames), `Data/Floors.lua` (map rectangles), `Data/Minimaps.lua` (cross-check) | MIT | The affine frame world -> picture it states for each Forever floor's picture, which turns our plans' coordinates (placed on the same pictures) into world positions; the classic map rectangles for Scholomance; its own lists of which building parts make up each floor of Blackmaw Hold, Alcaz Prison and Scholomance, used to pick the same parts |
 
 The plans are not regenerated: each floor's transform is stored with the floor and the map draws the plan through it,
-so the same plan still fits the providers' pictures (Providers.Align). The work folder of the tool gets one preview per
+so the same plan still fits the providers' pictures (Providers.Align). The raids (Hyjal Summit, The Barrow Deeps) have
+no provider picture: their plans are placed on these maps themselves (`planSpace` "map", a fixed world rectangle per
+floor, the identity transform), and their boss spots are estimates read off the pictures, helped by the rooms the
+client names (its `WMOAreaTable`) and, on Hyjal's summit, its sound emitters (`SoundEmitters`), both from wago.tools
+exports of build 1.60.1.71346. The work folder of the tool gets one preview per
 floor (the composed map with the plan's route, stops and markers drawn on it); keep it outside the repository.
 
 ```sh
@@ -286,7 +291,7 @@ format, per-floor fixes and the known gaps: `data-src/routes/README.md`.
 The route tool's "Snap to corridors" finds the way between two stops a player clicks through a coarse grid of each
 floor picture: `Data/WalkData.lua`, 120 x 80 cells on a 3:2 map, each cell floor, rough (drawn but not floor: a wall,
 a door, a room's outline; crossed only where the floor alone does not connect two stops) or nothing (the blank
-parchment). One run-length string per picture (81 pictures, 78.6 KiB in all); no picture or mask ships.
+parchment). One run-length string per picture (84 pictures, 81.3 KiB in all); no picture or mask ships.
 `tools/walk_grids.py` writes it with `tools/route_paths.py`'s walkable mask, from the game's files on a local install
 (read-only) and from Santiago Reyes' published files (`--reyes`: the folder `tools/reyes_maps.py --work` keeps them
 in):
@@ -295,7 +300,7 @@ in):
 |---|---|---|
 | The old dungeon map tiles of the classic dungeons and raids | The game's files, read from its local storage; Blizzard's, not copied | 64 (every classic floor) |
 | Santiago Reyes' maps of Forever's new dungeons | His published files, the same ones `tools/reyes_maps.py` bundles; (c) Santiago Reyes. He gave permission to use his World of Warcraft maps in Dungeon Planner ("Bundled maps" above); the `r:` grids, which only record where each map shows floor, are made from his maps under that permission and, like the maps, are not under the MIT licence ([licenses/SantiagoReyes-maps.md](licenses/SantiagoReyes-maps.md)) | 13 of 18: the caves and buildings. His five open outdoor maps (Krol'dok, Blackmaw Grove, Excavation Site, the City of Dalaran, Shaper's Terrace) get none: their light mountains and the ground could not be told apart (`data-src/walkgrids.json`) |
-| The game's minimap pictures, composed as `Data/MinimapArtData.lua` places them | The game's files; not copied | 4: the old Scholomance's floors, which have neither |
+| The game's minimap pictures, composed as `Data/MinimapArtData.lua` places them | The game's files; not copied | 7: the old Scholomance's floors, which have neither, and the raids' indoor floors (The Barrow Deeps, Hyjal Summit's Undergrove and Emerald Antechamber); what the pictures draw is floor, with the routes files' fixes. Outdoor terrain floors (Hyjal's summit and Dreambound Pinnacle) get none |
 
 The Dungeon Journal and Forever Dungeon Routes addons draw Santiago Reyes' pictures; their floors use his grid, and
 nothing is derived from those addons' files. A floor with none keeps straight legs. The mask's per-floor fixes are the

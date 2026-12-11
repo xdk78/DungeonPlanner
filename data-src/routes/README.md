@@ -15,7 +15,10 @@ with the game installed. It reads the game and its addons read-only and writes o
    plans' coordinate space. Forever's new dungeons: the picture the addon draws under the plan at runtime, from the
    installed ForeverDungeonJournal (as `Data/Providers/DungeonJournal.lua`, same crop) or else OpenMap. When the
    provider adapter would draw the plan through a fitted alignment (`Providers.Align`), the bends are computed on the
-   picture and turned back into the plan's own space.
+   picture and turned back into the plan's own space. Forever's raids, which no provider draws: their indoor floors
+   composed from the game's minimap pictures as `Data/MinimapArtData.lua` places them (the plans are in that map's
+   own space); there what the pictures draw is the floor. Their outdoor terrain floors (Hyjal's summit and Dreambound
+   Pinnacle) get no bends.
 2. **Walkable mask.** Classic maps are all painted on one parchment, so the per-pixel median of every floor is the
    blank parchment; what differs from it (and what its walls enclose) is the dungeon. Inside that, floors are lighter
    and less saturated than walls, lava and shadow (a score `light - 60 * saturation`, threshold by Otsu), then opening,

@@ -33,7 +33,7 @@ By ID, never by its English name, so every client language matches:
 and the tool keeps them.
 
 ```json
-{ "schema": 1, "slug": "hall-of-thanes", "instanceMapID": 3065, "build": "1.60.1.71037",
+{ "schema": 1, "slug": "hall-of-thanes", "instanceMapID": 3065, "build": "1.60.1.71346",
   "sources": [ { "id": "wago", "name": "...", "url": "...", "licence": "...", "what": "..." } ],
   "position": "game",
   "areas": [ { "key": "w140756", "wmo": 140756, "hashes": [ 3324822481, 1378206234, "... one per language" ],
@@ -57,7 +57,7 @@ and the tool keeps them.
 
 | id | Source | Licence | Used for |
 |---|---|---|---|
-| `wago` | [wago.tools](https://wago.tools/db2) DB2 exports of the WoW: Forever client, build 1.60.1.71037: `AreaTable`, `WMOAreaTable` (every client language), `Map` | facts from the game's tables | Area IDs, WMO area IDs, which WMO and map they belong to, the WMO areas' names (hashed by the tool; no name is kept) |
+| `wago` | [wago.tools](https://wago.tools/db2) DB2 exports of the WoW: Forever client, build 1.60.1.71346: `AreaTable`, `WMOAreaTable` (every client language), `Map` | facts from the game's tables | Area IDs, WMO area IDs, which WMO and map they belong to, the WMO areas' names (hashed by the tool; no name is kept) |
 | `game` | The client's own files on a local install (WDT, terrain tiles, WMOs), read by `tools/subzone_anchors.py` | facts measured by us | Anchors of Forever's new dungeons: each terrain chunk carries its AreaTable ID; each WMO part, placed on the map, has a WMO area row. The floors' plan space comes from `tools/minimap_art.py`'s plan-to-world transform (data-src/minimaps.json) |
 | `fdr` | [Forever Dungeon Routes](https://github.com/Checkov23/ForeverDungeonRoutes) `Data/Rooms.lua` | MIT ([copy](../../docs/licenses/ForeverDungeonRoutes-LICENSE.txt)) | Anchors of classic dungeons and raids: its room boxes on the old dungeon maps the plans use. The file's own header says it was generated from the WoW: Forever client (1.60.1.70245): WMO area names, WMO part boxes placed by the map's `MODF`, floors from `UiMapAssignment`. Its English room names are matched to the IDs of the instance's own rows |
 
@@ -74,10 +74,12 @@ Nothing comes from AllTheThings, NeedRoll, GPL addons or unlicensed sources.
 
 ## Coverage
 
-30 recommended plans, 229 areas, 251 anchors.
+32 recommended plans, 248 areas, 270 anchors.
 
 | Plan | Areas | Position |
 |---|---|---|
+| barrow-deeps | 13 | game |
+| hyjal-summit | 6 | game |
 | hall-of-thanes | 3 | game |
 | ruins-of-lordaeron | 4 | game |
 | blackmaw-hold | 5 | game |
@@ -93,11 +95,11 @@ Not covered, and why:
 - **Krol'dok Stronghold**: its named areas lie at the map's edge, outside the drawn stronghold.
 - **Ragefire Chasm**, **Dire Maul: East**: their one room lies at the edge of the drawn map or off it.
 - **Dire Maul: North**, **Razorfen Kraul**, **Shadowfang Keep**, **The Stockade**, **Zul'Farrak**, **Onyxia's Lair**,
-  **Temple of Ahn'Qiraj**, **Hyjal Summit**: no source places their rooms (Forever Dungeon Routes has none for them,
-  and their maps are not among the floors `tools/minimap_art.py` reads).
-- **Hyjal Summit**, **The Barrow Deeps**: their map files are encrypted in an install that has not run since the raids
-  opened (2026-12-09); the client's tables name no WMO area of theirs and one area of Hyjal Summit's terrain. Re-run
-  `tools/subzone_anchors.py` once the client holds their key.
+  **Temple of Ahn'Qiraj**: no source places their rooms (Forever Dungeon Routes has none for them, and their maps are
+  not among the floors `tools/minimap_art.py` reads).
+- **Hyjal Summit**'s outdoor wings (the summit's terrain): its terrain names areas the wago.tools `AreaTable` export of
+  build 1.60.1.71346 does not hold, so only the Rootspire is anchored on that floor; its caverns, the hall beneath the
+  Rootspire and the Dreambound Pinnacle are.
 - **Scholomance**: Forever Dungeon Routes' rooms are on its old map floors, which the plan's floors do not match.
 - Underground parts of a floor the plan has not got: the old Undercity under the Ruins of Lordaeron, the Underbelly of
   Dalaran, Atal'Byzal under the Drowned City (`exclude` in their files).

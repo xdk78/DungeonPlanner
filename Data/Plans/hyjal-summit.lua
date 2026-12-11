@@ -9,12 +9,15 @@ ns.Bundled.Add({
 	updated = 1796947200,
 	name = "Boss order",
 	author = "Dungeon Planner",
-	description = "Community-researched plan with approximate positions. Confidence: low. None of the 13 bosses has a position here; the Adventure Guide's pins show where the game puts them.",
-	notes = "Community-researched plan with approximate positions. Confidence: low. None of the 13 bosses has a position here; the Adventure Guide's pins show where the game puts them.\n\nSpots marked \"~\" are estimates, not measurements. Party positions are generic suggestions: tank where the group arrives, healer and ranged behind, melee beside the boss. Check everything in game and adjust it in your own copy.\n\nOrder of the clear:\n1. Enter and head for the Rootspire\n2. Bandalar, then take the quest that opens the wings\n3. East wing: Ancient of Decay\n4. East wing: Time-Lost Battalion\n5. East wing: Sylvestris Dusksong\n6. North wing: Old Gloomlurker\n7. North wing: Gharalis the Abyssal\n8. North wing: Kathris the Haunted\n9. South wing: Anara Chillwind\n10. South wing: Elder Minderel\n11. South wing: Tracker Stillwind\n12. Back to the Rootspire: Council of Thorns\n13. Nythus the Dreambound\n14. The Wild King\n\nMore: A 20-player level 60 raid new in WoW: Forever, opened on 2026-12-09, at the top of Mount Hyjal near Nordrassil; no attunement. Bandalar comes first; his fall brings Jereman the Wild God, whose quest The Gods of the Summit opens three wings of three bosses each: east (Verdant Labyrinth), north (Undergrove) and south (Southern Peaks), in any order. With all three done, the circle under the Rootspire opens for the Council of Thorns, Nythus the Dreambound and the Wild King. The wing order here is one choice of three. No boss is placed on the map yet.",
+	description = "Community-researched plan with approximate positions. Confidence: low. 12 of 13 bosses are placed on the map; the Adventure Guide's pins fill in the rest.",
+	notes = "Community-researched plan with approximate positions. Confidence: low. 12 of 13 bosses are placed on the map; the Adventure Guide's pins fill in the rest.\n\nSpots marked \"~\" are estimates, not measurements. Party positions are generic suggestions: tank where the group arrives, healer and ranged behind, melee beside the boss. Check everything in game and adjust it in your own copy.\n\nOrder of the clear:\n1. Enter and head for the Rootspire\n2. Bandalar, then take the quest that opens the wings\n3. East wing: Ancient of Decay\n4. East wing: Time-Lost Battalion\n5. East wing: Sylvestris Dusksong\n6. North wing: Old Gloomlurker\n7. North wing: Gharalis the Abyssal\n8. North wing: Kathris the Haunted\n9. South wing: Anara Chillwind\n10. South wing: Elder Minderel\n11. South wing: Tracker Stillwind\n12. Back to the Rootspire: Council of Thorns\n13. Nythus the Dreambound\n14. The Wild King\n\nMore: A 20-player level 60 raid new in WoW: Forever, opened on 2026-12-09, at the top of Mount Hyjal near Nordrassil; no attunement. Bandalar comes first; his fall brings Jereman the Wild God, whose quest The Gods of the Summit opens three wings of three bosses each: east (Verdant Labyrinth), north (Undergrove) and south (Southern Peaks), in any order. With all three done, the circle under the Rootspire opens for the Council of Thorns, Nythus the Dreambound and the Wild King. The wing order here is one choice of three.",
 	tags = { "recommended", "raid", "confidence: low" },
 	instance = { name = "Hyjal Summit", kind = "raid", origin = "forever", levelMin = 60, levelMax = 60 },
 	floors = {
 		{ name = "Hyjal Summit" },
+		{ name = "The Undergrove" },
+		{ name = "Emerald Antechamber" },
+		{ name = "Dreambound Pinnacle" },
 	},
 	pulls = {
 	},
@@ -34,7 +37,41 @@ ns.Bundled.Add({
 		{ id = "e13", name = "The Wild King" },
 	},
 	markers = {
+		{ id = "m1", floor = 1, x = 0.336, y = 0.479, kind = "boss", label = "Bandalar", note = "On the Rootspire's platform. Bandalar, Summit Guardian, at the Rootspire. Always first: his fall opens the three wings. (approx.)", encounter = "e1" },
+		{ id = "m2", floor = 1, x = 0.57, y = 0.47, kind = "boss", label = "Ancient of Decay", note = "In the ruins east of the Rootspire. East wing, the Verdant Labyrinth: first of three. (approx.)", encounter = "e2" },
+		{ id = "m3", floor = 1, x = 0.747, y = 0.478, kind = "boss", label = "Time-Lost Battalion", note = "In the columned court to the east. East wing, the Verdant Labyrinth: second of three. (approx.)", encounter = "e3" },
+		{ id = "m4", floor = 1, x = 0.927, y = 0.475, kind = "boss", label = "Sylvestris Dusksong", note = "At the far east end. East wing, the Verdant Labyrinth: last of three. (approx.)", encounter = "e4" },
+		{ id = "m5", floor = 1, x = 0.45, y = 0.14, kind = "boss", label = "Old Gloomlurker", note = "Over the misty lake to the north. North wing, the Undergrove: first of three, in a misty lake. (approx.)", encounter = "e5" },
+		{ id = "m6", floor = 2, x = 0.3, y = 0.33, kind = "boss", label = "Gharalis the Abyssal", note = "Below the sinkhole north of the lake, on the round platform. North wing, the Undergrove: second of three. (approx.)", encounter = "e6" },
+		{ id = "m7", floor = 2, x = 0.88, y = 0.735, kind = "boss", label = "Kathris the Haunted", note = "The round burial chamber in the south-east of the caverns. North wing, the Undergrove: last of three; she first shows up during the Gharalis fight. (approx.)", encounter = "e7" },
+		{ id = "m8", floor = 1, x = 0.27, y = 0.71, kind = "boss", label = "Anara Chillwind", note = "Among the snowy buildings to the south-west. South wing, the Southern Peaks: first of three. (approx.)", encounter = "e8" },
+		{ id = "m9", floor = 1, x = 0.2, y = 0.9, kind = "boss", label = "Elder Minderel", note = "By the frozen lake in the south. South wing, the Southern Peaks: second of three. (approx.)", encounter = "e9" },
+		{ id = "m10", floor = 1, x = 0.1, y = 0.88, kind = "boss", label = "Tracker Stillwind", note = "At the west end of the snowy peaks. South wing, the Southern Peaks: last of three. (approx.)", encounter = "e10" },
+		{ id = "m11", floor = 3, x = 0.3, y = 0.5, kind = "boss", label = "Council of Thorns", note = "In the hall beneath the Rootspire, reached through the circle that opens under it. Finale at the Rootspire, open once all three wings are done. (approx.)", encounter = "e11" },
+		{ id = "m12", floor = 4, x = 0.5, y = 0.5, kind = "boss", label = "Nythus the Dreambound", note = "At the top of the great tree, through the portal in the hall beneath the Rootspire. Finale at the Rootspire, after the Council of Thorns. (approx.)", encounter = "e12" },
 	},
 	routes = {
+		{ id = "r1", name = "Hyjal Summit", floor = 1, color = 1, points = {
+			{ 0.336, 0.479, step = 1, note = "Bandalar, then take the quest that opens the wings (approx.)" },
+			{ 0.57, 0.47, step = 2, note = "East wing: Ancient of Decay (approx.)" },
+			{ 0.747, 0.478, step = 3, note = "East wing: Time-Lost Battalion (approx.)" },
+			{ 0.927, 0.475, step = 4, note = "East wing: Sylvestris Dusksong (approx.)" },
+			{ 0.45, 0.14, step = 5, note = "North wing: Old Gloomlurker (approx.)" },
+		} },
+		{ id = "r2", name = "The Undergrove", floor = 2, color = 2, points = {
+			{ 0.3, 0.33, step = 6, note = "North wing: Gharalis the Abyssal (approx.)" },
+			{ 0.88, 0.735, step = 7, note = "North wing: Kathris the Haunted (approx.)" },
+		} },
+		{ id = "r3", name = "Hyjal Summit", floor = 1, color = 3, points = {
+			{ 0.27, 0.71, step = 8, note = "South wing: Anara Chillwind (approx.)" },
+			{ 0.2, 0.9, step = 9, note = "South wing: Elder Minderel (approx.)" },
+			{ 0.1, 0.88, step = 10, note = "South wing: Tracker Stillwind (approx.)" },
+		} },
+		{ id = "r4", name = "Emerald Antechamber", floor = 3, color = 4, points = {
+			{ 0.3, 0.5, step = 11, note = "Back to the Rootspire: Council of Thorns (approx.)" },
+		} },
+		{ id = "r5", name = "Dreambound Pinnacle", floor = 4, color = 5, points = {
+			{ 0.5, 0.5, step = 12, note = "Nythus the Dreambound (approx.)" },
+		} },
 	},
 })

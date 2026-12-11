@@ -129,6 +129,8 @@ local function hereBosses(current)
 					bosses[#bosses + 1] = boss
 				end
 				boss.names[#boss.names + 1] = ns.Names.Encounter(enc)
+				local _, gameName = ns.BossData.GameEncounter(plan, enc)
+				boss.names[#boss.names + 1] = gameName
 			end
 		end
 	end
