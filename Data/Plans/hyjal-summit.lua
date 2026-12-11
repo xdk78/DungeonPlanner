@@ -27,11 +27,11 @@ ns.Bundled.Add({
 		{ id = "e6", name = "Gharalis the Abyssal", strategy = "Before the pull, carry the Pearls of Elune to their pedestals. When Gharalis falls, Kathris possesses and raises him; the second life takes more damage, and Kathris flees at about 40%. Jumping into the water clears Reeking Miasma; Vicious Bite makes the tank bleed." },
 		{ id = "e7", name = "Kathris the Haunted", strategy = "Fought after she flees from Gharalis. Her wail stuns the whole raid." },
 		{ id = "e8", name = "Anara Chillwind", strategy = "Lunar (arcane) and umbral (shadow) phases take turns. Dispel her fire from the tank, and take marked players to the edge of the room before their mark is dispelled. Do not hit her Bulwark (it drains mana), and never get pulled into the Singularity." },
-		{ id = "e9", name = "Elder Minderel", strategy = "Comes with an add, Ala'ro." },
+		{ id = "e9", name = "Elder Minderel" },
 		{ id = "e10", name = "Tracker Stillwind" },
 		{ id = "e11", name = "Council of Thorns" },
 		{ id = "e12", name = "Nythus the Dreambound" },
-		{ id = "e13", name = "The Wild King", strategy = "Valdrus Blackthorne, the Wild King, ends the raid after the Council of Thorns and Nythus." },
+		{ id = "e13", name = "The Wild King" },
 	},
 	markers = {
 	},

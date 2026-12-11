@@ -312,7 +312,7 @@ function M.Validate(openmap, placesDoc, slugs)
 		end
 		if p.entrance ~= nil then
 			local e = p.entrance
-			if not (num(e.x) and num(e.y) and e.x >= 0 and e.x <= 100 and e.y >= 0 and e.y <= 100) then
+			if not (type(e) == "table" and num(e.x) and num(e.y) and e.x >= 0 and e.x <= 100 and e.y >= 0 and e.y <= 100) then
 				err("%s: bad entrance", at)
 			elseif (openmap.entrances or {})[slug] then
 				err("%s: an entrance of its own while openmap.json has one", at)

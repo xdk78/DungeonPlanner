@@ -15,7 +15,7 @@ placed.
 | `npc` | 5 | the plans' quest NPCs inside the dungeon | estimates (`approx`) |
 | `rare`, `elite` | 0 | nothing placed yet | |
 
-202 points in 33 of the 43 instances (59 floors); 47 of the bosses carry an NPC ID (checked on Wowhead Classic). No
+303 points in 41 of the 44 instances (77 floors; `--report`, 2026-12-11); 47 of the bosses carry an NPC ID (checked on Wowhead Classic). No
 levels. `elite` is set for bosses only (the research does not say which trash is elite). Points of the zone outside an
 instance are left out, as are plan markers without a position.
 

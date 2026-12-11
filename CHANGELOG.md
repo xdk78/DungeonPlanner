@@ -14,8 +14,7 @@ follow [Semantic Versioning](https://semver.org/).
 - **Hyjal Summit**: the plan follows the live raid: Bandalar first, then three wings of three bosses in any order, then
   the Council of Thorns, Nythus the Dreambound and the Wild King. It has tactics for six bosses, boss facts (NPC IDs,
   abilities, drops), the entrance at the top of Mount Hyjal and the raid's instance ID, so walking in is noticed.
-  The bosses of both Forever raids are not on the map yet: the game files of their maps were not readable when the
-  plans were made.
+  The bosses of both raids are not on the map yet.
 - **Onyxia's Lair**: the plan has her three phases, the Onyxian Warders in the tunnel and the whelp caves (estimates),
   both attunement chains as Forever has them, and her two new Forever drops.
 

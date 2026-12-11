@@ -54,7 +54,7 @@
   {
    "id": 6,
    "url": "https://www.warcrafttavern.com/forever/guides/old-gloomlurker/",
-   "what": "Forever boss guides (Old Gloomlurker, Gharalis the Abyssal, Anara Chillwind): mechanics, paraphrased in our own words",
+   "what": "Forever boss guides (Old Gloomlurker, Gharalis the Abyssal, Anara Chillwind): mechanics, paraphrased in our own words, for the strategies of p6, p7, p8 and p9; Kathris the Haunted's part in the Gharalis fight (p8)",
    "forever": true
   },
   {
@@ -159,7 +159,7 @@
    "x": null,
    "y": null,
    "approx": true,
-   "source": 2,
+   "source": 6,
    "note": "North wing, the Undergrove: last of three; she first shows up during the Gharalis fight."
   },
   {
@@ -403,14 +403,6 @@
   {
    "boss": "p9",
    "text": "Lunar (arcane) and umbral (shadow) phases take turns. Dispel her fire from the tank, and take marked players to the edge of the room before their mark is dispelled. Do not hit her Bulwark (it drains mana), and never get pulled into the Singularity."
-  },
-  {
-   "boss": "p10",
-   "text": "Comes with an add, Ala'ro."
-  },
-  {
-   "boss": "p14",
-   "text": "Valdrus Blackthorne, the Wild King, ends the raid after the Council of Thorns and Nythus."
   }
  ],
  "notes": "A 20-player level 60 raid new in WoW: Forever, opened on 2026-12-09, at the top of Mount Hyjal near Nordrassil; no attunement. Bandalar comes first; his fall brings Jereman the Wild God, whose quest The Gods of the Summit opens three wings of three bosses each: east (Verdant Labyrinth), north (Undergrove) and south (Southern Peaks), in any order. With all three done, the circle under the Rootspire opens for the Council of Thorns, Nythus the Dreambound and the Wild King. The wing order here is one choice of three. No boss is placed on the map yet."

@@ -24,7 +24,7 @@ ns.Bundled.Add({
 		{ id = "e3", name = "Khalith the Dreadspinner", strategy = "Bring Khalith and Broodweaver Arrax down together: whichever lives on enrages. Keep Khalith slowed while her fixated target leads her around Arrax, free cocooned players at once and dispel Arrax's poison." },
 		{ id = "e4", name = "Well of Sorrow", strategy = "A damage race with an enrage at four minutes. Spread 8 yards while you carry Power Overwhelming; the green pools left by dead Tears clear its stacks. Someone must stand in melee range at all times, or the boss punishes the raid." },
 		{ id = "e5", name = "Amethrax", strategy = "Tanks swap after each Crystal Breaker. He pulses twice, attunes, breaks three times and then expels crystals: the raid turns clockwise around him, away from the crystals, and the fight is lost once they fill the room." },
-		{ id = "e6", name = "Del'lynar Songwood", strategy = "Behind the warden door; the Brooch of the Wardens opens it." },
+		{ id = "e6", name = "Del'lynar Songwood" },
 		{ id = "e7", name = "Ravus and Darlissa" },
 		{ id = "e8", name = "Sonya Darkhallow" },
 	},

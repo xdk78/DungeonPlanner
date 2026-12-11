@@ -98,6 +98,6 @@ ns.BossData.Add({
 	},
 	keys = {
 		{ item = 277136, name = "Brooch of the Wardens", kind = "key", fv = true,
-			note = "Opens the door to the last three bosses; made from the first five bosses' shards with standing with The Watchers." },
+			note = "Not needed for the first five bosses; opens the door to the last three. Made from the five bosses' shards with standing with The Watchers." },
 	},
 })

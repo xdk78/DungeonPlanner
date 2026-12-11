@@ -53,7 +53,7 @@
   {
    "id": 6,
    "url": "https://www.warcrafttavern.com/forever/guides/onyxias-lair/",
-   "what": "Forever raid guide: phases and their health thresholds, the Onyxian Warders, what Forever changed (no fire immunity); paraphrased in our own words",
+   "what": "Forever raid guide: phases and their health thresholds, the four Onyxian Warders and their abilities (the pulls' notes), what Forever changed (no fire immunity); paraphrased in our own words",
    "forever": true
   },
   {
@@ -123,7 +123,7 @@
    "y": 0.47,
    "approx": true,
    "source": 8,
-   "note": "Two of the four Warders in the tunnel down to the lair: Cleave, Fire Nova, Flame Lash, Pierce Armor."
+   "note": "Two of the four Warders, in the tunnel down to the lair (approx.)."
   },
   {
    "id": "p5",
@@ -147,7 +147,7 @@
    "y": 0.6,
    "approx": true,
    "source": 8,
-   "note": "Eggs that hatch into whelps when the raid walks over them or in the air phase; keep clear of the eggs."
+   "note": "A side cave of the lair (approx.); whelps join the fight in phase 2."
   },
   {
    "id": "p7",
@@ -159,7 +159,7 @@
    "y": 0.6048,
    "approx": true,
    "source": 8,
-   "note": "Eggs that hatch into whelps when the raid walks over them or in the air phase; keep clear of the eggs."
+   "note": "A side cave of the lair (approx.); whelps join the fight in phase 2."
   }
  ],
  "route": [
@@ -190,7 +190,7 @@
    "points": [
     "p4"
    ],
-   "note": "Two Onyxian Warders; tank them facing away, out of the Fire Nova."
+   "note": "Two Onyxian Warders: Cleave, Fire Nova, Flame Lash and Pierce Armor."
   },
   {
    "n": 2,

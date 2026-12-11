@@ -17,7 +17,7 @@ ns.Bundled.Add({
 		{ name = "Onyxia's Lair" },
 	},
 	pulls = {
-		{ id = "u1", name = "Onyxian Warders", note = "Two Onyxian Warders; tank them facing away, out of the Fire Nova.", color = 1 },
+		{ id = "u1", name = "Onyxian Warders", note = "Two Onyxian Warders: Cleave, Fire Nova, Flame Lash and Pierce Armor.", color = 1 },
 		{ id = "u2", name = "Onyxian Warders", note = "The last two Warders before the lair.", color = 2 },
 	},
 	encounters = {
@@ -26,10 +26,10 @@ ns.Bundled.Add({
 	markers = {
 		{ id = "m1", floor = 1, x = 0.6724, y = 0.3099, kind = "boss", label = "Onyxia", note = "Three phases: on the ground, in the air with whelps, and on the ground again with fear and eruptions.", encounter = "e1" },
 		{ id = "m2", floor = 1, x = 0.3398, y = 0.2094, kind = "entrance", label = "Entrance (inside)", note = "(approx.)" },
-		{ id = "m3", floor = 1, x = 0.435, y = 0.47, kind = "pack", label = "Onyxian Warders", note = "Two of the four Warders in the tunnel down to the lair: Cleave, Fire Nova, Flame Lash, Pierce Armor. (approx.)", pull = "u1" },
+		{ id = "m3", floor = 1, x = 0.435, y = 0.47, kind = "pack", label = "Onyxian Warders", note = "Two of the four Warders, in the tunnel down to the lair (approx.). (approx.)", pull = "u1" },
 		{ id = "m4", floor = 1, x = 0.53, y = 0.74, kind = "pack", label = "Onyxian Warders", note = "The other two Warders, lower in the tunnel. (approx.)", pull = "u2" },
-		{ id = "m5", floor = 1, x = 0.595, y = 0.6, kind = "hazard", label = "Whelp cave (west)", note = "Eggs that hatch into whelps when the raid walks over them or in the air phase; keep clear of the eggs. (approx.)" },
-		{ id = "m6", floor = 1, x = 0.7246, y = 0.6048, kind = "hazard", label = "Whelp cave (east)", note = "Eggs that hatch into whelps when the raid walks over them or in the air phase; keep clear of the eggs. (approx.)" },
+		{ id = "m5", floor = 1, x = 0.595, y = 0.6, kind = "hazard", label = "Whelp cave (west)", note = "A side cave of the lair (approx.); whelps join the fight in phase 2. (approx.)" },
+		{ id = "m6", floor = 1, x = 0.7246, y = 0.6048, kind = "hazard", label = "Whelp cave (east)", note = "A side cave of the lair (approx.); whelps join the fight in phase 2. (approx.)" },
 	},
 	routes = {
 		{ id = "r1", name = "Route", floor = 1, color = 1, points = {
