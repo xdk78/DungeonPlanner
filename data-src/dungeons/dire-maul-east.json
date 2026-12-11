@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-16",
+ "updated": "2026-12-11",
  "slug": "dire-maul-east",
  "name": "Dire Maul: East",
  "kind": "dungeon",
@@ -98,7 +98,7 @@
    "y": null,
    "approx": true,
    "source": 5,
-   "note": "Imp in the library area; chase him to drop the Crescent Key."
+   "note": "Starts near the entrance and runs off when spoken to; drops the Crescent Key."
   },
   {
    "id": "p4",
@@ -439,7 +439,7 @@
  "strategies": [
   {
    "boss": "p3",
-   "text": "Chase the imp through the library, he teleports and casts Fireblast; stay on him and kill the dogs around."
+   "text": "Talk to him near the entrance; he runs off. Follow and talk to him each time he stops until he turns to fight. Then he grows, calls four small fire adds and reflects many spells: casters use wands or area damage."
   },
   {
    "boss": "p4",

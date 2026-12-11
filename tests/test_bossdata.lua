@@ -108,6 +108,38 @@ T.case("BossData: the generator checks the game's encounter names and refuses an
 	end
 	local dup = G.DuplicateEncounters(all)
 	T.eq(#dup, 0, table.concat(dup, "; "))
+	local withId = 0
+	for _, d in ipairs(all) do
+		for _, b in ipairs(d.doc.bosses) do
+			withId = withId + (b.encounterID and 1 or 0)
+		end
+	end
+	T.eq(withId, 72, "bosses with an encounter ID: the wings' and Forever's raids'")
+end)
+
+T.case("BossData: a kill of a wing boss the client's table names marks that boss in its own wing's plan", function()
+	local R, RunLog = ns.Recorder, ns.RunLog
+	local function killed(slug, encounterID)
+		local plan = ns.Bundled.Get("b:" .. slug)
+		local enc = ns.Plan.FindEncounterByGameID(plan, encounterID, ns.Journal.GameIdOf(plan))
+		return enc and enc.name
+	end
+	T.eq(killed("stratholme-undead", 484), "Baron Rivendare")
+	T.eq(killed("stratholme-live", 476), "Malor the Zealous")
+	T.eq(killed("stratholme-live", 475), "Cannon Master Willey")
+	T.eq(killed("stratholme-live", 477), "Archivist Galford")
+	T.eq(killed("stratholme-live", 2798), "Postmaster Malown", "summoned at the Main Gate side's postboxes")
+	T.eq(killed("stratholme-undead", 2798), nil, "so not an undead boss")
+	T.eq(killed("upper-blackrock-spire", 3062), "Pyroguard Emberseer", "the Upper Spire's first boss")
+	T.eq(killed("upper-blackrock-spire", 3069), "General Drakkisath")
+	T.eq(killed("scarlet-monastery-graveyard", 2779), "Bloodmage Thalnos")
+	T.eq(killed("dire-maul-east", 2792), "Pusillin")
+	T.eq(killed("dire-maul-east", 3759), "Isalien")
+	-- The first such kill tells the recorder which wing a run of a shared instance ID is in.
+	T.eq(R.WingForKill("329", 484), RunLog.WingKey("329", "stratholmeundeadserviceentrance"))
+	T.eq(R.WingForKill("329", 2798), RunLog.WingKey("329", "stratholmelivemaingate"))
+	T.eq(R.WingForKill("229", 3062), RunLog.WingKey("229", "upperblackrockspire"))
+	T.eq(R.WingForKill("429", 2792), RunLog.WingKey("429", "diremauleast"))
 end)
 
 T.case("BossData: a wing plan's bosses take the bundled encounter IDs, also with the facts switched off", function()

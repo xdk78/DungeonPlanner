@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-16",
+ "updated": "2026-12-11",
  "slug": "dire-maul-east",
  "name": "Dire Maul: East",
  "kind": "dungeon",
@@ -19,6 +19,13 @@
    "url": "https://warcraft.wiki.gg",
    "licence": "CC BY-SA 4.0, facts and IDs only; no text copied",
    "what": "Boss pages (NPC IDs, ability IDs and type tags, Forever loot), instance pages (loot tables, quests), item and quest pages (IDs); the DungeonEncounterID list (classic encounter IDs of the wing bosses)"
+  },
+  {
+   "id": 3,
+   "name": "Game client",
+   "url": "local: the game client's DungeonEncounter table (build 1.60.1.71346) and the hotfixes the client downloads",
+   "licence": "facts only (encounter IDs and the game's own encounter names)",
+   "what": "The encounter IDs of the wing bosses the DungeonEncounterID list does not name: each row is on the plan's instance map under the boss's name (read from a local install, enUS, 2026-12-11)"
   }
  ],
  "bosses": [
@@ -26,6 +33,7 @@
    "point": "p3",
    "name": "Pusillin",
    "npcID": 14354,
+   "encounterID": 2792,
    "displayID": 7552,
    "class": "elite",
    "level": [
@@ -55,7 +63,8 @@
     },
     {
      "spell": 22735,
-     "src": 2
+     "src": 2,
+     "note": "He grows and reflects many spells; casters use wands or area damage."
     }
    ],
    "loot": [
@@ -81,6 +90,7 @@
     }
    ],
    "src": {
+    "encounterID": 3,
     "npcID": 1,
     "displayID": 1,
     "class": 1,
@@ -445,6 +455,7 @@
    "point": "p8",
    "name": "Isalien",
    "npcID": 16097,
+   "encounterID": 3759,
    "displayID": 16000,
    "class": "elite",
    "level": "??",
@@ -501,6 +512,7 @@
     }
    ],
    "src": {
+    "encounterID": 3,
     "npcID": 1,
     "displayID": 1,
     "class": 1,

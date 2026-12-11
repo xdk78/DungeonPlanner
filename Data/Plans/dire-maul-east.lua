@@ -6,7 +6,7 @@ local _, ns = ...
 ns.Bundled.Add({
 	id = "dire-maul-east",
 	rev = 1,
-	updated = 1794787200,
+	updated = 1796947200,
 	name = "Boss route",
 	author = "Dungeon Planner",
 	description = "Community-researched plan with approximate positions. Confidence: low. 5 of 6 bosses are placed on the map; the Adventure Guide's pins fill in the rest.",
@@ -24,7 +24,7 @@ ns.Bundled.Add({
 		{ id = "u4", name = "Alzzin the Wildshaper", note = "Boss pull. Clear the trash between the previous stop and the boss first.", color = 4 },
 	},
 	encounters = {
-		{ id = "e1", name = "Pusillin", strategy = "Chase the imp through the library, he teleports and casts Fireblast; stay on him and kill the dogs around." },
+		{ id = "e1", name = "Pusillin", strategy = "Talk to him near the entrance; he runs off. Follow and talk to him each time he stops until he turns to fight. Then he grows, calls four small fire adds and reflects many spells: casters use wands or area damage." },
 		{ id = "e2", name = "Zevrim Thornhoof", strategy = "Hits the group with area damage; one tank hold, healer stay behind a pillar." },
 		{ id = "e3", name = "Hydrospawn", strategy = "Splits into water elementals; kill them first." },
 		{ id = "e4", name = "Lethtendris", strategy = "Caster boss, interrupt where possible and kill Pimgib quickly." },
@@ -32,7 +32,7 @@ ns.Bundled.Add({
 		{ id = "e6", name = "Isalien" },
 	},
 	markers = {
-		{ id = "m1", floor = 1, x = 0.7839, y = 0.4493, kind = "boss", label = "Pusillin", note = "Imp in the library area; chase him to drop the Crescent Key. (approx.)", encounter = "e1" },
+		{ id = "m1", floor = 1, x = 0.7839, y = 0.4493, kind = "boss", label = "Pusillin", note = "Starts near the entrance and runs off when spoken to; drops the Crescent Key. (approx.)", encounter = "e1" },
 		{ id = "m2", floor = 1, x = 0.4385, y = 0.4816, kind = "boss", label = "Zevrim Thornhoof", note = "", encounter = "e2" },
 		{ id = "m3", floor = 2, x = 0.5751, y = 0.7439, kind = "boss", label = "Hydrospawn", note = "Lower floor. Cross-checked name swap.", encounter = "e3" },
 		{ id = "m4", floor = 2, x = 0.5369, y = 0.7152, kind = "boss", label = "Lethtendris", note = "Lower floor, with Pimgib. Name swap cross-checked.", encounter = "e4" },

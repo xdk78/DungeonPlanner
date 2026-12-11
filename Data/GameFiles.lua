@@ -88,7 +88,7 @@ GameFiles.INSTANCES = {
 	sunkentemple = { alias = "templeofatalhakkar" },
 	blackrockdepths = { tiles = floors("BlackrockDepths", "BlackrockDepths", 2) },
 	lowerblackrockspire = { screens = { "LoadScreenBlackrockSpire" }, tiles = floors("BlackrockSpire", "BlackrockSpire", 6) },
-	upperblackrockspire = { screens = { "LoadScreenBlackrockSpire" }, tiles = floors("BlackrockSpire", "BlackrockSpire", 6) },
+	upperblackrockspire = { screens = { "LoadScreenBlackrockSpire" }, tiles = floors("BlackrockSpire", "BlackrockSpire", 7) },
 	diremauleast = { screens = { "LoadScreenDireMaul" }, tiles = { "DireMaul\\DireMaul5_", "DireMaul\\DireMaul6_" } },
 	diremaulwest = { screens = { "LoadScreenDireMaul" },
 		tiles = { "DireMaul\\DireMaul2_", "DireMaul\\DireMaul3_", "DireMaul\\DireMaul4_" } },

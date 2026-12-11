@@ -1,7 +1,8 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["numpy==2.5.5", "pillow==13.0.0", "scipy==1.18.1", "scikit-image==0.26.0"]
+# dependencies = ["numpy==2.5.5", "pillow==13.0.0", "scipy==1.18.1", "scikit-image==0.26.0", "pycryptodome==4.6.0"]
 # ///
+# (pycryptodome: the raids' encrypted minimap pictures, read as tools/route_paths.py reads them.)
 """Import the routes of Forever Dungeon Routes (MIT) into the recommended plans' route files.
 
 Forever Dungeon Routes (https://github.com/Checkov23/ForeverDungeonRoutes, MIT, Copyright (c) 2026 Checkov23) draws a
@@ -766,12 +767,15 @@ def run_lua(*args):
 def gather_pictures(plans, casc, instances, fdj, openmap, game, every=()):
     """Pictures of every routed floor, and of every floor of the plans in `every` (keyed "__any__")."""
     pictures = {}
+    minimap = rp.load_minimap()
     for plan in plans:
         for f in range(1, len(plan["floors"]) + 1):
             if f in rp.route_floors(plan):
-                pictures[plan["id"], f] = rp.floor_picture(game, casc, instances, fdj, openmap, plan, f)
+                pictures[plan["id"], f] = rp.floor_picture(game, casc, instances, fdj, openmap, plan, f, minimap)
             elif plan["id"] in every:
-                pictures["__any__", plan["id"], f] = rp.floor_picture(game, casc, instances, fdj, openmap, plan, f)
+                pictures["__any__", plan["id"], f] = rp.floor_picture(
+                    game, casc, instances, fdj, openmap, plan, f, minimap
+                )
     return pictures
 
 

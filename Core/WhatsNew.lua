@@ -33,6 +33,8 @@ local ENTRIES = {
 					L["Plans for The Barrow Deeps and Hyjal Summit: boss order, wings, the brooch door, tactics, ways in, and maps with the bosses (estimated)."] },
 				{ L["Onyxia's Lair in more detail"],
 					L["Onyxia's plan now has her phases, the whelp caves, the Warders and both attunement chains."] },
+				{ L["Wing bosses tracked"],
+					L["Kills of the last wing bosses of Scarlet Monastery, Dire Maul, Stratholme and Upper Blackrock Spire count now; the Spire's top floor has a map."] },
 			},
 		}
 	end,

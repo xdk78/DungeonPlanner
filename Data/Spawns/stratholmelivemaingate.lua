@@ -6,6 +6,7 @@
 local _, ns = ...
 ns.Spawns.Add("stratholmelivemaingate", {
 	[1] = {
+		{ 0.5581, 0.6841, "Postmaster Malown", "boss", false, false, false },
 		{ 0.6052, 0.3135, "Hearthsinger Forresten", "boss", false, false, false },
 		{ 0.735, 0.201, "The Unforgiven", "boss", false, false, false },
 		{ 0.5, 0.1783, "Timmy the Cruel", "boss", false, false, false },

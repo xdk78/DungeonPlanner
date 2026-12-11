@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-16",
+ "updated": "2026-12-11",
  "slug": "upper-blackrock-spire",
  "name": "Upper Blackrock Spire",
  "kind": "dungeon",
@@ -26,6 +26,13 @@
    "url": "https://warcraft.wiki.gg/wiki/World_of_Warcraft:_Forever",
    "licence": "CC BY-SA 4.0, facts only; no text copied",
    "what": "The raid attunements Forever keeps (Seal of Ascension, Drakefire Amulet)"
+  },
+  {
+   "id": 5,
+   "name": "Game client",
+   "url": "local: the game client's DungeonEncounter table (build 1.60.1.71346) and the hotfixes the client downloads",
+   "licence": "facts only (encounter IDs and the game's own encounter names)",
+   "what": "The encounter IDs of the wing bosses the DungeonEncounterID list does not name: each row is on the plan's instance map under the boss's name (read from a local install, enUS, 2026-12-11)"
   }
  ],
  "bosses": [
@@ -33,6 +40,7 @@
    "point": "p3",
    "name": "Pyroguard Emberseer",
    "npcID": 9816,
+   "encounterID": 3062,
    "displayID": 2172,
    "class": "worldboss",
    "level": "??",
@@ -85,6 +93,7 @@
     }
    ],
    "src": {
+    "encounterID": 5,
     "npcID": 1,
     "displayID": 1,
     "class": 1,
@@ -232,6 +241,7 @@
    "point": "p8",
    "name": "Warchief Rend Blackhand",
    "npcID": 10429,
+   "encounterID": 3063,
    "displayID": 9778,
    "class": "worldboss",
    "level": "??",
@@ -322,6 +332,7 @@
     }
    ],
    "src": {
+    "encounterID": 5,
     "npcID": 1,
     "displayID": 1,
     "class": 1,
@@ -332,6 +343,7 @@
    "point": "p9",
    "name": "The Beast",
    "npcID": 10430,
+   "encounterID": 3068,
    "displayID": 10193,
    "class": "worldboss",
    "level": "??",
@@ -417,6 +429,7 @@
     }
    ],
    "src": {
+    "encounterID": 5,
     "npcID": 1,
     "displayID": 1,
     "class": 1,
@@ -427,6 +440,7 @@
    "point": "p10",
    "name": "General Drakkisath",
    "npcID": 10363,
+   "encounterID": 3069,
    "displayID": 10115,
    "class": "worldboss",
    "level": "??",
@@ -503,6 +517,7 @@
     }
    ],
    "src": {
+    "encounterID": 5,
     "npcID": 1,
     "displayID": 1,
     "class": 1,

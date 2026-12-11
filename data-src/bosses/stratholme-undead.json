@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-16",
+ "updated": "2026-12-11",
  "slug": "stratholme-undead",
  "name": "Stratholme: Undead (Service Entrance)",
  "kind": "dungeon",
@@ -19,6 +19,13 @@
    "url": "https://warcraft.wiki.gg",
    "licence": "CC BY-SA 4.0, facts and IDs only; no text copied",
    "what": "Boss pages (NPC IDs, ability IDs and type tags, Forever loot), instance pages (loot tables, quests), item and quest pages (IDs); the DungeonEncounterID list (classic encounter IDs of the wing bosses)"
+  },
+  {
+   "id": 3,
+   "name": "Game client",
+   "url": "local: the game client's DungeonEncounter table (build 1.60.1.71346) and the hotfixes the client downloads",
+   "licence": "facts only (encounter IDs and the game's own encounter names)",
+   "what": "The encounter IDs of the wing bosses the DungeonEncounterID list does not name: each row is on the plan's instance map under the boss's name (read from a local install, enUS, 2026-12-11)"
   }
  ],
  "bosses": [
@@ -434,6 +441,7 @@
    "point": "p9",
    "name": "Baron Rivendare",
    "npcID": 10440,
+   "encounterID": 484,
    "displayID": 10729,
    "class": "elite",
    "level": [
@@ -464,7 +472,8 @@
      "tags": [
       "aoe"
      ],
-     "inferred": true
+     "inferred": true,
+     "note": "Shadow damage to everyone near him all fight; ranged and healers stand at the far wall."
     }
    ],
    "loot": [
@@ -528,59 +537,7 @@
     }
    ],
    "src": {
-    "npcID": 1,
-    "displayID": 1,
-    "class": 1,
-    "level": 1
-   }
-  },
-  {
-   "point": "p10",
-   "name": "Postmaster Malown",
-   "npcID": 11143,
-   "displayID": 10669,
-   "class": "elite",
-   "level": [
-    60,
-    60
-   ],
-   "abilities": [
-    {
-     "spell": 12741,
-     "src": 1,
-     "tags": [
-      "aoe"
-     ],
-     "inferred": true
-    }
-   ],
-   "loot": [
-    {
-     "item": 13392,
-     "src": 1
-    },
-    {
-     "item": 13388,
-     "src": 1
-    },
-    {
-     "item": 13389,
-     "src": 1
-    },
-    {
-     "item": 13391,
-     "src": 1
-    },
-    {
-     "item": 13393,
-     "src": 1
-    },
-    {
-     "item": 13390,
-     "src": 1
-    }
-   ],
-   "src": {
+    "encounterID": 3,
     "npcID": 1,
     "displayID": 1,
     "class": 1,

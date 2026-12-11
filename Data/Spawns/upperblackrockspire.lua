@@ -9,4 +9,11 @@ ns.Spawns.Add("upperblackrockspire", {
 		{ 0.3033, 0.2664, "Pyroguard Emberseer", "boss", false, false, false },
 		{ 0.3844, 0.3747, "Solakar Flamewreath", "boss", false, false, true },
 	},
+	[7] = {
+		{ 0.4842, 0.2551, "Warchief Rend Blackhand", "boss", false, false, true },
+		{ 0.6349, 0.3102, "The Beast", "boss", false, false, true },
+		{ 0.3462, 0.5019, "General Drakkisath", "boss", false, false, true },
+		{ 0.3707, 0.2516, "Jed Runewatcher", "rare", false, false, true },
+		{ 0.3278, 0.249, "Goraluk Anvilcrack", "rare", false, false, true },
+	},
 })
