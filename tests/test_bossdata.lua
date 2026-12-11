@@ -29,7 +29,7 @@ end
 
 T.case("BossData: every data file validates, all IDs are numbers, every plan boss has an entry", function()
 	local list = slugs()
-	T.eq(#list, 43, "one file per recommended plan")
+	T.eq(#list, 44, "one file per recommended plan")
 	for _, slug in ipairs(list) do
 		local doc = P.DecodeJSON(read("data-src/bosses/" .. slug .. ".json"))
 		local plan = P.DecodeJSON(read("data-src/dungeons/" .. slug .. ".json"))
@@ -117,7 +117,7 @@ T.case("BossData: lookups have the provider adapter's shape and match by instanc
 	end
 	T.ok(#(B.Quests(plan) or {}) > 0, "quests of the Deadmines")
 	local c = B.Counts()
-	T.eq(c.instances, 43)
+	T.eq(c.instances, 44)
 end)
 
 T.case("BossData: BossInfo, portraits and loot use the bundled facts first and a provider fills the rest", function()

@@ -428,6 +428,18 @@ T.case("Travel: the entrance on its bundled zone map, names in the client's lang
 	T.ok(all:find("uldaman has an entrance but no place", 1, true), all)
 	T.ok(all:find("zoneMap", 1, true), all)
 	T.ok(all:find("bad stone", 1, true), all)
+	-- A researched entrance (0-100 on the zone map) only where OpenMap has none; the bundled raids use it.
+	errs = gen.Validate({ schema = 1, entrances = { uldaman = { continent = 0, x = 1, y = 2 } }, nodes = {}, transports = {} },
+		{ schema = 1, sources = { { id = 1, name = "s", url = "u", licence = "l" } }, places = {
+			uldaman = { zone = "Badlands", zoneMap = 1418, entrance = { x = 50, y = 50 }, src = { 1 } },
+			["the-deadmines"] = { zone = "Westfall", zoneMap = 1436, entrance = { x = 120, y = 5 }, src = { 1 } } } },
+		{ ["the-deadmines"] = true, uldaman = true })
+	all = table.concat(errs, "\n")
+	T.ok(all:find("uldaman: an entrance of its own", 1, true), all)
+	T.ok(all:find("the-deadmines: bad entrance", 1, true), all)
+	local hyjal = ns.Travel.For(bundled("hyjal-summit"))
+	T.eq(hyjal.e.map, 2482)
+	T.eq(hyjal.iid, 2981)
 end)
 
 -- Required keys still missing for the bundled plan, as run mode counts them.

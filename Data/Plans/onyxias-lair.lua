@@ -6,24 +6,30 @@ local _, ns = ...
 ns.Bundled.Add({
 	id = "onyxias-lair",
 	rev = 1,
-	updated = 1794787200,
+	updated = 1796947200,
 	name = "Boss order",
 	author = "Dungeon Planner",
 	description = "Community-researched plan with approximate positions. Confidence: medium. All 1 bosses are placed on the map.",
-	notes = "Community-researched plan with approximate positions. Confidence: medium. All 1 bosses are placed on the map.\n\nSpots marked \"~\" are estimates, not measurements. Party positions are generic suggestions: tank where the group arrives, healer and ranged behind, melee beside the boss. Check everything in game and adjust it in your own copy.\n\nRoute: Forever Dungeon Routes (MIT), by Checkov23.\n\nMore: Level 60 raid; clear the whelp rooms first.",
+	notes = "Community-researched plan with approximate positions. Confidence: medium. All 1 bosses are placed on the map.\n\nSpots marked \"~\" are estimates, not measurements. Party positions are generic suggestions: tank where the group arrives, healer and ranged behind, melee beside the boss. Check everything in game and adjust it in your own copy.\n\nRoute: Forever Dungeon Routes (MIT), by Checkov23.\n\nMore: A 40-player level 60 raid; every member needs the Drakefire Amulet in their bags to enter. Alliance chain (from level 48; level 50 from A Crumpled Up Note): Dragonkin Menace, The True Masters, Marshal Windsor, Abandoned Hope, A Crumpled Up Note, A Shred of Hope, Jail Break!, Stormwind Rendezvous, The Great Masquerade, The Dragon's Eye, then Drakefire Amulet. Horde chain: Blood and Thunder (new on Forever and optional, from Warlord Goretooth in Kargath), Warlord's Command, Eitrigg's Wisdom, For The Horde!, What the Wind Carries, The Champion of the Horde, The Testament of Rexxar, Oculus Illusions, Emberstrife, the four Tests of Skulls, Ascension, then Blood of the Black Dragon Champion. Both chains need Upper Blackrock Spire, and General Drakkisath's blood for the last step.",
 	tags = { "recommended", "raid", "confidence: medium" },
 	instance = { name = "Onyxia's Lair", kind = "raid", origin = "classic", levelMin = 60, levelMax = 60 },
 	floors = {
 		{ name = "Onyxia's Lair" },
 	},
 	pulls = {
+		{ id = "u1", name = "Onyxian Warders", note = "Two Onyxian Warders; tank them facing away, out of the Fire Nova.", color = 1 },
+		{ id = "u2", name = "Onyxian Warders", note = "The last two Warders before the lair.", color = 2 },
 	},
 	encounters = {
-		{ id = "e1", name = "Onyxia", strategy = "Ground phase tank, then air phase with whelps to kill, then fear phase; stay out of the breath cone and keep a fear ward ready." },
+		{ id = "e1", name = "Onyxia", strategy = "Phase 1 (100% to 65%): the tank turns her away from the raid; nobody stands in front (Flame Breath) or behind her (Tail Sweep), and threat drops on Knock Away. Phase 2 (65% to 40%): she flies, casts Fireballs and Deep Breath across the room, and whelps pour out of the side caves: kill them and keep out of the breath's line. Phase 3 (below 40%): she lands; Bellowing Roar fears the raid and the floor erupts, so use fear protection and stay calm. On Forever she has no fire immunity." },
 	},
 	markers = {
-		{ id = "m1", floor = 1, x = 0.6724, y = 0.3099, kind = "boss", label = "Onyxia", note = "Three phases: ground, air, deep breath fear phase.", encounter = "e1" },
+		{ id = "m1", floor = 1, x = 0.6724, y = 0.3099, kind = "boss", label = "Onyxia", note = "Three phases: on the ground, in the air with whelps, and on the ground again with fear and eruptions.", encounter = "e1" },
 		{ id = "m2", floor = 1, x = 0.3398, y = 0.2094, kind = "entrance", label = "Entrance (inside)", note = "(approx.)" },
+		{ id = "m3", floor = 1, x = 0.435, y = 0.47, kind = "pack", label = "Onyxian Warders", note = "Two of the four Warders in the tunnel down to the lair: Cleave, Fire Nova, Flame Lash, Pierce Armor. (approx.)", pull = "u1" },
+		{ id = "m4", floor = 1, x = 0.53, y = 0.74, kind = "pack", label = "Onyxian Warders", note = "The other two Warders, lower in the tunnel. (approx.)", pull = "u2" },
+		{ id = "m5", floor = 1, x = 0.595, y = 0.6, kind = "hazard", label = "Whelp cave (west)", note = "Eggs that hatch into whelps when the raid walks over them or in the air phase; keep clear of the eggs. (approx.)" },
+		{ id = "m6", floor = 1, x = 0.7246, y = 0.6048, kind = "hazard", label = "Whelp cave (east)", note = "Eggs that hatch into whelps when the raid walks over them or in the air phase; keep clear of the eggs. (approx.)" },
 	},
 	routes = {
 		{ id = "r1", name = "Route", floor = 1, color = 1, points = {

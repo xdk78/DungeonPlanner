@@ -91,7 +91,7 @@ addons add extras when installed (see "Recommended companion addons").
 
 The addon's code ships **no game data**: instances, bosses and maps come from your client. The maps of Forever's new
 dungeons are Santiago Reyes' artwork, bundled with his permission (credits below). It does include
-**recommended plans** for 43 Classic and Forever dungeons and raids, researched by the community (boss order, routes,
+**recommended plans** for 44 Classic and Forever dungeons and raids, researched by the community (boss order, routes,
 pulls, strategies and party positions; positions are approximate, and each plan states its confidence). Sources and
 credits: [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md).
 

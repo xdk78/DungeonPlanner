@@ -95,6 +95,9 @@ Not covered, and why:
 - **Dire Maul: North**, **Razorfen Kraul**, **Shadowfang Keep**, **The Stockade**, **Zul'Farrak**, **Onyxia's Lair**,
   **Temple of Ahn'Qiraj**, **Hyjal Summit**: no source places their rooms (Forever Dungeon Routes has none for them,
   and their maps are not among the floors `tools/minimap_art.py` reads).
+- **Hyjal Summit**, **The Barrow Deeps**: their map files are encrypted in an install that has not run since the raids
+  opened (2026-12-09); the client's tables name no WMO area of theirs and one area of Hyjal Summit's terrain. Re-run
+  `tools/subzone_anchors.py` once the client holds their key.
 - **Scholomance**: Forever Dungeon Routes' rooms are on its old map floors, which the plan's floors do not match.
 - Underground parts of a floor the plan has not got: the old Undercity under the Ruins of Lordaeron, the Underbelly of
   Dalaran, Atal'Byzal under the Drowned City (`exclude` in their files).

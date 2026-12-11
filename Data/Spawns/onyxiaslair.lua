@@ -7,5 +7,7 @@ local _, ns = ...
 ns.Spawns.Add("onyxiaslair", {
 	[1] = {
 		{ 0.6724, 0.3099, "Onyxia", "boss", false, false, false },
+		{ 0.435, 0.47, "Onyxian Warders", "mob", false, false, true },
+		{ 0.53, 0.74, "Onyxian Warders", "mob", false, false, true },
 	},
 })

@@ -6,7 +6,7 @@ in `docs/DATA-SOURCES.md`). Sections below are written by separate research pass
 
 ## Status: bundled plans
 
-All 43 files are generated into recommended plans (31 low confidence, 12 medium). The generator drops values whose
+All 44 files are generated into recommended plans (32 low confidence, 12 medium). The generator drops values whose
 source is AllTheThings or NeedRoll's own data, anything without a source unless it is marked `approx`, and null
 coordinates (those points stay as encounters or lines of text); it also removes researcher remarks about sources and
 unsure data from the text that ships. Points that name a source in `sources[]` keep the source id; add new sources to
@@ -33,7 +33,7 @@ unsure data from the text that ships. Points that name a source in `sources[]` k
 - `origin` of a file: `forever` (the instance is new in WoW: Forever) or `classic` (from the original game), with
   `originSource` naming the source in `sources[]` (id 90 in every file: warcraft.wiki.gg's WoW: Forever page, which
   marks each instance new or old; the nine new dungeons confirmed by Warcraft Tavern's announcement and their instance
-  map IDs, 2959-3065, by the client's encounter table). New: the nine Forever dungeons and the Hyjal Summit raid. No
+  map IDs, 2959-3065, by the client's encounter table). New: the nine Forever dungeons and the raids Hyjal Summit and The Barrow Deeps. No
   source marks a classic dungeon as reworked, so there is no third value. `gen_plans.lua` puts it on the plan's
   `instance`.
 - `kind` of a file: `dungeon` or `raid`. `kind` of a point: boss, pack, patrol, rare, loot, chest, quest_item,
@@ -119,6 +119,12 @@ role positions.
 
 - Forever-only dungeons (Drowned City, Krol'dok, Alcaz, Blackmaw, Shaper's Terrace) and Hyjal Summit have no map pins
   in any MIT or web source I could read, so bosses carry null coordinates and only the order is meaningful.
+- Hyjal Summit and The Barrow Deeps (researched 2026-12-11, two days after they opened): instance map IDs from the
+  client's Map table (wago.tools export of build 1.60.1.71346); boss order, wings, the warden door and tactics from
+  Warcraft Tavern's and Method's Forever raid guides and the wiki, paraphrased. Their maps (the WDT and minimap files)
+  are encrypted in the client until it has run since the raids opened, so no floor picture, position, sub-zone or walk
+  grid exists for them yet; every boss is null. Onyxia's Warders and whelp caves are estimates read off the game's old
+  map of the lair (source 8).
 - No NPC IDs at all (the only ones I had came from NeedRoll and were removed).
 - Missing: positions of every boss OpenMap does not pin; chests, quest NPCs and trash packs for most dungeons; loot
   beyond a few notes.

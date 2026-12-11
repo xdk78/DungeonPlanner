@@ -58,7 +58,8 @@ instance are left out, as are plan markers without a position.
 `lua tools/gen_spawns.lua --report` prints this table from the current data.
 
 **Gaps.** Nothing at all for Alcaz Prison, Blackmaw Hold, The Drowned City, Krol'dok Stronghold, The Shaper's Terrace,
-Hyjal Summit, Naxxramas, Scholomance and the Scarlet Monastery Armory and Cathedral (their research has no positions).
+Hyjal Summit, The Barrow Deeps, Naxxramas, Scholomance and the Scarlet Monastery Armory and Cathedral (their research
+has no positions; no source with a permissive licence places the two Forever raids' enemies yet).
 Everywhere else ordinary trash is missing except the few packs above: the layer is far from the mob-by-mob picture
 Questie draws in the open world.
 

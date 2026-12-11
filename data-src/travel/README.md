@@ -13,7 +13,8 @@ tool reads them as data (an empty environment; they only assign tables) and keep
 
 - `entrances[slug]`: where the instance is entered outside. Either world yards on a continent
   (`{ continent, x, y }`, the game's frame: x north, y west; the place a ghost returns to) or, for Forever's new
-  dungeons, a spot on the zone's map (`{ map = uiMapID, x, y }`, 0..1). Hyjal Summit and Naxxramas have none.
+  dungeons, a spot on the zone's map (`{ map = uiMapID, x, y }`, 0..1). Naxxramas, Hyjal Summit and The Barrow Deeps
+  have none (OpenMap 0.8.17 predates Forever's raids); the two raids take theirs from `places.json` (`entrance`).
 - `nodes`: the flight masters (`id`, `name`, `continent`, `x`, `y`, `factions`: 1 Alliance, 2 Horde, 3 both); class-only
   flight paths are left out.
 - `transports`: boats, zeppelins and airships (`kind`, `route`, the dock's `continent`, `x`, `y`, `toContinent`, and
@@ -34,9 +35,9 @@ that near, or whose docks share one, keeps OpenMap's route name.
 
 Each record also carries, from the plan itself (`data-src/dungeons/<slug>.json`), its instance map ID (`iid`, the
 plan's `instanceMapID`) and its floors' uiMapIDs (`maps`), so the live map knows which instance the player entered
-from `GetInstanceInfo` without its localized name, and which wing of a shared instance from the floor map. Hyjal
-Summit has no `iid` (its plan's `instanceMapID` is unknown), so walking into it opens nothing and no entrance is
-learned for it; `--report` lists every record without one. Arrival needs the client to call the instance a dungeon
+from `GetInstanceInfo` without its localized name, and which wing of a shared instance from the floor map. A record
+without an `iid` opens nothing when the player walks in and learns no entrance; `--report` lists every record without
+one (none since Hyjal Summit's map ID, 2981, is known from the client's Map table). Arrival needs the client to call the instance a dungeon
 or a raid (`GetInstanceInfo`'s type `party` or `raid`); Zul'Gurub is a raid instance, and either type counts.
 
 ## `places.json` (researched)
@@ -65,9 +66,13 @@ or a raid (`GetInstanceInfo`'s type `party` or `raid`); Zul'Gurub is a raid inst
   map), only where a Forever page states
   them (City of Dalaran, Excavation Site: Wetlands). Classic stones are listed on the wiki without coordinates, and
   the wiki says Classic meeting stones do not work, so none are recorded.
+- `entrance`: where the instance is entered, as a spot on `zoneMap` (0-100), only for an instance `openmap.json` has
+  no entrance for (the generator refuses both). Hyjal Summit (89, 32) and The Barrow Deeps (70, 62, the Mount Hyjal
+  way in of its three) from Warcraft Tavern's Forever raid guides; a guide's map spot, so near rather than exact.
 - `hint`: at most 80 characters, written by us from the page's facts, never copied.
 - `src`: ids of `sources`: warcraft.wiki.gg (the World of Warcraft: Forever page, instance pages, zone pages; CC BY-SA
-  4.0, facts only) and OpenMap's map tables (MIT) for the uiMapIDs.
+  4.0, facts only), OpenMap's map tables (MIT) for the uiMapIDs, and Warcraft Tavern's raid guides for the raids'
+  entrances.
 
 Known doubts (kept out or noted): Razorfen Downs is in the Barrens on the Classic page and the Forever table (Thousand
 Needles on the retail page); the Stockade's area is the Canals on its infobox (the Mage Quarter on the stone table); The

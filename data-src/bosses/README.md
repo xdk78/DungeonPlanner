@@ -1,6 +1,6 @@
 # Boss facts (`data-src/bosses`)
 
-One JSON file per recommended plan (43: 35 dungeons, 8 raids), UTF-8, LF, named like the plan's file in
+One JSON file per recommended plan (44: 35 dungeons, 9 raids), UTF-8, LF, named like the plan's file in
 `data-src/dungeons/`. They hold the facts the addon bundles about each boss so the boss pages, portraits and run mode
 work without another addon. The addon does not load them: `lua tools/gen_bosses.lua` turns them into compact Lua in
 `Data/Bosses/` (and the block in `DungeonPlanner.toc`); `Data/BossData.lua` reads that.
@@ -82,12 +82,22 @@ Rules (docs/DATA-SOURCES.md has the credits):
 
 Counts per field are printed by `lua tools/gen_bosses.lua --report`. The known gaps, by cause:
 
-- **Forever's new dungeons** (9) and **Hyjal Summit**: Wowhead has a WoW: Forever section (`/forever/`) with a Dungeon
+- **Forever's raids** (Hyjal Summit, The Barrow Deeps; researched 2026-12-11): Wowhead's Forever guide and journal
+  pages for them render no content to a fetch, so the NPC IDs come from its search suggestions and every NPC, spell and
+  item ID was opened on its tooltip service (`nether.wowhead.com/forever/tooltip/...`) and kept only when the name
+  matched. Abilities with spell IDs come from Method's boss guides, which exist for Bandalar, the Ancient
+  of Decay and the first five Barrow Deeps bosses only; drops per boss from Method's raid loot list (epic ones, by the
+  tooltip's quality, are `notable`). Hyjal Summit's level "??" is the wiki's. Missing, from no allowed source: NPC IDs
+  of Chillhowl, Elder Tangleclaw, Khalith, the Well of Sorrow, Time-Lost Battalion, Kathris and the Council of Thorns;
+  everything about the three bosses behind the Barrow Deeps' warden door; abilities of eleven Hyjal bosses; display IDs.
+  Onyxia gains her two new Forever drops (Matron's Call, Regent's Veil); the three Corrupted Helm tokens are left out
+  (her list is at the 16-drop limit).
+- **Forever's new dungeons** (9): Wowhead has a WoW: Forever section (`/forever/`) with a Dungeon
   Journal and one guide page per dungeon. The journal pages (30 instances) carry each boss's NPC IDs, ability spell IDs with
   flags (tank, healer, interruptible, magic/curse/poison/disease, enrage, bleed), drop lists, quest IDs, levels and sides,
   and mark what Forever added to or changed on a classic boss; the guide pages carry creature display IDs, quest givers,
   objective items and drop tables. The NPC, spell, item and quest database pages are behind a bot check and were not
-  fetched. Not covered by Wowhead yet: Blackmaw Hold, Shaper's Terrace (no guide or journal page), Hyjal Summit, and
+  fetched. Not covered by Wowhead yet: Blackmaw Hold, Shaper's Terrace (no guide or journal page), and
   Highland Horror and Zalfan Moonshadow (named in no page). Of the 58 bosses of the nine dungeons: 43 have an NPC ID (25
   before), 39 a display ID (0), 40 abilities (21), 44 drops (41); 19 have a level (unchanged: no Wowhead page states levels,
   the wiki does). No source gave a classification for them. Those still missing come from no source rather than a guess.

@@ -1,0 +1,315 @@
+{
+ "schema": 1,
+ "updated": "2026-12-11",
+ "slug": "barrow-deeps",
+ "name": "The Barrow Deeps",
+ "kind": "raid",
+ "origin": "forever",
+ "originSource": 90,
+ "levelRange": [
+  60,
+  60
+ ],
+ "ejInstanceID": null,
+ "instanceMapID": 3052,
+ "maps": [
+  {
+   "uiMapID": null,
+   "floor": 1,
+   "name": "The Barrow Deeps",
+   "instanceMapID": 3052
+  }
+ ],
+ "sources": [
+  {
+   "id": 1,
+   "url": "https://wago.tools/db2/Map?build=1.60.1.71346",
+   "what": "the client's Map table (WoW: Forever 1.60.1.71346): the instance map ID and name of The Barrow Deeps (3052), a raid map",
+   "forever": true
+  },
+  {
+   "id": 2,
+   "url": "https://www.warcrafttavern.com/forever/guides/barrow-deeps/",
+   "what": "Forever raid guide: boss order, the warden door and the brooch, the three entrances; paraphrased in our own words",
+   "forever": true
+  },
+  {
+   "id": 3,
+   "url": "https://www.method.gg/wow-forever/raids/barrow-deeps/chillhowl",
+   "what": "Forever boss guides (Chillhowl, Elder Tangleclaw, Khalith the Dreadspinner, Well of Sorrow, Amethrax): mechanics and which bosses drop the brooch's shards, paraphrased in our own words",
+   "forever": true
+  },
+  {
+   "id": 4,
+   "url": "https://warcraft.wiki.gg/wiki/Barrow_Deeps_(instance)",
+   "what": "the encounter list, the end boss (Sonya Darkhallow), 10 players, level 60, the three entrances",
+   "forever": true
+  },
+  {
+   "id": 5,
+   "url": "https://news.blizzard.com/en-us/article/24303009",
+   "what": "Blizzard's raid overview: 10 players, 8 bosses, under Kalimdor, reached from Mount Hyjal, Winterspring and Blackmaw Hold",
+   "forever": true
+  },
+  {
+   "id": 90,
+   "url": "https://warcraft.wiki.gg/wiki/World_of_Warcraft:_Forever",
+   "what": "instance origin: the dungeon and raid list marks each instance new in WoW: Forever or from the original game; the nine new dungeons confirmed by Warcraft Tavern's Forever dungeon announcement, the instance map IDs (2959-3065) by the client's DungeonEncounter table",
+   "forever": true
+  }
+ ],
+ "confidence": "low",
+ "points": [
+  {
+   "id": "p1",
+   "kind": "entrance",
+   "name": "Entrance (inside)",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "Three ways in: Mount Hyjal, Winterspring and a portal in Blackmaw Hold."
+  },
+  {
+   "id": "p2",
+   "kind": "boss",
+   "name": "Chillhowl",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "Drops a shard for the Brooch of the Wardens."
+  },
+  {
+   "id": "p3",
+   "kind": "boss",
+   "name": "Elder Tangleclaw",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "Drops a shard for the Brooch of the Wardens."
+  },
+  {
+   "id": "p4",
+   "kind": "boss",
+   "name": "Khalith the Dreadspinner",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "Fought together with Broodweaver Arrax. Drops a shard for the Brooch of the Wardens."
+  },
+  {
+   "id": "p5",
+   "kind": "boss",
+   "name": "Well of Sorrow",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "Drops a shard for the Brooch of the Wardens."
+  },
+  {
+   "id": "p6",
+   "kind": "boss",
+   "name": "Amethrax",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "Drops a shard for the Brooch of the Wardens."
+  },
+  {
+   "id": "p7",
+   "kind": "interactive",
+   "name": "Warden door",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "Opens with the Brooch of the Wardens, made from the five shards with standing with The Watchers. The last three bosses are behind it."
+  },
+  {
+   "id": "p8",
+   "kind": "boss",
+   "name": "Del'lynar Songwood",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "Behind the warden door."
+  },
+  {
+   "id": "p9",
+   "kind": "boss",
+   "name": "Ravus and Darlissa",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "Behind the warden door."
+  },
+  {
+   "id": "p10",
+   "kind": "boss",
+   "name": "Sonya Darkhallow",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 4,
+   "note": "The end boss, behind the warden door."
+  }
+ ],
+ "route": [
+  {
+   "step": 1,
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "note": "Enter",
+   "point": "p1",
+   "approx": true
+  },
+  {
+   "step": 2,
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "note": "Chillhowl",
+   "point": "p2",
+   "approx": true
+  },
+  {
+   "step": 3,
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "note": "Elder Tangleclaw",
+   "point": "p3",
+   "approx": true
+  },
+  {
+   "step": 4,
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "note": "Khalith the Dreadspinner and Broodweaver Arrax",
+   "point": "p4",
+   "approx": true
+  },
+  {
+   "step": 5,
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "note": "Well of Sorrow",
+   "point": "p5",
+   "approx": true
+  },
+  {
+   "step": 6,
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "note": "Amethrax",
+   "point": "p6",
+   "approx": true
+  },
+  {
+   "step": 7,
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "note": "Open the warden door with the Brooch of the Wardens",
+   "point": "p7",
+   "approx": true
+  },
+  {
+   "step": 8,
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "note": "Del'lynar Songwood",
+   "point": "p8",
+   "approx": true
+  },
+  {
+   "step": 9,
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "note": "Ravus and Darlissa",
+   "point": "p9",
+   "approx": true
+  },
+  {
+   "step": 10,
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "note": "Sonya Darkhallow",
+   "point": "p10",
+   "approx": true
+  }
+ ],
+ "pulls": [],
+ "positions": [],
+ "strategies": [
+  {
+   "boss": "p2",
+   "text": "Tanks swap on Bitter Cold stacks. When Frigid Squall drags the raid in, get more than 20 yards away from him before the Blizzard ends. Spread 5 yards for the stalagmites, and keep him at the edge of the room so his frozen puddles stay out of the middle."
+  },
+  {
+   "boss": "p3",
+   "text": "Kill his totems in order, first the water totem's bubble on a healer or melee player; the earth totem brings Raging Rumblers. At 30% all four totems return at once."
+  },
+  {
+   "boss": "p4",
+   "text": "Bring Khalith and Broodweaver Arrax down together: whichever lives on enrages. Keep Khalith slowed while her fixated target leads her around Arrax, free cocooned players at once and dispel Arrax's poison."
+  },
+  {
+   "boss": "p5",
+   "text": "A damage race with an enrage at four minutes. Spread 8 yards while you carry Power Overwhelming; the green pools left by dead Tears clear its stacks. Someone must stand in melee range at all times, or the boss punishes the raid."
+  },
+  {
+   "boss": "p6",
+   "text": "Tanks swap after each Crystal Breaker. He pulses twice, attunes, breaks three times and then expels crystals: the raid turns clockwise around him, away from the crystals, and the fight is lost once they fill the room."
+  },
+  {
+   "boss": "p8",
+   "text": "Behind the warden door; the Brooch of the Wardens opens it."
+  }
+ ],
+ "notes": "A 10-player level 60 raid new in WoW: Forever, opened on 2026-12-09: an old night elf prison deep under Mount Hyjal; no attunement. Three ways in: the hills of east-central Mount Hyjal (about 70, 62), the Ruins of Kel'Theril south of Lake Kel'Theril in Winterspring (about 51, 47), and a raid portal inside Blackmaw Hold, behind its last boss. The first five bosses each drop a shard; with standing with The Watchers the shards become the Brooch of the Wardens, which opens the door to the last three (Del'lynar Songwood, Ravus and Darlissa, Sonya Darkhallow), so those take more than a first visit to reach. Whether the first five must be done in this order is not known. Early lists name the first boss Deepscar Matriarch; in the live raid it is Chillhowl. No boss is placed on the map yet."
+}

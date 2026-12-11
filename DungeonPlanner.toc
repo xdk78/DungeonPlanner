@@ -106,6 +106,7 @@ Data\Navigation.lua
 
 # BEGIN generated plans (tools/gen_plans.lua)
 Data\Plans\alcaz-prison.lua
+Data\Plans\barrow-deeps.lua
 Data\Plans\blackfathom-deeps.lua
 Data\Plans\blackmaw-hold.lua
 Data\Plans\blackrock-depths.lua
@@ -196,6 +197,7 @@ Data\Spawns\zulgurub.lua
 
 # BEGIN generated bosses (tools/gen_bosses.lua)
 Data\Bosses\alcaz-prison.lua
+Data\Bosses\barrow-deeps.lua
 Data\Bosses\blackfathom-deeps.lua
 Data\Bosses\blackmaw-hold.lua
 Data\Bosses\blackrock-depths.lua

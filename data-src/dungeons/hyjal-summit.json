@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-16",
+ "updated": "2026-12-11",
  "slug": "hyjal-summit",
  "name": "Hyjal Summit",
  "kind": "raid",
@@ -11,44 +11,51 @@
   60
  ],
  "ejInstanceID": null,
- "instanceMapID": null,
+ "instanceMapID": 2981,
  "maps": [
   {
    "uiMapID": null,
    "floor": 1,
-   "name": "Hyjal Summit"
+   "name": "Hyjal Summit",
+   "instanceMapID": 2981
   }
  ],
  "sources": [
   {
    "id": 1,
-   "url": "local: OpenMap/Data/Forever/DungeonBosses.lua",
-   "what": "boss positions on the floor picture (Blizzard dungeon journal data via OpenMap, MIT)",
+   "url": "https://wago.tools/db2/Map?build=1.60.1.71346",
+   "what": "the client's Map table (WoW: Forever 1.60.1.71346): the instance map ID of Hyjal Summit (2981), a raid map",
    "forever": true
   },
   {
    "id": 2,
-   "url": "local: OpenMap/Data/Forever/Places.lua",
-   "what": "instance IDs, Group Finder level ranges, Forever-only dungeon entrances (MIT)",
+   "url": "https://www.warcrafttavern.com/forever/guides/hyjal-summit/",
+   "what": "Forever raid guide: the structure (Bandalar first, three wings in any order, the finale at the Rootspire), wing names and boss order, the entrance; paraphrased in our own words",
    "forever": true
   },
   {
    "id": 3,
-   "url": "local: NeedRoll (GPL-3.0)",
-   "what": "cross-check only; no coordinates or IDs copied from it",
+   "url": "https://www.method.gg/wow-forever/raids/hyjal-summit/bandalar",
+   "what": "Forever boss guides (Bandalar, Ancient of Decay): mechanics, paraphrased in our own words",
    "forever": true
   },
   {
    "id": 4,
-   "url": "local: AllTheThings/db/Camelot/Categories/Instances.lua",
-   "what": "journal instance IDs, first-floor uiMapIDs, outdoor entrance spots (cross-check)",
+   "url": "https://warcraft.wiki.gg/wiki/Hyjal_Summit_(instance)",
+   "what": "the encounter list, the end boss (The Wild King), 20 players, level 60",
    "forever": true
   },
   {
    "id": 5,
-   "url": "author estimate",
-   "what": "order/route from knowledge of the Classic layout; position not measured or not known",
-   "forever": false
+   "url": "https://news.blizzard.com/en-us/article/24303009",
+   "what": "Blizzard's raid overview: 20 players, 13 bosses, at the top of Mount Hyjal near Nordrassil",
+   "forever": true
+  },
+  {
+   "id": 6,
+   "url": "https://www.warcrafttavern.com/forever/guides/old-gloomlurker/",
+   "what": "Forever boss guides (Old Gloomlurker, Gharalis the Abyssal, Anara Chillwind): mechanics, paraphrased in our own words",
+   "forever": true
   },
   {
    "id": 90,
@@ -68,8 +75,8 @@
    "x": null,
    "y": null,
    "approx": true,
-   "source": 5,
-   "note": "Entrance spot not sourced."
+   "source": 2,
+   "note": "Reached from the top of Mount Hyjal, near the Summit of Eternity."
   },
   {
    "id": "p2",
@@ -80,83 +87,11 @@
    "x": null,
    "y": null,
    "approx": true,
-   "source": 5,
-   "note": "Boss list only; no positions or order are sourced."
+   "source": 2,
+   "note": "Bandalar, Summit Guardian, at the Rootspire. Always first: his fall opens the three wings."
   },
   {
    "id": "p3",
-   "kind": "boss",
-   "name": "Time-Lost Battalion",
-   "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
-   "approx": true,
-   "source": 5,
-   "note": "Boss list only; no positions or order are sourced."
-  },
-  {
-   "id": "p4",
-   "kind": "boss",
-   "name": "Old Gloomlurker",
-   "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
-   "approx": true,
-   "source": 5,
-   "note": "Boss list only; no positions or order are sourced."
-  },
-  {
-   "id": "p5",
-   "kind": "boss",
-   "name": "Kathris the Haunted",
-   "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
-   "approx": true,
-   "source": 5,
-   "note": "Boss list only; no positions or order are sourced."
-  },
-  {
-   "id": "p6",
-   "kind": "boss",
-   "name": "Elder Minderel",
-   "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
-   "approx": true,
-   "source": 5,
-   "note": "Boss list only; no positions or order are sourced."
-  },
-  {
-   "id": "p7",
-   "kind": "boss",
-   "name": "Council of Thorns",
-   "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
-   "approx": true,
-   "source": 5,
-   "note": "Boss list only; no positions or order are sourced."
-  },
-  {
-   "id": "p8",
-   "kind": "boss",
-   "name": "The Wild King",
-   "uiMapID": null,
-   "floor": 1,
-   "x": null,
-   "y": null,
-   "approx": true,
-   "source": 5,
-   "note": "Boss list only; no positions or order are sourced."
-  },
-  {
-   "id": "p9",
    "kind": "boss",
    "name": "Ancient of Decay",
    "uiMapID": null,
@@ -164,11 +99,23 @@
    "x": null,
    "y": null,
    "approx": true,
-   "source": 5,
-   "note": "Boss list only; no positions or order are sourced."
+   "source": 2,
+   "note": "East wing, the Verdant Labyrinth: first of three."
   },
   {
-   "id": "p10",
+   "id": "p4",
+   "kind": "boss",
+   "name": "Time-Lost Battalion",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "East wing, the Verdant Labyrinth: second of three."
+  },
+  {
+   "id": "p5",
    "kind": "boss",
    "name": "Sylvestris Dusksong",
    "uiMapID": null,
@@ -176,11 +123,23 @@
    "x": null,
    "y": null,
    "approx": true,
-   "source": 5,
-   "note": "Boss list only; no positions or order are sourced."
+   "source": 2,
+   "note": "East wing, the Verdant Labyrinth: last of three."
   },
   {
-   "id": "p11",
+   "id": "p6",
+   "kind": "boss",
+   "name": "Old Gloomlurker",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "North wing, the Undergrove: first of three, in a misty lake."
+  },
+  {
+   "id": "p7",
    "kind": "boss",
    "name": "Gharalis the Abyssal",
    "uiMapID": null,
@@ -188,11 +147,23 @@
    "x": null,
    "y": null,
    "approx": true,
-   "source": 5,
-   "note": "Boss list only; no positions or order are sourced."
+   "source": 2,
+   "note": "North wing, the Undergrove: second of three."
   },
   {
-   "id": "p12",
+   "id": "p8",
+   "kind": "boss",
+   "name": "Kathris the Haunted",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "North wing, the Undergrove: last of three; she first shows up during the Gharalis fight."
+  },
+  {
+   "id": "p9",
    "kind": "boss",
    "name": "Anara Chillwind",
    "uiMapID": null,
@@ -200,11 +171,23 @@
    "x": null,
    "y": null,
    "approx": true,
-   "source": 5,
-   "note": "Boss list only; no positions or order are sourced."
+   "source": 2,
+   "note": "South wing, the Southern Peaks: first of three."
   },
   {
-   "id": "p13",
+   "id": "p10",
+   "kind": "boss",
+   "name": "Elder Minderel",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "South wing, the Southern Peaks: second of three."
+  },
+  {
+   "id": "p11",
    "kind": "boss",
    "name": "Tracker Stillwind",
    "uiMapID": null,
@@ -212,11 +195,23 @@
    "x": null,
    "y": null,
    "approx": true,
-   "source": 5,
-   "note": "Boss list only; no positions or order are sourced."
+   "source": 2,
+   "note": "South wing, the Southern Peaks: last of three."
   },
   {
-   "id": "p14",
+   "id": "p12",
+   "kind": "boss",
+   "name": "Council of Thorns",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 2,
+   "note": "Finale at the Rootspire, open once all three wings are done."
+  },
+  {
+   "id": "p13",
    "kind": "boss",
    "name": "Nythus the Dreambound",
    "uiMapID": null,
@@ -224,8 +219,20 @@
    "x": null,
    "y": null,
    "approx": true,
-   "source": 5,
-   "note": "Boss list only; no positions or order are sourced."
+   "source": 2,
+   "note": "Finale at the Rootspire, after the Council of Thorns."
+  },
+  {
+   "id": "p14",
+   "kind": "boss",
+   "name": "The Wild King",
+   "uiMapID": null,
+   "floor": 1,
+   "x": null,
+   "y": null,
+   "approx": true,
+   "source": 4,
+   "note": "Valdrus Blackthorne, the end boss."
   }
  ],
  "route": [
@@ -235,7 +242,7 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Entrance",
+   "note": "Enter and head for the Rootspire",
    "point": "p1",
    "approx": true
   },
@@ -245,7 +252,7 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Kill Bandalar",
+   "note": "Bandalar, then take the quest that opens the wings",
    "point": "p2",
    "approx": true
   },
@@ -255,7 +262,7 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Kill Time-Lost Battalion",
+   "note": "East wing: Ancient of Decay",
    "point": "p3",
    "approx": true
   },
@@ -265,7 +272,7 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Kill Old Gloomlurker",
+   "note": "East wing: Time-Lost Battalion",
    "point": "p4",
    "approx": true
   },
@@ -275,7 +282,7 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Kill Kathris the Haunted",
+   "note": "East wing: Sylvestris Dusksong",
    "point": "p5",
    "approx": true
   },
@@ -285,7 +292,7 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Kill Elder Minderel",
+   "note": "North wing: Old Gloomlurker",
    "point": "p6",
    "approx": true
   },
@@ -295,7 +302,7 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Kill Council of Thorns",
+   "note": "North wing: Gharalis the Abyssal",
    "point": "p7",
    "approx": true
   },
@@ -305,7 +312,7 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Kill The Wild King",
+   "note": "North wing: Kathris the Haunted",
    "point": "p8",
    "approx": true
   },
@@ -315,7 +322,7 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Kill Ancient of Decay",
+   "note": "South wing: Anara Chillwind",
    "point": "p9",
    "approx": true
   },
@@ -325,7 +332,7 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Kill Sylvestris Dusksong",
+   "note": "South wing: Elder Minderel",
    "point": "p10",
    "approx": true
   },
@@ -335,7 +342,7 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Kill Gharalis the Abyssal",
+   "note": "South wing: Tracker Stillwind",
    "point": "p11",
    "approx": true
   },
@@ -345,7 +352,7 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Kill Anara Chillwind",
+   "note": "Back to the Rootspire: Council of Thorns",
    "point": "p12",
    "approx": true
   },
@@ -355,7 +362,7 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Kill Tracker Stillwind",
+   "note": "Nythus the Dreambound",
    "point": "p13",
    "approx": true
   },
@@ -365,13 +372,46 @@
    "floor": 1,
    "x": null,
    "y": null,
-   "note": "Kill Nythus the Dreambound",
+   "note": "The Wild King",
    "point": "p14",
    "approx": true
   }
  ],
  "pulls": [],
  "positions": [],
- "strategies": [],
- "notes": "A Forever-only 20-player raid, announced for 2026-12-09 (not open on 2026-11-15). the Warcraft Tavern encounter list gives the first six in the same order but says the order is unconfirmed. ROUTE IS A PLACEHOLDER (list order), no coordinates, no guide exists yet. Coordinates come from OpenMap (MIT), AllTheThings or web guides only; spots those lack are null. NeedRoll (GPL-3.0) was used only to cross-check; no values were copied."
+ "strategies": [
+  {
+   "boss": "p2",
+   "text": "Keep him turned away from the raid: his slash hits everyone in a cone. One or two extra tanks pick up the treants he calls so the raid can cleave them down. Dispel the rooted players just before Heaven's Wrath, and stand about 10 yards apart for it."
+  },
+  {
+   "boss": "p3",
+   "text": "Tanks swap after one or two stacks of Rotting Breath, which cuts the healing they take. A dispelled Mycosis leaves a patch of spores, so that player steps aside. The raid stands loosely together and moves as soon as Putrefaction starts."
+  },
+  {
+   "boss": "p6",
+   "text": "The boss hides in the mist over a lake, and leaving the lake resets the fight. Give the Foglurkers a tank and kill each Mist-Forgotten Horror quickly; expect the tank to be knocked back."
+  },
+  {
+   "boss": "p7",
+   "text": "Before the pull, carry the Pearls of Elune to their pedestals. When Gharalis falls, Kathris possesses and raises him; the second life takes more damage, and Kathris flees at about 40%. Jumping into the water clears Reeking Miasma; Vicious Bite makes the tank bleed."
+  },
+  {
+   "boss": "p8",
+   "text": "Fought after she flees from Gharalis. Her wail stuns the whole raid."
+  },
+  {
+   "boss": "p9",
+   "text": "Lunar (arcane) and umbral (shadow) phases take turns. Dispel her fire from the tank, and take marked players to the edge of the room before their mark is dispelled. Do not hit her Bulwark (it drains mana), and never get pulled into the Singularity."
+  },
+  {
+   "boss": "p10",
+   "text": "Comes with an add, Ala'ro."
+  },
+  {
+   "boss": "p14",
+   "text": "Valdrus Blackthorne, the Wild King, ends the raid after the Council of Thorns and Nythus."
+  }
+ ],
+ "notes": "A 20-player level 60 raid new in WoW: Forever, opened on 2026-12-09, at the top of Mount Hyjal near Nordrassil; no attunement. Bandalar comes first; his fall brings Jereman the Wild God, whose quest The Gods of the Summit opens three wings of three bosses each: east (Verdant Labyrinth), north (Undergrove) and south (Southern Peaks), in any order. With all three done, the circle under the Rootspire opens for the Council of Thorns, Nythus the Dreambound and the Wild King. The wing order here is one choice of three. No boss is placed on the map yet."
 }

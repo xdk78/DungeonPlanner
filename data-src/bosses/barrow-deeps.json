@@ -1,0 +1,361 @@
+{
+ "schema": 1,
+ "updated": "2026-12-11",
+ "slug": "barrow-deeps",
+ "name": "The Barrow Deeps",
+ "kind": "raid",
+ "origin": "forever",
+ "sources": [
+  {
+   "id": 1,
+   "name": "Wowhead Forever",
+   "url": "https://nether.wowhead.com/forever/tooltip/",
+   "licence": "web; facts only (IDs, classification, names checked); no text copied",
+   "what": "NPC IDs (found through Wowhead Forever's search) and their classification; every spell and item ID below was opened here and its name matched"
+  },
+  {
+   "id": 2,
+   "name": "Method boss guides",
+   "url": "https://www.method.gg/wow-forever/raids/barrow-deeps/chillhowl",
+   "licence": "web guide; facts only (spell IDs, which abilities hit tanks or healers, dispels, adds); no text copied",
+   "what": "The abilities of Chillhowl, Elder Tangleclaw, Khalith the Dreadspinner and Broodweaver Arrax, Well of Sorrow and Amethrax, with spell IDs"
+  },
+  {
+   "id": 3,
+   "name": "Method raid loot",
+   "url": "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair",
+   "licence": "web guide; facts only (item IDs per boss); no text copied",
+   "what": "Drops per boss, including the five corrupted shards"
+  },
+  {
+   "id": 4,
+   "name": "Warcraft Tavern",
+   "url": "https://www.warcrafttavern.com/forever/guides/barrow-deeps/",
+   "licence": "web guide; facts only; no text copied",
+   "what": "The Brooch of the Wardens: made from the first five bosses' shards with standing with The Watchers; it opens the door to the last three bosses"
+  }
+ ],
+ "bosses": [
+  {
+   "point": "p2",
+   "name": "Chillhowl",
+   "abilities": [
+    {
+     "spell": 1302623,
+     "src": 2,
+     "tags": [
+      "tank"
+     ]
+    },
+    {
+     "spell": 1302609,
+     "src": 2,
+     "tags": [
+      "tank"
+     ],
+     "note": "Stacks on the tank; swap tanks."
+    },
+    {
+     "spell": 1302770,
+     "src": 2
+    },
+    {
+     "spell": 1305105,
+     "src": 2,
+     "note": "Spread 5 yards."
+    },
+    {
+     "spell": 1302882,
+     "src": 2,
+     "note": "Pulls the raid in; be more than 20 yards away when the Blizzard ends."
+    },
+    {
+     "spell": 1311628,
+     "src": 2,
+     "tags": [
+      "aoe"
+     ],
+     "inferred": true
+    },
+    {
+     "spell": 1304936,
+     "src": 2,
+     "note": "Leaves a frozen puddle; tank him at the edge of the room."
+    }
+   ],
+   "loot": [
+    {
+     "item": 277172,
+     "src": 3
+    },
+    {
+     "item": 18204,
+     "src": 3,
+     "notable": true
+    },
+    {
+     "item": 278555,
+     "src": 3,
+     "notable": true
+    },
+    {
+     "item": 279493,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {}
+  },
+  {
+   "point": "p3",
+   "name": "Elder Tangleclaw",
+   "abilities": [
+    {
+     "spell": 1302131,
+     "src": 2
+    },
+    {
+     "spell": 1298801,
+     "src": 2,
+     "tags": [
+      "adds"
+     ],
+     "note": "Totems: kill them in order, the water totem's bubble first; the earth totem brings Raging Rumblers."
+    },
+    {
+     "spell": 1298920,
+     "src": 2
+    },
+    {
+     "spell": 1298921,
+     "src": 2
+    },
+    {
+     "spell": 1301177,
+     "src": 2
+    },
+    {
+     "spell": 1299004,
+     "src": 2
+    },
+    {
+     "spell": 1302496,
+     "src": 2,
+     "tags": [
+      "adds"
+     ],
+     "inferred": true,
+     "note": "At 30% all four totems return."
+    }
+   ],
+   "loot": [
+    {
+     "item": 277175,
+     "src": 3
+    },
+    {
+     "item": 278668,
+     "src": 3,
+     "notable": true
+    },
+    {
+     "item": 278963,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {}
+  },
+  {
+   "point": "p4",
+   "name": "Khalith the Dreadspinner",
+   "abilities": [
+    {
+     "spell": 1308207,
+     "src": 2,
+     "note": "Slow her and lead her around Broodweaver Arrax."
+    },
+    {
+     "spell": 1308194,
+     "src": 2
+    },
+    {
+     "spell": 1311115,
+     "src": 2,
+     "tags": [
+      "enrage"
+     ],
+     "note": "When Arrax dies first; bring both down together."
+    },
+    {
+     "spell": 1292327,
+     "src": 2,
+     "tags": [
+      "tank"
+     ],
+     "note": "Broodweaver Arrax."
+    },
+    {
+     "spell": 1292328,
+     "src": 1,
+     "tags": [
+      "dispel"
+     ],
+     "note": "Broodweaver Arrax; a poison."
+    }
+   ],
+   "loot": [
+    {
+     "item": 277174,
+     "src": 3
+    },
+    {
+     "item": 278939,
+     "src": 3,
+     "notable": true
+    },
+    {
+     "item": 278664,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {}
+  },
+  {
+   "point": "p5",
+   "name": "Well of Sorrow",
+   "abilities": [
+    {
+     "spell": 1311134,
+     "src": 2,
+     "note": "Spread 8 yards; the green pools of dead Tears clear its stacks."
+    },
+    {
+     "spell": 1293400,
+     "src": 2,
+     "tags": [
+      "adds"
+     ]
+    },
+    {
+     "spell": 1293569,
+     "src": 2,
+     "tags": [
+      "healer"
+     ]
+    },
+    {
+     "spell": 1293599,
+     "src": 2,
+     "tags": [
+      "tank"
+     ]
+    },
+    {
+     "spell": 1293604,
+     "src": 2,
+     "note": "Cast when nobody is in melee range; keep someone there."
+    }
+   ],
+   "loot": [
+    {
+     "item": 277178,
+     "src": 3
+    },
+    {
+     "item": 278661,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {}
+  },
+  {
+   "point": "p6",
+   "name": "Amethrax",
+   "npcID": 259907,
+   "class": "elite",
+   "abilities": [
+    {
+     "spell": 1322304,
+     "src": 2,
+     "tags": [
+      "tank"
+     ],
+     "note": "Swap tanks after each one."
+    },
+    {
+     "spell": 1303673,
+     "src": 2
+    },
+    {
+     "spell": 1305867,
+     "src": 2
+    },
+    {
+     "spell": 1304518,
+     "src": 2
+    },
+    {
+     "spell": 1305127,
+     "src": 2
+    },
+    {
+     "spell": 1306262,
+     "src": 2,
+     "note": "Crystals stay on the ground; turn around him away from them."
+    }
+   ],
+   "loot": [
+    {
+     "item": 277179,
+     "src": 3
+    },
+    {
+     "item": 278658,
+     "src": 3,
+     "notable": true
+    },
+    {
+     "item": 278614,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {
+    "npcID": 1,
+    "class": 1
+   }
+  },
+  {
+   "point": "p8",
+   "name": "Del'lynar Songwood",
+   "gap": "no source had data for this boss",
+   "src": {}
+  },
+  {
+   "point": "p9",
+   "name": "Ravus and Darlissa",
+   "gap": "no source had data for this boss",
+   "src": {}
+  },
+  {
+   "point": "p10",
+   "name": "Sonya Darkhallow",
+   "gap": "no source had data for this boss",
+   "src": {}
+  }
+ ],
+ "keys": [
+  {
+   "item": 277136,
+   "name": "Brooch of the Wardens",
+   "kind": "key",
+   "required": false,
+   "note": "Opens the door to the last three bosses; made from the first five bosses' shards with standing with The Watchers.",
+   "forever": true,
+   "src": 4
+  }
+ ]
+}

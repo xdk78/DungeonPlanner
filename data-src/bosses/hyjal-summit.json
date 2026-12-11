@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-16",
+ "updated": "2026-12-11",
  "slug": "hyjal-summit",
  "name": "Hyjal Summit",
  "kind": "raid",
@@ -8,90 +8,366 @@
  "sources": [
   {
    "id": 1,
-   "name": "Wowhead Classic",
-   "url": "https://www.wowhead.com/classic",
-   "licence": "facts only (IDs, levels, drop lists)",
-   "what": "NPC pages: display ID, level, classification, drop lists, ability lists; zone and quest pages: quest IDs"
+   "name": "Wowhead Forever",
+   "url": "https://nether.wowhead.com/forever/tooltip/",
+   "licence": "web; facts only (IDs, classification, names checked); no text copied",
+   "what": "NPC IDs (found through Wowhead Forever's search) and their classification (every boss: Elite); every spell and item ID below was opened here and its name matched"
+  },
+  {
+   "id": 2,
+   "name": "Method boss guides",
+   "url": "https://www.method.gg/wow-forever/raids/hyjal-summit/bandalar",
+   "licence": "web guide; facts only (spell IDs, which abilities hit tanks, dispels, adds); no text copied",
+   "what": "The abilities of Bandalar and the Ancient of Decay, with spell IDs"
+  },
+  {
+   "id": 3,
+   "name": "Method raid loot",
+   "url": "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair",
+   "licence": "web guide; facts only (item IDs per boss); no text copied",
+   "what": "Drops per boss"
+  },
+  {
+   "id": 4,
+   "name": "warcraft.wiki.gg",
+   "url": "https://warcraft.wiki.gg/wiki/Hyjal_Summit_(instance)",
+   "licence": "CC BY-SA 4.0, facts and IDs only; no text copied",
+   "what": "The raid's bosses at skull level (??); Bandalar's and Valdrus Blackthorne's (the Wild King's) NPC pages"
   }
  ],
  "bosses": [
   {
    "point": "p2",
    "name": "Bandalar",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "npcID": 249790,
+   "level": "??",
+   "class": "elite",
+   "abilities": [
+    {
+     "spell": 1250494,
+     "src": 2,
+     "tags": [
+      "tank"
+     ],
+     "note": "A cone in front of him; keep him turned away from the raid."
+    },
+    {
+     "spell": 1250381,
+     "src": 1,
+     "tags": [
+      "dispel"
+     ],
+     "note": "Dispel just before Heaven's Wrath."
+    },
+    {
+     "spell": 1250387,
+     "src": 2,
+     "note": "Spread 10 yards."
+    },
+    {
+     "spell": 1281782,
+     "src": 2,
+     "tags": [
+      "adds"
+     ],
+     "note": "Treants: a second tank gathers them and the raid cleaves them."
+    },
+    {
+     "spell": 1330887,
+     "src": 2
+    }
+   ],
+   "loot": [
+    {
+     "item": 18202,
+     "src": 3,
+     "notable": true
+    },
+    {
+     "item": 278208,
+     "src": 3,
+     "notable": true
+    },
+    {
+     "item": 278202,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {
+    "npcID": 4,
+    "level": 4,
+    "class": 1
+   }
   },
   {
    "point": "p3",
-   "name": "Time-Lost Battalion",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "name": "Ancient of Decay",
+   "npcID": 250076,
+   "level": "??",
+   "class": "elite",
+   "abilities": [
+    {
+     "spell": 1258277,
+     "src": 2,
+     "tags": [
+      "tank"
+     ]
+    },
+    {
+     "spell": 1258572,
+     "src": 2,
+     "tags": [
+      "tank"
+     ],
+     "note": "Cuts the healing the tank takes and stacks; swap at one or two stacks."
+    },
+    {
+     "spell": 1258971,
+     "src": 1,
+     "tags": [
+      "dispel"
+     ],
+     "note": "A disease; once dispelled it leaves spores, so step aside."
+    },
+    {
+     "spell": 1258753,
+     "src": 2
+    },
+    {
+     "spell": 1258974,
+     "src": 2,
+     "note": "Move as soon as it starts."
+    }
+   ],
+   "loot": [
+    {
+     "item": 278217,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {
+    "npcID": 1,
+    "level": 4,
+    "class": 1
+   }
   },
   {
    "point": "p4",
-   "name": "Old Gloomlurker",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "name": "Time-Lost Battalion",
+   "level": "??",
+   "loot": [
+    {
+     "item": 278218,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {
+    "level": 4
+   }
   },
   {
    "point": "p5",
-   "name": "Kathris the Haunted",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "name": "Sylvestris Dusksong",
+   "npcID": 257638,
+   "level": "??",
+   "class": "elite",
+   "loot": [
+    {
+     "item": 18203,
+     "src": 3,
+     "notable": true
+    },
+    {
+     "item": 278219,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {
+    "npcID": 1,
+    "level": 4,
+    "class": 1
+   }
   },
   {
    "point": "p6",
-   "name": "Elder Minderel",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "name": "Old Gloomlurker",
+   "npcID": 250070,
+   "level": "??",
+   "class": "elite",
+   "loot": [
+    {
+     "item": 278419,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {
+    "npcID": 1,
+    "level": 4,
+    "class": 1
+   }
   },
   {
    "point": "p7",
-   "name": "Council of Thorns",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "name": "Gharalis the Abyssal",
+   "npcID": 250075,
+   "level": "??",
+   "class": "elite",
+   "loot": [
+    {
+     "item": 278504,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {
+    "npcID": 1,
+    "level": 4,
+    "class": 1
+   }
   },
   {
    "point": "p8",
-   "name": "The Wild King",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "name": "Kathris the Haunted",
+   "level": "??",
+   "loot": [
+    {
+     "item": 278229,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {
+    "level": 4
+   }
   },
   {
    "point": "p9",
-   "name": "Ancient of Decay",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "name": "Anara Chillwind",
+   "npcID": 249787,
+   "level": "??",
+   "class": "elite",
+   "loot": [
+    {
+     "item": 278221,
+     "src": 3,
+     "notable": true
+    },
+    {
+     "item": 278304,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {
+    "npcID": 1,
+    "level": 4,
+    "class": 1
+   }
   },
   {
    "point": "p10",
-   "name": "Sylvestris Dusksong",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "name": "Elder Minderel",
+   "npcID": 253861,
+   "level": "??",
+   "class": "elite",
+   "loot": [
+    {
+     "item": 278320,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {
+    "npcID": 1,
+    "level": 4,
+    "class": 1
+   }
   },
   {
    "point": "p11",
-   "name": "Gharalis the Abyssal",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "name": "Tracker Stillwind",
+   "npcID": 250074,
+   "level": "??",
+   "class": "elite",
+   "loot": [
+    {
+     "item": 278224,
+     "src": 3,
+     "notable": true
+    },
+    {
+     "item": 16665,
+     "src": 3
+    }
+   ],
+   "src": {
+    "npcID": 1,
+    "level": 4,
+    "class": 1
+   }
   },
   {
    "point": "p12",
-   "name": "Anara Chillwind",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "name": "Council of Thorns",
+   "level": "??",
+   "loot": [
+    {
+     "item": 278443,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {
+    "level": 4
+   }
   },
   {
    "point": "p13",
-   "name": "Tracker Stillwind",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "name": "Nythus the Dreambound",
+   "npcID": 250078,
+   "level": "??",
+   "class": "elite",
+   "loot": [
+    {
+     "item": 278461,
+     "src": 3,
+     "notable": true
+    },
+    {
+     "item": 278429,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {
+    "npcID": 1,
+    "level": 4,
+    "class": 1
+   }
   },
   {
    "point": "p14",
-   "name": "Nythus the Dreambound",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "name": "The Wild King",
+   "npcID": 250079,
+   "level": "??",
+   "class": "elite",
+   "loot": [
+    {
+     "item": 278477,
+     "src": 3,
+     "notable": true
+    }
+   ],
+   "src": {
+    "npcID": 4,
+    "level": 4,
+    "class": 1
+   }
   }
  ]
 }
