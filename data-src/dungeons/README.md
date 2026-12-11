@@ -85,8 +85,8 @@ Boundary cases to check: SM Library (33 in the client table) and SM Graveyard (3
 ### Raids (8 files, boss positions and order only, trash skipped)
 
 onyxias-lair (medium; 1 boss), molten-core (low), blackwing-lair (low), zulgurub (low), ruins-of-ahnqiraj (medium),
-temple-of-ahnqiraj (low), naxxramas (low), hyjal-summit (low; not open yet, names only, no positions). Raids have no
-role positions.
+temple-of-ahnqiraj (low), naxxramas (low), hyjal-summit and barrow-deeps (low; boss spots estimated on the game's
+minimap pictures, the Wild King unplaced). Raids have no role positions.
 
 ### Sources and licences
 
@@ -117,14 +117,18 @@ role positions.
 
 ### Known gaps
 
-- Forever-only dungeons (Drowned City, Krol'dok, Alcaz, Blackmaw, Shaper's Terrace) and Hyjal Summit have no map pins
-  in any MIT or web source I could read, so bosses carry null coordinates and only the order is meaningful.
+- Forever-only dungeons (Drowned City, Krol'dok, Alcaz, Blackmaw, Shaper's Terrace) have no map pins in any MIT or web
+  source I could read, so bosses carry null coordinates and only the order is meaningful.
 - Hyjal Summit and The Barrow Deeps (researched 2026-12-11, two days after they opened): instance map IDs from the
   client's Map table (wago.tools export of build 1.60.1.71346); boss order, wings, the warden door and tactics from
-  Warcraft Tavern's and Method's Forever raid guides and the wiki, paraphrased. Their maps (the WDT and minimap files)
-  are encrypted in the client until it has run since the raids opened, so no floor picture, position, sub-zone or walk
-  grid exists for them yet; every boss is null. Onyxia's Warders and whelp caves are estimates read off the game's old
-  map of the lair (source 8).
+  Warcraft Tavern's and Method's Forever raid guides and the wiki, paraphrased. Their floors are the game's own minimap
+  pictures (`data-src/minimaps.json`, plans in the map's own space), readable once the client has run since the raids
+  opened. Every boss spot is an estimate read off those pictures (Barrow Deeps source 6, Hyjal Summit source 7), helped
+  by the rooms the client names and, on Hyjal's summit, its sound emitters: the room is fairly sure where its name or
+  picture fits the boss (Khalith's web dome, the Well of Sorrow's dark well, the octagon of the end hall, the Rootspire,
+  the misty lake), a guess otherwise (Chillhowl, the Barrow Deeps' entrance, the Southern Peaks' three). The Wild King
+  and Hyjal Summit's entrance stay null. Onyxia's Warders and whelp caves are estimates read off the game's old map of
+  the lair (source 8).
 - No NPC IDs at all (the only ones I had came from NeedRoll and were removed).
 - Missing: positions of every boss OpenMap does not pin; chests, quest NPCs and trash packs for most dungeons; loot
   beyond a few notes.

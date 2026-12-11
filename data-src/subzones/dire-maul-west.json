@@ -2,11 +2,11 @@
  "schema": 1,
  "slug": "dire-maul-west",
  "instanceMapID": 429,
- "build": "1.60.1.71037",
+ "build": "1.60.1.71346",
  "sources": [
   {
    "id": "wago",
-   "name": "wago.tools DB2 exports of WoW: Forever 1.60.1.71037 (AreaTable, WMOAreaTable, Map)",
+   "name": "wago.tools DB2 exports of WoW: Forever 1.60.1.71346 (AreaTable, WMOAreaTable, Map)",
    "url": "https://wago.tools/db2",
    "licence": "facts from the game's tables",
    "what": "area IDs, WMO area IDs and the names of WMO areas in each client language"

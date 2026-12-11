@@ -30,7 +30,7 @@ local ENTRIES = {
 			title = L["What's new in 0.3.2"],
 			items = {
 				{ L["Forever's first raids"],
-					L["Plans for The Barrow Deeps and Hyjal Summit: boss order, wings, the brooch door, tactics, ways in. Bosses not on the map yet."] },
+					L["Plans for The Barrow Deeps and Hyjal Summit: boss order, wings, the brooch door, tactics, ways in, and maps with the bosses (estimated)."] },
 				{ L["Onyxia's Lair in more detail"],
 					L["Onyxia's plan now has her phases, the whelp caves, the Warders and both attunement chains."] },
 			},

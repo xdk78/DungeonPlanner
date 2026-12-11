@@ -1,7 +1,8 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["numpy==2.5.5", "pillow==13.0.0", "scipy==1.18.1", "scikit-image==0.26.0"]
+# dependencies = ["numpy==2.5.5", "pillow==13.0.0", "scipy==1.18.1", "scikit-image==0.26.0", "pycryptodome==4.6.0"]
 # ///
+# (pycryptodome: tools/minimap_art.py's reader, for the raids' encrypted minimap pictures.)
 # (The versions data-src/routes/*.json were last checked with: a newer resampling, filter or skeleton can move a bend.)
 """Route bends that follow a dungeon's corridors, for the recommended plans.
 
@@ -14,7 +15,9 @@ How (all local, read-only on the game and its addons):
   1. Floor pictures. Classic floors: the game's old dungeon map tiles (Interface\\WorldMap\\<Dir>\\<Name><floor>_1..12,
      the names Data/GameFiles.lua uses), read from the game's CASC storage and stitched to 1002 x 668. Forever's new
      dungeons: the map pictures the addon draws under the plan at runtime, from the installed ForeverDungeonJournal
-     (first, as the addon does) or OpenMap; the same crop as Data/Providers/*.
+     (first, as the addon does) or OpenMap; the same crop as Data/Providers/*. Floors no provider draws whose plan is
+     placed on the game's minimap pictures (the raids' buildings and caves): those pictures, composed as
+     Data/MinimapArtData.lua places them; there what they draw is the floor (tools/minimap_art.py's minimap_mask).
   2. A walkable mask per floor: on the classic maps only what differs from the blank parchment they are all painted
      on (the per-pixel median of every floor) and what its walls enclose; inside that, floors are lighter and less
      saturated than walls, lava and shadow (Otsu threshold), then opening, closing, small holes filled, and only the
@@ -240,7 +243,8 @@ class Casc:
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# The repository's own data, read through Lua so nothing is parsed twice: the generated plans and Data/GameFiles.lua.
+# The repository's own data, read through Lua so nothing is parsed twice: the generated plans, Data/GameFiles.lua and
+# Data/MinimapArtData.lua.
 
 LUA_DUMP = r"""
 local root = arg[1]
@@ -249,6 +253,7 @@ local plans = {}
 function ns.Bundled.Add(p) plans[#plans + 1] = p end
 function ns:NewModule(name) local m = {}; self[name] = m; return m end
 assert(loadfile(root .. "/Data/GameFiles.lua"))("DungeonPlanner", ns)
+assert(loadfile(root .. "/Data/MinimapArtData.lua"))("DungeonPlanner", ns)
 for i = 2, #arg do assert(loadfile(arg[i]))("DungeonPlanner", ns) end
 local function enc(v)
   local t = type(v)
@@ -270,7 +275,7 @@ local function enc(v)
   end
   return "null"
 end
-io.write(enc({ plans = plans, instances = ns.GameFiles.INSTANCES }))
+io.write(enc({ plans = plans, instances = ns.GameFiles.INSTANCES, minimap = ns.MinimapArtData }))
 """
 
 
@@ -292,6 +297,13 @@ def load_repo():
             r["points"] = [{"x": p[0], "y": p[1]} if isinstance(p, list) else dict(p, x=p.pop("1"), y=p.pop("2"))
                            for p in r["points"]]
     return data["plans"], data["instances"]
+
+
+def load_minimap():
+    """Data/MinimapArtData.lua: {instance key: its floors}."""
+    out = subprocess.run(["lua", "-", str(REPO)], input=LUA_DUMP, capture_output=True, text=True, check=True, cwd=REPO,
+                         encoding="utf-8").stdout
+    return json.loads(out)["minimap"]
 
 
 _ZONE_MAPS = None
@@ -488,8 +500,9 @@ def route_floors(plan):
     return floors
 
 
-def floor_picture(game, casc, instances, fdj, openmap, plan, floor_index):
-    """(image, source, transform) for a plan floor; transform maps plan space to picture space (Providers.Align)."""
+def floor_picture(game, casc, instances, fdj, openmap, plan, floor_index, minimap=None):
+    """(image, source, transform) for a plan floor; transform maps plan space to picture space (Providers.Align).
+    minimap: Data/MinimapArtData.lua (load_minimap()), for the floors drawn only from the game's minimap pictures."""
     floor = plan["floors"][floor_index - 1]
     bases = tile_bases(instances, plan)
     if floor_index <= len(bases) and not is_outside(floor):
@@ -501,7 +514,33 @@ def floor_picture(game, casc, instances, fdj, openmap, plan, floor_index):
         img, source, pins = got
         xf = align(plan, floor_index, pins)
         return img, f"{source} ({xf[4]})", xf
+    img = minimap_floor(game, minimap, plan, floor_index) if minimap else None
+    if img is not None:
+        return img, f"{MINIMAP_SOURCE} {floor_index}", (1.0, 0.0, 1.0, 0.0, "none")
     return None, None, None
+
+
+MINIMAP_SOURCE = "game minimap pictures, floor"
+_minimap_world = None
+
+
+def minimap_floor(game, minimap, plan, floor_index):
+    """A building floor composed from the game's minimap pictures (Data/MinimapArtData.lua), for a plan placed on that
+    map itself (planSpace "map" in data-src/minimaps.json: the raids no provider draws); None otherwise. Its pictures
+    are read with tools/minimap_art.py's reader, which also opens the encrypted ones."""
+    floors = minimap.get(strip_article(plan["instance"]["name"])) or {}
+    if isinstance(floors, list):
+        d = floors[floor_index - 1] if floor_index <= len(floors) else None
+    else:
+        d = floors.get(str(floor_index))
+    if not d or d["source"] != "building" or d["xf"] != [1, 0, 0, 0, 1, 0]:
+        return None
+    import minimap_art  # imports this module, so not at the top
+
+    global _minimap_world
+    if _minimap_world is None:
+        _minimap_world = minimap_art.World(minimap_art.Casc(game))
+    return minimap_art.minimap_picture(_minimap_world, d, 1400.0 / max(d["w"], d["h"]))
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -590,16 +629,24 @@ def walkable(img: Image.Image, seeds, opts, background=None, keep_all=False):
     if n:
         sizes = ndimage.sum(holes, lab, range(1, n + 1))
         mask |= np.isin(lab, 1 + np.flatnonzero(sizes <= o["hole"]))
-    # Fixes by hand: blocks first, then openings (so a path can be opened through a blocked area).
+    hand_fixes(mask, opts)
+    if keep_all:
+        return mask, t, region
+    return seeded_parts(mask, seeds, o), t, region
+
+
+def hand_fixes(mask, opts):
+    """The overrides' fixes, in place: blocks first, then openings (so a path can be opened through a blocked area)."""
     _rects(mask, opts.get("block_rects", []), False)
     _polys(mask, opts.get("block_polys", []), False)
     _paths(mask, opts.get("block_paths", []), False)
     _rects(mask, opts.get("open_rects", []), True)
     _polys(mask, opts.get("open_polys", []), True)
     _paths(mask, opts.get("open_paths", []), True)
-    if keep_all:
-        return mask, t, region
-    # Keep the parts a stop touches or lies next to; specks (a portal swirl, an icon) do not count as parts.
+
+
+def seeded_parts(mask, seeds, o):
+    """The parts of the mask a stop touches or lies next to; specks (a portal swirl, an icon) do not count as parts."""
     lab, n = ndimage.label(mask)
     sizes = np.concatenate([[0], ndimage.sum(mask, lab, range(1, n + 1))]) if n else np.zeros(1)
     big = sizes >= o["part"]
@@ -615,7 +662,7 @@ def walkable(img: Image.Image, seeds, opts, background=None, keep_all=False):
         vals = win[big[win]] if win.size else win
         if vals.size:
             keep.add(int(np.bincount(vals).argmax()))
-    return np.isin(lab, sorted(keep)), t, region
+    return np.isin(lab, sorted(keep))
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -804,7 +851,14 @@ def process_plan(plan, pictures, work: Path, log, background=None, prefer=None, 
         stops = [[original(floor, p["x"], p["y"]) for p in r["points"] if p.get("step")] for r in floors[floor]]
         seeds = [to_px(*s) for run in stops for s in run] + [to_px(*s) for s in opts.get("seeds", [])]
         bg = background if source.startswith("game map tiles") else None
-        mask, threshold, region = walkable(img, seeds, opts, bg)
+        if source.startswith(MINIMAP_SOURCE):
+            import minimap_art  # imports this module, so not at the top
+
+            region = minimap_art.minimap_mask(img)
+            hand_fixes(region, opts)
+            mask = seeded_parts(region, seeds, dict(DEFAULTS, **opts))
+        else:
+            mask, _threshold, region = walkable(img, seeds, opts, bg)
         dist, cost, rough = cost_image(mask, region)
         # Stops and markers in a wall: estimated ones move to the nearest walkable spot; measured ones stay.
         moved = {}
@@ -935,10 +989,11 @@ def main(argv=None):
         lines.append(s)
         print(s)
 
+    minimap = load_minimap()
     pictures = {}
     for plan in plans:
         for f in route_floors(plan):
-            pictures[plan["id"], f] = floor_picture(args.game, casc, instances, fdj, openmap, plan, f)
+            pictures[plan["id"], f] = floor_picture(args.game, casc, instances, fdj, openmap, plan, f, minimap)
     # The blank parchment under every old dungeon map: the per-pixel median of all of them.
     classic = [np.asarray(img, np.float32) for img, src, _ in pictures.values() if img and src.startswith("game map tiles")]
     background = np.median(np.stack(classic), 0) if len(classic) >= 5 else None
