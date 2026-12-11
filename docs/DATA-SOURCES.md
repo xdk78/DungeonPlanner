@@ -195,7 +195,10 @@ under the GNU GPL, version 3 or later; its README says that versions up to 1.5.6
 keep it. Nothing from a later version may be imported or read into this repository: `tools/import_routes.py`,
 `tools/subzone_anchors.py` and `tools/minimap_art.py` stop unless its TOC says `X-License: MIT` and its version is
 1.5.6 or older, and, where its `LICENSE` file is present, unless that file is the MIT licence. Run the import on a
-clone checked out at tag `v1.5.6`, and the other two with 1.5.6 installed in the game.
+clone checked out at tag `v1.5.6` (`--fdr <clone>`), and give the other two the same copy: `--fdr <folder holding its
+ForeverDungeonRoutes folder>` (without `--fdr` they read the game's AddOns folder, and stop when that holds a later
+version, as the install did from 1.6.0 on; 1.7.0 on 2026-12-11). Runtime adapters read whatever version is installed (see
+`Data/Providers/ForeverDungeonRoutes.lua`); nothing of a later version is copied.
 
 ### Licence check (2026-11-16, version 1.2.4; checked again 2026-12-04, version 1.5.6)
 
