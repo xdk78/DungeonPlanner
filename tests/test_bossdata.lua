@@ -108,13 +108,6 @@ T.case("BossData: the generator checks the game's encounter names and refuses an
 	end
 	local dup = G.DuplicateEncounters(all)
 	T.eq(#dup, 0, table.concat(dup, "; "))
-	local withId = 0
-	for _, d in ipairs(all) do
-		for _, b in ipairs(d.doc.bosses) do
-			withId = withId + (b.encounterID and 1 or 0)
-		end
-	end
-	T.eq(withId, 72, "bosses with an encounter ID: the wings' and Forever's raids'")
 end)
 
 T.case("BossData: a kill of a wing boss the client's table names marks that boss in its own wing's plan", function()

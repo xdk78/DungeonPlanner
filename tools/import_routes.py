@@ -764,10 +764,10 @@ def run_lua(*args):
     return r.stdout
 
 
-def gather_pictures(plans, casc, instances, fdj, openmap, game, every=()):
-    """Pictures of every routed floor, and of every floor of the plans in `every` (keyed "__any__")."""
+def gather_pictures(plans, casc, instances, fdj, openmap, game, minimap, every=()):
+    """Pictures of every routed floor, and of every floor of the plans in `every` (keyed "__any__").
+    minimap: rp.load_minimap(), for the raids' floors drawn only from the game's minimap pictures."""
     pictures = {}
-    minimap = rp.load_minimap()
     for plan in plans:
         for f in range(1, len(plan["floors"]) + 1):
             if f in rp.route_floors(plan):
@@ -827,9 +827,10 @@ def main(argv=None):
 
     changed = []
     imports = {}
+    minimap = rp.load_minimap()
     # Pass 1 (repeated while the alignment of a provider picture moves): the import blocks.
     for attempt in range(3):
-        pictures = gather_pictures(plans, casc, instances, fdj, openmap, args.game, set(chosen))
+        pictures = gather_pictures(plans, casc, instances, fdj, openmap, args.game, minimap, set(chosen))
         void = outside_art(pictures)
         moved = False
         for plan in plans:
@@ -906,7 +907,9 @@ def main(argv=None):
 
     # Pass 2: legs. Every plan with a route of two or more stops; imported paths first, ours for the rest.
     pictures = {
-        k: v for k, v in gather_pictures(plans, casc, instances, fdj, openmap, args.game).items() if k[0] != "__any__"
+        k: v
+        for k, v in gather_pictures(plans, casc, instances, fdj, openmap, args.game, minimap).items()
+        if k[0] != "__any__"
     }
     classic = [
         np.asarray(img, np.float32) for img, src, _ in pictures.values() if img and src.startswith("game map tiles")
@@ -988,7 +991,7 @@ def main(argv=None):
             per_plan[plan["id"]] = imp["check"]
             for f in sorted({leg["floor"] for leg in doc["legs"]} | set(got[1]) | {s["floor"] for s in got[2]}):
                 pic = pictures.get((plan["id"], f)) or rp.floor_picture(
-                    args.game, casc, instances, fdj, openmap, plan, f
+                    args.game, casc, instances, fdj, openmap, plan, f, minimap
                 )
                 if not pic or not pic[0]:
                     continue

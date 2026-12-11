@@ -34,7 +34,7 @@ local ENTRIES = {
 				{ L["Onyxia's Lair in more detail"],
 					L["Onyxia's plan now has her phases, the whelp caves, the Warders and both attunement chains."] },
 				{ L["Wing bosses tracked"],
-					L["Kills of the last wing bosses of Scarlet Monastery, Dire Maul, Stratholme and Upper Blackrock Spire count now; the Spire's top floor has a map."] },
+					L["Kills of the last untracked wing bosses count now; Upper Blackrock Spire's top floor uses the game's old map where the client has it."] },
 			},
 		}
 	end,

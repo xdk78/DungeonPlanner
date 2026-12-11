@@ -37,7 +37,8 @@ map's Enemies layer) that WoW loads only when the client starts; until then that
   abilities, drops), the entrance at the top of Mount Hyjal and the raid's instance ID, so walking in is noticed.
 - **Onyxia's Lair**: the plan has her three phases, the Onyxian Warders in the tunnel and the whelp caves (estimates),
   both attunement chains as Forever has them, and her two new Forever drops.
-- **Upper Blackrock Spire**: its top floor (Rend's arena, the Beast, Drakkisath) shows the game's own map, with
+- **Upper Blackrock Spire**: its top floor (Rend's arena, the Beast, Drakkisath) uses the game's old map of it, which
+  is in the game's files (not yet checked in game; where the client lacks it, the floor keeps its grid), with
   Goraluk Anvilcrack, Jed Runewatcher, Rend, the Beast and Drakkisath on it (estimates) and the route through it from
   Forever Dungeon Routes, with Lord Valthalak as an optional stop. Gyth has no spot of his own yet.
 - **Stratholme**: Postmaster Malown moves to the live (Main Gate) plan, where the postboxes that summon him are.

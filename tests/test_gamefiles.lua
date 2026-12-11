@@ -231,6 +231,23 @@ T.case("Dungeon maps: each floor gets the tiles of its own name (Shadowfang Keep
 	ns.GameFiles.Reset()
 end)
 
+T.case("Dungeon maps: Upper Blackrock Spire's seventh floor draws BlackrockSpire7_ only when the client has it", function()
+	boot()
+	emptyJournal()
+	local plan = ns.Bundled.Get("b:upper-blackrock-spire")
+	ns.GameFiles.Reset()
+	T.eq(ns.GameFiles.FloorArt(plan, 7), nil, "no tile in the client: the grid")
+	mock.files[("Interface\\WorldMap\\BlackrockSpire\\BlackrockSpire7_1"):lower()] = 447734
+	ns.GameFiles.Reset()
+	T.eq(ns.GameFiles.FloorArt(plan, 7).base, "BlackrockSpire\\BlackrockSpire7_")
+	T.eq(ns.GameFiles.FloorTileID(plan, 7), 447734)
+	ns.Slash.Handle("scan")
+	T.ok(_G.DungeonPlannerDB.diagnostics.tiles["upperblackrockspire 7"]:find("447734", 1, true), "/dp scan reports it")
+	ns.Slash.Handle("scan clear")
+	ns.GameFiles.Reset()
+	restoreJournal()
+end)
+
 T.case("Instance pictures: the game's file first, then an addon's own picture, then the plate", function()
 	boot()
 	emptyJournal()
