@@ -313,6 +313,40 @@ T.case("Lock: the name the client gave at an earlier kill, or the journal's, mat
 	end)
 end)
 
+T.case("Lock: Forever's raids are matched by the bundled encounter IDs and the game's own encounter names", function()
+	scenario(function()
+		-- The journal is empty on Forever: the IDs come from Data/Bosses. The lock names some encounters other than
+		-- the boss (the client's English names).
+		local function raid(name, mapID, lock)
+			_G.GetInstanceInfo = function()
+				return name, "raid", 14, "Normal", 10, 0, false, mapID
+			end
+			ns.char.progress = Progress.NewStore()
+			setLock(lock)
+			local seen = {}
+			ns:On("BOSSES_FOUND_DEAD", seen, function(ids)
+				seen.found = ids
+			end)
+			local ok, err = pcall(enter)
+			ns:Off("BOSSES_FOUND_DEAD", seen)
+			T.ok(ok, tostring(err))
+			return table.concat(seen.found or {}, ",")
+		end
+		T.eq(raid("Hyjal Summit", 2981, {
+			{ "Bandalar, Summit Guardian", true }, { "Sylvestris and Stormwraith", true }, { "Priestess of the Eclipse", true },
+			{ "The Restoration of Ala'ro", true }, { "Old Gloomlurker", true }, { "Kathris the Haunted", true },
+			{ "The Wild King", false },
+		}), "3337,3340,3341,3342,3338,3346", "Hyjal Summit, by the game's names and the plan's")
+		T.ok(not Progress.IsKilledInRun(ns.char.progress, 3349), "a boss the lock lists alive stays alive")
+		T.eq(raid("The Barrow Deeps", 3052, {
+			{ "Chillhowl", true }, { "Elder Tangleclaw", true }, { "Well of Sorrow", true }, { "Sonya Darkhallow", false },
+		}), "3491,3486,3483", "The Barrow Deeps")
+		local hyjal = ns.Bundled.Get(ns.Bundled.PREFIX .. "hyjal-summit")
+		local bandalar = ns.Plan.FindEncounterByGameID(hyjal, 3337, ns.Journal.GameIdOf(hyjal))
+		T.eq(bandalar and bandalar.name, "Bandalar", "a kill's ID finds the plan's boss")
+	end)
+end)
+
 T.case("Lock: events are listened to only inside the instance of a run (and the system message only while a run exists)", function()
 	scenario(function(_, clock)
 		setLock({})

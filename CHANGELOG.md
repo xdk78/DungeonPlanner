@@ -14,10 +14,16 @@ map's Enemies layer) that WoW loads only when the client starts; until then that
   three ways in, and boss facts (abilities, drops, the brooch as a key).
 - **Maps of Forever's raids**, drawn from the game's own minimap pictures: The Barrow Deeps' caves and prison, and
   Hyjal Summit on four floors (the summit with its three wings, the Undergrove, the Emerald Antechamber beneath the
-  Rootspire, the Dreambound Pinnacle). Every boss but the Wild King is on the map; the spots are estimates read off the
-  pictures (marked "~"). The Barrow Deeps' route follows its caves, "Snap to corridors" works on its floor and on
+  Rootspire, the Dreambound Pinnacle). Every boss but the Wild King is on the map, each spot an estimate (marked "~"):
+  some read off the pictures and the rooms the game names, others only guesses from the boss order where nothing in
+  the pictures shows the fight. Check them in game. The Barrow Deeps' route follows its caves, "Snap to corridors" works on its floor and on
   Hyjal's indoor floors, and the "You are here (approx.)" marker knows the rooms of both raids (on Hyjal's summit
   only the Rootspire).
+- **Bosses of Forever's raids found dead on joining**: entering The Barrow Deeps or Hyjal Summit marks the bosses the
+  raid's lock lists dead, and kills count for the plan's bosses, through the game's encounter IDs. The lock also knows
+  encounters by the game's own names ("Priestess of the Eclipse" for Anara Chillwind, "The Restoration of Ala'ro" for
+  Elder Minderel, "Sylvestris and Stormwraith", "Bandalar, Summit Guardian"); those match on an English client, and
+  in other languages once you have killed that boss in an earlier run. Ravus and Darlissa has no encounter ID yet.
 
 ### Changed
 - **Hyjal Summit**: the plan follows the live raid: Bandalar first, then three wings of three bosses in any order, then

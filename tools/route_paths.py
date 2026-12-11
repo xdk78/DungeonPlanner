@@ -2,7 +2,8 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy==2.5.5", "pillow==13.0.0", "scipy==1.18.1", "scikit-image==0.26.0", "pycryptodome==4.6.0"]
 # ///
-# (pycryptodome: tools/minimap_art.py's reader, for the raids' encrypted minimap pictures.)
+# (pycryptodome: tools/minimap_art.py's reader, for the raids' encrypted minimap pictures. The keys are read from the
+# player's own client, its hotfix cache; none is shipped or stored in the repository.)
 # (The versions data-src/routes/*.json were last checked with: a newer resampling, filter or skeleton can move a bend.)
 """Route bends that follow a dungeon's corridors, for the recommended plans.
 

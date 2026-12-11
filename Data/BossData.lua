@@ -13,6 +13,7 @@
 --   BossData.Quests(plan)         -> { { questID, name, level?, req?, side?, giver?, items? }, ... } | nil
 --   BossData.Keys(plan)           -> { { itemID? | questID?, name, kind, required, side, quests?, alt?, group?, note?,
 --                                      forever }, ... }
+--   BossData.GameEncounter(plan, enc) -> encounterID?, the game's encounter name?
 --   BossData.Credit               the sources, for "Sources: ..." lines
 
 local _, ns = ...
@@ -53,9 +54,9 @@ local function byInstance()
 	return index
 end
 
--- The instance keys whose bosses include an encounter ID (`enc`, ENCOUNTER_END's ID; only wings that share an instance
--- ID carry it). The run recorder learns a run's wing from it. A fact about the game, not a display: `enabled` does not
--- switch it off.
+-- The instance keys whose bosses include an encounter ID (`enc`, ENCOUNTER_END's ID; carried by the wings that share an
+-- instance ID and by Forever's raids). The run recorder learns a run's wing from it. A fact about the game, not a
+-- display: `enabled` does not switch it off.
 local byEncounter
 function BossData.InstancesForEncounter(encounterID)
 	if not byEncounter or byEncounter.n ~= #list then
@@ -77,21 +78,21 @@ function BossData.InstancesForEncounter(encounterID)
 end
 
 -- The data table of a plan's instance (matched by instance name, like the providers do), or nil.
-function BossData.Instance(plan)
-	if not BossData.enabled then
-		return nil
-	end
+local function instanceOf(plan)
 	local k = ns.Providers and ns.Providers.PlanKey(plan)
 	return k and byInstance()[k] or nil
+end
+
+function BossData.Instance(plan)
+	return BossData.enabled and instanceOf(plan) or nil
 end
 
 local function same(a, b)
 	return ns.Match.StripArticle(a) == b
 end
 
--- The entry of a boss by the name of a plan encounter; "A / B" names match either part.
-function BossData.Entry(plan, enc)
-	local d = BossData.Instance(plan)
+local function entryOf(plan, enc)
+	local d = instanceOf(plan)
 	local want = ns.Providers and ns.Providers.BossKey(enc)
 	if not d or not want then
 		return nil
@@ -109,6 +110,24 @@ function BossData.Entry(plan, enc)
 		end
 	end
 	return nil
+end
+
+-- The entry of a boss by the name of a plan encounter; "A / B" names match either part.
+function BossData.Entry(plan, enc)
+	if not BossData.enabled then
+		return nil
+	end
+	return entryOf(plan, enc)
+end
+
+-- A plan boss's encounter in the game: the ID ENCOUNTER_END and the instance lock report, and the client's English
+-- name for the encounter where it differs from the boss's (the lock lists encounters by that name). Facts about the
+-- game, like InstancesForEncounter: `enabled` does not switch them off.
+function BossData.GameEncounter(plan, enc)
+	local b = entryOf(plan, enc)
+	if b then
+		return b.enc, b.en
+	end
 end
 
 function BossData.LevelText(b)

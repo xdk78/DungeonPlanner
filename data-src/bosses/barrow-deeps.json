@@ -33,12 +33,20 @@
    "url": "https://www.warcrafttavern.com/forever/guides/barrow-deeps/",
    "licence": "web guide; facts only; no text copied",
    "what": "The Brooch of the Wardens: made from the first five bosses' shards with standing with The Watchers; it opens the door to the last three bosses"
+  },
+  {
+   "id": 5,
+   "name": "Game client",
+   "url": "local: the game client's DungeonEncounter table (build 1.60.1.71346) and the hotfixes the client downloads",
+   "licence": "facts only (encounter IDs and the game's own encounter names)",
+   "what": "The encounter ID ENCOUNTER_END and the instance lock report for each boss, and the English name the client gives the encounter where it differs from the boss's (read from a local install, enUS)"
   }
  ],
  "bosses": [
   {
    "point": "p2",
    "name": "Chillhowl",
+   "encounterID": 3491,
    "abilities": [
     {
      "spell": 1302623,
@@ -104,11 +112,14 @@
      "notable": true
     }
    ],
-   "src": {}
+   "src": {
+    "encounterID": 5
+   }
   },
   {
    "point": "p3",
    "name": "Elder Tangleclaw",
+   "encounterID": 3486,
    "abilities": [
     {
      "spell": 1302131,
@@ -164,11 +175,14 @@
      "notable": true
     }
    ],
-   "src": {}
+   "src": {
+    "encounterID": 5
+   }
   },
   {
    "point": "p4",
    "name": "Khalith the Dreadspinner",
+   "encounterID": 3489,
    "abilities": [
     {
      "spell": 1308207,
@@ -220,11 +234,14 @@
      "notable": true
     }
    ],
-   "src": {}
+   "src": {
+    "encounterID": 5
+   }
   },
   {
    "point": "p5",
    "name": "Well of Sorrow",
+   "encounterID": 3483,
    "abilities": [
     {
      "spell": 1311134,
@@ -269,11 +286,14 @@
      "notable": true
     }
    ],
-   "src": {}
+   "src": {
+    "encounterID": 5
+   }
   },
   {
    "point": "p6",
    "name": "Amethrax",
+   "encounterID": 3484,
    "npcID": 259907,
    "class": "elite",
    "abilities": [
@@ -325,14 +345,17 @@
    ],
    "src": {
     "npcID": 1,
-    "class": 1
+    "class": 1,
+    "encounterID": 5
    }
   },
   {
    "point": "p8",
    "name": "Del'lynar Songwood",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "encounterID": 3487,
+   "src": {
+    "encounterID": 5
+   }
   },
   {
    "point": "p9",
@@ -343,8 +366,10 @@
   {
    "point": "p10",
    "name": "Sonya Darkhallow",
-   "gap": "no source had data for this boss",
-   "src": {}
+   "encounterID": 3490,
+   "src": {
+    "encounterID": 5
+   }
   }
  ],
  "keys": [

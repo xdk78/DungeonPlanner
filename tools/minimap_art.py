@@ -540,7 +540,9 @@ def minimap_picture(world, d, px_per_yard):
         ulx, uly, llx, lly, urx, ury = p[5:11]
         im = world.image(fid)
         if im is None:
-            continue
+            # A hole in the floor would become wall in the masks and grids made from it.
+            raise SystemExit(f"minimap picture {fid} cannot be read (not downloaded, or encrypted with a key the client's "
+                             "hotfix cache does not hold)")
         tw, th = im.size
         x0, y0 = round(x * px_per_yard), round(y * px_per_yard)
         bw, bh = max(1, round(w * px_per_yard)), max(1, round(h * px_per_yard))
