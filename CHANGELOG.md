@@ -5,8 +5,11 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-**Restart the game after updating** (a `/reload` is not enough): this version adds two files (the raids' bosses in the
-map's Enemies layer) that WoW loads only when the client starts; until then that layer shows nothing in the two raids.
+## [0.3.2] - 2026-12-11
+
+**Restart the game after updating** (a `/reload` is not enough): this version adds four files that WoW loads only when
+the client starts (The Barrow Deeps' plan and boss facts, and both new raids' bosses in the map's Enemies layer); until
+then The Barrow Deeps is missing from the Raids list and the Enemies layer shows nothing in the two raids.
 
 ### Added
 - **The Barrow Deeps**: a recommended plan for Forever's 10-player raid, which opened on 9 December: the boss order, the
