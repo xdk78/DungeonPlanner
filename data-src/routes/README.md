@@ -45,7 +45,8 @@ CI cannot run this tool (it needs a local game install), so a routes file can fa
 build. Its inputs outside the repository are the client's map tiles and the installed ForeverDungeonJournal and
 OpenMap: their floor pictures, and their boss pins, which decide the alignment recorded in `map` (`none` when no pin
 matches a plan boss, else `same`, `fit` or `pins` as in `Providers.Align`). `tools/minimap_art.py` records the same
-alignment in `Data/MinimapArtData.lua` and also reads the installed Forever Dungeon Routes. Run `--check` here together
+alignment in `Data/MinimapArtData.lua` and also reads Forever Dungeon Routes (the `v1.5.6` copy, `--fdr`; the
+installed one is GPL since 1.6.0). Run `--check` here together
 with the other checks that need the game (`tools/walk_grids.py`, `tools/minimap_art.py`, `tools/reyes_maps.py`):
 
 - after a client patch, or after updating ForeverDungeonJournal, OpenMap or Forever Dungeon Routes in the install;
@@ -56,9 +57,15 @@ with (a newer filter or resampling can move a bend), as `walk_grids.py` does; ra
 `--check` run. When one reports a change, find which input moved before regenerating, and name in the pull request the provider
 versions the files were computed with.
 
-Last full run: 2026-12-04, with ForeverDungeonJournal 3.0.1, OpenMap v0.8.16 and Forever Dungeon Routes 1.5.6
-installed, and `import_routes.py` run on its clone at tag `v1.5.6` (commit `8ce7b6b175f4cb69e333b12ef604b7faa284291b`,
-the same `Data/` as the installed copy).
+Last full run: 2026-12-11, after the client patch that brought Forever's first raids, with ForeverDungeonJournal 3.0.6
+and OpenMap v0.8.17 installed. The installed Forever Dungeon Routes is 1.7.0 (GPL): `import_routes.py`,
+`minimap_art.py` and `subzone_anchors.py` refuse it, so they were run on a copy of the `v1.5.6` tag (commit
+`8ce7b6b175f4cb69e333b12ef604b7faa284291b`; `import_routes.py --fdr <copy>`, the other two `--fdr <folder holding
+its ForeverDungeonRoutes>`). Nothing changed: `route_paths.py`, `import_routes.py`, `minimap_art.py`,
+`subzone_anchors.py`, `walk_grids.py` and `reyes_maps.py` each report no file to change, and `gen_plans`,
+`gen_spawns`, `gen_bosses`, `gen_subzones` and `gen_travel --openmap` are up to date.
+
+Earlier run: 2026-12-04, with ForeverDungeonJournal 3.0.1, OpenMap v0.8.16 and Forever Dungeon Routes 1.5.6 installed.
 
 - ForeverDungeonJournal 3.0.1 added boss pins to Blackmaw Hold: its alignment label changed (`none` to `pins` or
   `same`) here and in `Data/MinimapArtData.lua`; no bend, move or transform changed.

@@ -229,7 +229,7 @@ Integration (optional, guarded, public entry points only, except the experimenta
 layers, and its `OpenMap_DungeonMapShown` / `Hidden` callbacks fire only for Blizzard's dungeon UiMaps, not for its own
 view, which is what WoW: Forever shows. `UI/OpenMapOverlay.lua` therefore reads that view, read only:
 
-| Private part (OpenMap 0.8.12 and 0.8.13) | How DP uses it |
+| Private part (OpenMap 0.8.12 and 0.8.13; the fields below are still in the source of 0.8.17, read on 2026-12-11, not run in game) | How DP uses it |
 |---|---|
 | The global frame `OpenMapDungeonView` (made the first time a dungeon map opens, parented to `WorldMapFrame.ScrollContainer`, clipping its children) | Found with `rawget` and shape checks (`HookScript`, `IsShown`; `page` with `GetSize`, `GetFrameLevel`, `HookScript`); OpenMap makes it when the first dungeon map opens, which shows no card and fires no callback, so every sign that OpenMap's map is in use (its public callbacks `OpenMap_StitchedChanged`, `OpenMap_ViewChanged`, `OpenMap_DungeonMapShown` / `Hidden`, its dungeon card asking for our section, its menu showing our switch) starts or extends a search, at most 4 times a second and ending 30 seconds after the last such sign, only while the setting is on and the view is not made yet; also looked for once on entering the world. Anything missing: nothing drawn, `/dp debug` says "OpenMap overlay: unavailable (...)" |
 | `view.page` (the picture's frame, 1002 x 668 at zoom 1, re-laid out on zoom and drag) | One frame of ours as its child with all its points on it: pan and zoom carry it with no per-frame work, the view's port clips it. Level page + 1, our pins page + 3, below OpenMap's boss pins (page + 5) |
@@ -276,6 +276,13 @@ debug` lists each one as active or inactive with counts.
 | `tomtom` | TomTom (all rights reserved) | Navigate: the nearest flight master, then the entrance, as waypoints | `TomTom:AddWaypoint(uiMapID, x, y, { title, from, persistent = false })`, only when `C_AddOns` says TomTom is loaded (Polestar can install a stand-in `TomTom`) | **Yes** | Signature read from its installed `core/waypoints.lua`; offline tests with a fake; in game untested |
 | `polestar` | Polestar (GPL-3.0) | Navigate: the entrance as its arrow's target (it plans flights and boats itself); "About 6 min with Polestar" from its estimate | `Polestar.Nav.API` version 1: `Navigate(owner, uiMapID, x, y, title)`, `Estimate(nil, nil, nil, toMap, x, y)` (nil on "busy" or "unknown"), `Cancel(owner)`; it refuses instance maps, so only the outdoor entrance goes | **Yes** (its documented API) | API read from its installed `Nav/Journey.lua`; offline tests with a fake; in game untested |
 | `shortestPath` | Shortest Path Forever (GPL-3.0-or-later) | Navigate: the entrance as its route's target | `ShortestPathForever.API` version 1 or 2: `Navigate(owner, uiMapID, x, y, title)`, `Cancel` checked present | **Yes** | **Inferred** from Polestar's integration (how its `Nav/Handoff.lua` calls it); not yet verified against Shortest Path Forever itself. Polestar includes its walking router |
+
+Last read against the installed addons on 2026-12-11 (ForeverDungeonJournal 3.0.6, OpenMap v0.8.17, Forever Dungeon
+Routes 1.7.0), offline, the adapters run on their real data files: every table shape the three adapters read is
+unchanged and none errors on any recommended plan's floors or bosses. Forever Dungeon Routes' new picture floors (Hyjal
+Summit's four, The Barrow Deeps) have the shape of the older ones; Hyjal Summit's plan gets its map and route through
+`FloorOf`, `FloorArt` and `Routes` (The Barrow Deeps has no plan yet). ForeverDungeonJournal 3.0.6 has no entry for the
+new raids.
 
 **Navigate** picks the first active of Polestar, Shortest Path Forever and TomTom, else the game's own map pin
 (`Data/Navigation.lua`); its "..." menu lists every available way. Each adapter can be switched off in Settings.

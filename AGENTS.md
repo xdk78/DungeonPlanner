@@ -33,10 +33,10 @@ lua tools/gen_spawns.lua [--check|--report] # regenerate Data/Spawns (after gen_
 lua tools/gen_bosses.lua [--check|--report] # regenerate Data/Bosses from data-src/bosses (data-src/bosses/README.md)
 lua tools/gen_travel.lua [--check|--report] [--openmap <OpenMap folder>] # Data/TravelData.lua (data-src/travel/README.md)
 lua tools/gen_subzones.lua [--check|--report] # Data/SubzoneData.lua (data-src/subzones/README.md)
-uv run --script tools/subzone_anchors.py --game <client folder> --work <scratch> [--check] # data-src/subzones/*.json
+uv run --script tools/subzone_anchors.py --game <client folder> --work <scratch> --fdr <v1.5.6 copy> [--check] # data-src/subzones/*.json
 uv run --script tools/route_paths.py --game <client folder> --work <scratch> # route bends (data-src/routes/README.md)
 uv run --script tools/import_routes.py --fdr <clone> --game <client folder> --work <scratch> # imported routes (same README)
-uv run --script tools/minimap_art.py --game <client folder> --work <scratch> [--check] # maps from minimap pictures
+uv run --script tools/minimap_art.py --game <client folder> --work <scratch> --fdr <v1.5.6 copy> [--check] # maps from minimap pictures
 uv run --script tools/reyes_maps.py --work <scratch> [--check] # Santiago Reyes' maps -> Media/Maps/Reyes/
 uv run --script tools/walk_grids.py --game <client folder> --work <scratch> --reyes <reyes_maps work> [--check] # Data/WalkData.lua
 lua tools/walk_timing.lua [repeats]        # Snap to corridors timings (Data/Corridors.lua, docs/DATA-SOURCES.md)
