@@ -29,8 +29,8 @@ local ENTRIES = {
 		return {
 			title = L["What's new in 0.3.3"],
 			items = {
-				{ L["QuestieDB asked the new way"],
-					L["Dungeon Planner asks QuestieDB for its data the way QuestieDB 1.1.12 expects, so no warning will name it later."] },
+				{ L["Questie quests"],
+					L["Nothing changes for you: a later Questie update will not print a chat warning about Dungeon Planner."] },
 			},
 		}
 	end,

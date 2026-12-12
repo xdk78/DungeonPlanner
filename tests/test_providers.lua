@@ -399,18 +399,30 @@ T.case("NeedRoll adapter: public links only; Questie adapter: dungeon quests thr
 	end
 	fresh()
 	T.ok(not row("questie").active)
+	-- GetLibQuestieDB raising an error: no provider, no error.
+	_G.GetLibQuestieDB = function()
+		error("bad addon name")
+	end
+	fresh()
+	T.ok(not row("questie").active)
 	-- A QuestieDB from before GetLibQuestieDB: the global, after RequireContract(4).
 	_G.GetLibQuestieDB = nil
+	local saved = lib.RequireContract
+	local asked
+	lib.RequireContract = function(n)
+		asked = n
+		return saved(n)
+	end
 	fresh()
 	T.ok(row("questie").active, "the global still works")
+	T.eq(asked, 4, "the contract a QuestieDB before 1.1.12 knows")
 	-- A newer contract than the adapter knows: inactive.
-	local require = lib.RequireContract
 	lib.RequireContract = function()
 		return false, "too new"
 	end
 	fresh()
 	T.ok(not row("questie").active)
-	lib.RequireContract = require
+	lib.RequireContract = saved
 	-- Switched off in the settings.
 	P.SetEnabled("needRoll", false)
 	T.ok(not row("needRoll").active and not row("needRoll").enabled)
