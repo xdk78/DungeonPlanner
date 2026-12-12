@@ -25,6 +25,15 @@ end
 -- Newest first by the entry's version; each entry is a function so the text follows the language chosen at runtime.
 -- items = { { heading, text, settingsGroup? } } (the card's Open Settings button goes to the first group named)
 local ENTRIES = {
+	["0.3.3"] = function()
+		return {
+			title = L["What's new in 0.3.3"],
+			items = {
+				{ L["Questie quests"],
+					L["Nothing changes for you: a later Questie update will not print a chat warning about Dungeon Planner."] },
+			},
+		}
+	end,
 	["0.3.2"] = function()
 		return {
 			title = L["What's new in 0.3.2"],

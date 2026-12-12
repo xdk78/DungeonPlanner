@@ -5,6 +5,15 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-12
+
+No new files: a `/reload` is enough after updating from 0.3.2.
+
+### Changed
+- **Questie's quests**: Dungeon Planner now asks QuestieDB for its data the way QuestieDB 1.1.12 and later expects
+  (`GetLibQuestieDB`), so a later QuestieDB will not print a chat warning naming Dungeon Planner. Nothing changes in
+  the quest lists; an older QuestieDB still works.
+
 ## [0.3.2] - 2026-12-11
 
 **Restart the game after updating** (a `/reload` is not enough): this version adds four files that WoW loads only when
