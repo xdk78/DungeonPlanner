@@ -384,12 +384,33 @@ T.case("NeedRoll adapter: public links only; Questie adapter: dungeon quests thr
 	T.eq(list[1].name, "Treaty", "lowest level first")
 	T.eq(list[2].starter, "Thane Keeper")
 	T.eq(#ns.Providers.Adapter("questie").EnumNames("The Hall of Thanes"), 2)
+	-- QuestieDB 1.1.12 and later: asked once by name with contract 6; the global is not read.
+	T.eq(#mock.questieCalls, 1, "asked once for the session")
+	T.eq(mock.questieCalls[1][1], 6)
+	T.eq(mock.questieCalls[1][2], "DungeonPlanner")
+	local lib = _G.LibQuestieDB
+	_G.LibQuestieDB = nil
+	fresh()
+	T.ok(row("questie").active, "works without the global")
+	-- A refused contract: no provider, no error, and the global is not tried instead.
+	_G.LibQuestieDB = lib
+	_G.GetLibQuestieDB = function()
+		return nil, "contract mismatch"
+	end
+	fresh()
+	T.ok(not row("questie").active)
+	-- A QuestieDB from before GetLibQuestieDB: the global, after RequireContract(4).
+	_G.GetLibQuestieDB = nil
+	fresh()
+	T.ok(row("questie").active, "the global still works")
 	-- A newer contract than the adapter knows: inactive.
-	_G.LibQuestieDB.RequireContract = function()
+	local require = lib.RequireContract
+	lib.RequireContract = function()
 		return false, "too new"
 	end
 	fresh()
 	T.ok(not row("questie").active)
+	lib.RequireContract = require
 	-- Switched off in the settings.
 	P.SetEnabled("needRoll", false)
 	T.ok(not row("needRoll").active and not row("needRoll").enabled)

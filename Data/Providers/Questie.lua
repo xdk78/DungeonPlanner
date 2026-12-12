@@ -1,14 +1,15 @@
--- Provider: Questie's database (QuestieDB, GPL-3.0), through its public data contract: the global LibQuestieDB with
--- RequireContract(4), LibQuestieDB.Enum.zoneIDs (area IDs by name), and the entity readers Quest.GetAllIds,
--- Quest.zoneOrSort, Quest.name, Quest.questLevel, Quest.startedBy, Npc.name and Npc.spawns. Read at runtime only;
--- nothing is copied.
+-- Provider: Questie's database (QuestieDB, GPL-3.0), through its public data contract: the library from
+-- GetLibQuestieDB(6, <our addon name>) (QuestieDB 1.1.12 and later; a refused contract returns nil and QuestieDB tells
+-- the player). A QuestieDB older than that is read from the LibQuestieDB global after RequireContract(4). Then
+-- LibQuestieDB.Enum.zoneIDs (area IDs by name) and the entity readers Quest.GetAllIds, Quest.zoneOrSort, Quest.name,
+-- Quest.questLevel, Quest.startedBy, Npc.name and Npc.spawns. Read at runtime only; nothing is copied.
 --
 -- What it gives: the quests filed under a dungeon's area (zoneOrSort = the dungeon's area ID), with their level and who
 -- starts them. Questie has no positions inside dungeons (its instance NPCs carry the "-1, -1" placeholder), so there
 -- is nothing for the map. The scan walks every quest ID once per dungeon, in slices of SLICE per frame (C_Timer), only
 -- when the Notes section asks for it, and is cached for the session.
 
-local _, ns = ...
+local addonName, ns = ...
 local Providers = ns.Providers
 local Util = ns.Util
 
@@ -20,7 +21,8 @@ local A = {
 	provides = { "quests" },
 }
 
-A.CONTRACT = 4
+A.CONTRACT = 6 -- what GetLibQuestieDB is asked for
+A.LEGACY_CONTRACT = 4 -- what RequireContract is asked for on a QuestieDB without GetLibQuestieDB
 A.SLICE = 400
 A.MAX = 40
 
@@ -30,13 +32,23 @@ function A.Reset()
 	cache = {}
 end
 
-function A.Detect()
+-- The library, or nil when QuestieDB is missing or refused the contract (the global is not tried then).
+local function library()
+	local get = rawget(_G, "GetLibQuestieDB")
+	if type(get) == "function" then
+		return (get(A.CONTRACT, addonName))
+	end
 	local lib = rawget(_G, "LibQuestieDB")
 	if type(lib) ~= "table" or type(lib.RequireContract) ~= "function" then
 		return nil
 	end
-	local ok, fine = pcall(lib.RequireContract, A.CONTRACT)
-	if not ok or not fine then
+	local ok, fine = pcall(lib.RequireContract, A.LEGACY_CONTRACT)
+	return ok and fine and lib or nil
+end
+
+function A.Detect()
+	local lib = library()
+	if type(lib) ~= "table" then
 		return nil
 	end
 	local q = lib.Quest

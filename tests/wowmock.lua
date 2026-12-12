@@ -650,10 +650,13 @@ function M.InstallProviders()
 	end
 	local quests = { [101] = { 16919, "Ancient Grudge", 16, { { 5001 } } }, [102] = { 1581, "Elsewhere", 18 },
 		[103] = { 16919, "Treaty", 15 } }
-	_G.LibQuestieDB = {
-		contractVersion = 4,
+	-- QuestieDB 1.1.12 and later: GetLibQuestieDB(contract, addonName) returns the library, or nil and a message when the
+	-- contract is refused; the LibQuestieDB global is the same table. M.questieCalls records each ask.
+	M.questieCalls = {}
+	local lib = {
+		contractVersion = 6,
 		RequireContract = function(n)
-			return n <= 4, n <= 4 and "" or "too new"
+			return n <= 6, n <= 6 and "" or "too new"
 		end,
 		Enum = { zoneIDs = { THE_HALL_OF_THANES = 16919, THE_DEADMINES = 1581 } },
 		Quest = {
@@ -682,10 +685,19 @@ function M.InstallProviders()
 			end,
 		},
 	}
+	_G.LibQuestieDB = lib
+	_G.GetLibQuestieDB = function(contract, addonName)
+		M.questieCalls[#M.questieCalls + 1] = { contract, addonName }
+		if type(contract) == "number" and contract <= lib.contractVersion then
+			return lib
+		end
+		return nil, "contract mismatch"
+	end
 end
 
 function M.RemoveProviders()
 	_G.ForeverDungeonJournal_NS, _G.OpenMap, _G.NeedRoll_ShowLoot, _G.LibQuestieDB = nil, nil, nil, nil
+	_G.GetLibQuestieDB = nil
 	_G.ForeverDungeonRoutes = nil
 end
 
