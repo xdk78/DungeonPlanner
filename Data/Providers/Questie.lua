@@ -36,7 +36,8 @@ end
 local function library()
 	local get = rawget(_G, "GetLibQuestieDB")
 	if type(get) == "function" then
-		return (get(A.CONTRACT, addonName))
+		local ok, lib = pcall(get, A.CONTRACT, addonName)
+		return ok and lib or nil
 	end
 	local lib = rawget(_G, "LibQuestieDB")
 	if type(lib) ~= "table" or type(lib.RequireContract) ~= "function" then
