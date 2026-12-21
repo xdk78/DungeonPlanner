@@ -1210,4 +1210,6 @@ ns.Locales.ruRU = {
 	["With DBM or BigWigs, run mode no longer moves past the wrong boss. A recorded run left yesterday no longer goes on today."] = "С DBM или BigWigs режим забега больше не проскакивает не того босса. Записанный забег, оставленный вчера, больше не продолжается сегодня.",
 	["Editing plans"] = "Правка планов",
 	["Undo works from the first change after a login, the Pull tool takes markers out again, and Enter confirms a name."] = "Отмена работает с первой правки после входа в игру, инструмент «Пул» снова убирает метки, а Enter подтверждает имя.",
+	["What's new in 0.3.5"] = "Что нового в 0.3.5",
+	["City of Dalaran: one estimated tank position moved slightly. Nothing else changes for you since 0.3.4."] = "City of Dalaran: одна примерная позиция танка немного сдвинута. Больше для вас с версии 0.3.4 ничего не меняется.",
 }

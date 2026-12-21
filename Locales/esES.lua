@@ -1210,4 +1210,6 @@ ns.Locales.esES = {
 	["With DBM or BigWigs, run mode no longer moves past the wrong boss. A recorded run left yesterday no longer goes on today."] = "Con DBM o BigWigs, el modo partida ya no se salta el jefe equivocado. Una partida grabada que dejaste ayer ya no continúa hoy.",
 	["Editing plans"] = "Editar planes",
 	["Undo works from the first change after a login, the Pull tool takes markers out again, and Enter confirms a name."] = "Deshacer funciona desde el primer cambio tras entrar en el juego, la herramienta de pull vuelve a quitar marcadores e Intro confirma un nombre.",
+	["What's new in 0.3.5"] = "Novedades de la 0.3.5",
+	["City of Dalaran: one estimated tank position moved slightly. Nothing else changes for you since 0.3.4."] = "City of Dalaran: una posición estimada del tanque se ha movido ligeramente. Nada más cambia para ti desde la 0.3.4.",
 }

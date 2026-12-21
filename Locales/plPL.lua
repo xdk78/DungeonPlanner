@@ -1236,4 +1236,6 @@ ns.Locales.plPL = {
 	["With DBM or BigWigs, run mode no longer moves past the wrong boss. A recorded run left yesterday no longer goes on today."] = "Z DBM lub BigWigs tryb przejścia nie przeskakuje już niewłaściwego bossa. Zapisane przejście zostawione wczoraj nie ciągnie się już dzisiaj.",
 	["Editing plans"] = "Edycja planów",
 	["Undo works from the first change after a login, the Pull tool takes markers out again, and Enter confirms a name."] = "Cofanie działa od pierwszej zmiany po zalogowaniu, narzędzie Pull znów usuwa znaczniki z pulla, a Enter zatwierdza nazwę.",
+	["What's new in 0.3.5"] = "Co nowego w 0.3.5",
+	["City of Dalaran: one estimated tank position moved slightly. Nothing else changes for you since 0.3.4."] = "City of Dalaran: jedna szacowana pozycja tanka lekko się przesunęła. Poza tym od 0.3.4 nic się dla ciebie nie zmienia.",
 }

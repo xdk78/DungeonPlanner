@@ -5,6 +5,14 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-22
+
+No new files: a `/reload` is enough after updating from 0.3.4.
+
+### Changed
+- **City of Dalaran**: one estimated tank position moved slightly (0.1% of the map's width). It is now computed from
+  the map pictures of Dungeon Journal 3.0.14. Nothing else changes in the game.
+
 ## [0.3.4] - 2026-12-21
 
 No new files: a `/reload` is enough after updating from 0.3.3.
