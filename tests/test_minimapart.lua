@@ -138,6 +138,69 @@ T.case("Map sources: game map, old map tiles, minimap pictures, other addons, gr
 	end)
 end)
 
+T.case("Map sources: another addon's map a recommended raid plan does not line up with gives way to the minimap", function()
+	boot()
+	mock.RemoveProviders()
+	-- Made-up pins on a made-up picture: { name, x, y } from the plan's own boss markers.
+	local function pinsOf(plan, place)
+		local out = {}
+		for _, m in ipairs(plan.markers) do
+			if m.kind == "boss" and m.floor == 1 then
+				local x, y = place(m.x, m.y, #out)
+				out[#out + 1] = { name = m.label, x = x, y = y }
+			end
+		end
+		return out
+	end
+	local function install(name, bosses)
+		_G.ForeverDungeonJournal_NS = { DB = {}, DUNGEON_MAPS = {
+			[name] = { floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Test" } }, bosses = bosses },
+		} }
+		ns.Providers.Reset()
+		ns.Providers.ResetCaches()
+	end
+	local raid = ns.Bundled.Get("b:barrow-deeps")
+	local copy = ns.Plan.Duplicate(raid)
+	local own = ns.Plan.Duplicate(raid)
+	own.origin = nil
+	local function source(plan)
+		return M.Sources(plan)[1]
+	end
+	local ok, err = pcall(function()
+		local function scattered(_, _, n)
+			return n % 2 == 0 and 0.2 or 0.8, n % 3 == 0 and 0.7 or 0.3
+		end
+		install("The Barrow Deeps", pinsOf(raid, scattered))
+		T.eq(ns.Providers.FloorArt(raid, 1).align.mode, "pins", "no scale and offset fits")
+		T.eq(source(raid), "minimap", "not aligned: the picture the plan was placed on")
+		T.eq(source(copy), "minimap", "a copy has the same coordinates")
+		T.eq(source(own), "provider:dungeonJournal", "a player's own plan: as before")
+		install("The Barrow Deeps", {})
+		T.eq(source(raid), "minimap", "no boss to compare")
+		install("The Barrow Deeps", pinsOf(raid, function(x, y)
+			return x * 0.8 + 0.1, y * 0.7 + 0.2
+		end))
+		T.eq(ns.Providers.FloorArt(raid, 1).align.mode, "fit")
+		T.eq(source(raid), "provider:dungeonJournal", "aligned: the drawn map stays first")
+		-- Without minimap pictures of the floor there is nothing better than the unaligned map.
+		install("The Barrow Deeps", pinsOf(raid, scattered))
+		local data = ns.MinimapArtData
+		ns.MinimapArtData = {}
+		M.Reset()
+		local without = source(raid)
+		ns.MinimapArtData = data
+		M.Reset()
+		T.eq(without, "provider:dungeonJournal", "no minimap pictures of the floor")
+		-- Scholomance's plan is in the old map's space, not the minimap floor's: as before.
+		install("Scholomance", {})
+		T.eq(source(ns.Bundled.Get("b:scholomance")), "provider:dungeonJournal", "not placed on the minimap pictures")
+	end)
+	mock.RemoveProviders()
+	ns.Providers.Reset()
+	ns.Providers.ResetCaches()
+	assert(ok, err)
+end)
+
 T.case("Minimap art: the generated table covers Forever's new dungeons", function()
 	boot()
 	M.Reset()

@@ -290,7 +290,9 @@ new raids.
 **Map priority** for a plan floor: the game's own map art (a UiMap's art, else the old dungeon map tiles, Data/GameFiles.lua),
 then Santiago Reyes' bundled map of a Forever floor (`Data/ReyesMaps.lua`, with his permission), then the first adapter
 that has a picture, in the order they load: Dungeon Journal, Forever Dungeon Routes, OpenMap; then the game's minimap
-pictures (section 9); else the parchment grid. The bundled maps are the same pictures as Dungeon Journal's and Forever
+pictures (section 9); else the parchment grid. The recommended raid plans of The Barrow Deeps and Hyjal Summit (and
+copies of them) are placed on the minimap pictures, so an adapter's picture comes before those only on a floor where
+the boss positions align with it (`Providers.Align` "same" or "fit"). The bundled maps are the same pictures as Dungeon Journal's and Forever
 Dungeon Routes' (same crop), so when one of them is installed its boss pins, alignment and routes are drawn on the
 bundled map. A picture floor is picked by the plan floor's name (`Providers.PickFloor`: the label, else the
 most words of the name in the label or, unlabelled, the file name, else the position).
@@ -536,8 +538,8 @@ floor's (`mapSources`).
 
 Map order per plan floor (`MinimapArt.Choose`): the game's own map art (`C_Map`), the old dungeon map tiles
 (classic dungeons), Santiago Reyes' bundled map, another addon's drawn map (Dungeon Journal, Forever Dungeon Routes,
-OpenMap), the minimap pictures, then the parchment grid; with "Prefer drawn maps" off, the minimap pictures come before
-the drawn maps. The bundled maps are BLP2 files with DXT1 blocks, three 1024 x 256 strips per map, no mipmaps (the
+OpenMap; on the two raids only where it aligns, section 6), the minimap pictures, then the parchment grid; with "Prefer
+drawn maps" off, the minimap pictures come before the drawn maps. The bundled maps are BLP2 files with DXT1 blocks, three 1024 x 256 strips per map, no mipmaps (the
 canvas draws with linear filtering). **In game untested**: that the client draws these files from the addon folder. The minimap pictures are drawn in the
 parchment colours by default (`MapCanvas.ArtStyle`: `SetDesaturated`, a warm vertex colour, the same picture added on
 top with `SetBlendMode("ADD")` to lift its mid greys, the parchment under it and a darkened edge,

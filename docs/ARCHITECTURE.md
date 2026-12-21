@@ -518,7 +518,8 @@ its English name by `Instances.CanonicalName`, so a plan saved under a localized
 Order of map art for a floor (`MinimapArt.Choose`): the game's own map (`C_Map`), the old dungeon tiles
 (`Data/GameFiles.lua`), a same-named map with art, then Santiago Reyes' bundled map of a Forever floor
 (`Data/ReyesMaps.lua`, source "reyes"), then the providers in registration order (Dungeon Journal, Forever Dungeon
-Routes, OpenMap) while "Prefer drawn maps" is on (the default), then the game's minimap pictures (`Data/MinimapArt.lua`,
+Routes, OpenMap) while "Prefer drawn maps" is on (the default; under a recommended plan placed on the minimap pictures,
+the two raids, only when it aligns: "same" or "fit" below), then the game's minimap pictures (`Data/MinimapArt.lua`,
 drawn in the parchment colours: `MapCanvas.ArtStyle`); with the setting off the minimap pictures come before the drawn
 maps; then the parchment grid. A bundled or provider floor is picked by the plan floor's name (`Providers.PickFloor`).
 A bundled map is credited on the canvas ("Map by Santiago Reyes", its tooltip naming his site; no donation request in the game, see AGENTS.md); when

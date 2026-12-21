@@ -269,9 +269,10 @@ building) on a local game install, read-only:
 | [Forever Dungeon Routes](https://github.com/Checkov23/ForeverDungeonRoutes) `Data/Pictures.lua` (frames), `Data/Floors.lua` (map rectangles), `Data/Minimaps.lua` (cross-check) | MIT | The affine frame world -> picture it states for each Forever floor's picture, which turns our plans' coordinates (placed on the same pictures) into world positions; the classic map rectangles for Scholomance; its own lists of which building parts make up each floor of Blackmaw Hold, Alcaz Prison and Scholomance, used to pick the same parts |
 
 The plans are not regenerated: each floor's transform is stored with the floor and the map draws the plan through it,
-so the same plan still fits the providers' pictures (Providers.Align). The raids (Hyjal Summit, The Barrow Deeps) have
-no provider picture: their plans are placed on these maps themselves (`planSpace` "map", a fixed world rectangle per
-floor, the identity transform), and their boss spots are estimates read off the pictures, helped by the rooms the
+so the same plan still fits the providers' pictures (Providers.Align). The plans of the raids (Hyjal Summit, The
+Barrow Deeps) are placed on these maps themselves (`planSpace` "map", a fixed world rectangle per floor, the identity
+transform); a provider's own picture of a raid floor is drawn under them only where it aligns (docs/COMPATIBILITY.md
+section 6). Their boss spots are estimates read off the pictures, helped by the rooms the
 client names (its `WMOAreaTable`) and, on Hyjal's summit, its sound emitters (`SoundEmitters`), both from wago.tools
 exports of build 1.60.1.71346. The work folder of the tool gets one preview per
 floor (the composed map with the plan's route, stops and markers drawn on it); keep it outside the repository.
