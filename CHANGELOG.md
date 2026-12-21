@@ -5,6 +5,8 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-21
+
 No new files: a `/reload` is enough after updating from 0.3.3.
 
 ### Fixed

@@ -325,6 +325,7 @@ T.case("Run mode: steps with Prev / Next and the pull keys; a boss kill moves on
 	_G.DungeonPlanner_Binding("runMode")
 	T.ok(f:IsShown())
 	ns.RunMode.Hide()
+	ns.db.ui.step = nil -- the side panel of this plan scrolls to the current step: leave none for later files
 	T.ok(_G.BINDING_NAME_DUNGEONPLANNER_RUN_MODE, "binding name")
 end)
 

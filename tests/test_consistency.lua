@@ -140,9 +140,9 @@ T.case("Import with replace: same-named plans replace each saved one once, the r
 		T.eq(added, 3)
 		T.eq(replaced, 1)
 		T.eq(saved, 3)
-		added, replaced, saved = importReplacing({ named("Same"), named("Same"), named("Same") })
-		T.eq(replaced, 3, "every saved plan of that name is found")
-		T.eq(saved, 3)
+		local _, again, savedAgain = importReplacing({ named("Same"), named("Same"), named("Same") })
+		T.eq(again, 3, "every saved plan of that name is found")
+		T.eq(savedAgain, 3)
 	end)
 end)
 
