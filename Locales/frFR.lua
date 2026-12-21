@@ -441,6 +441,7 @@ ns.Locales.frFR = {
 	["No recorded runs of this instance yet."] = "Aucune run enregistrée de cette instance.",
 	["No routes yet. Pick the Route tool and click the map."] = "Aucun itinéraire. Choisissez l'outil Itinéraire et cliquez sur la carte.",
 	["No run in progress. A run starts when you enter an instance."] = "Aucune run en cours. Une run démarre quand vous entrez dans une instance.",
+	["Progress tracking is off."] = "Le suivi de progression est désactivé.",
 	["No steps yet"] = "Aucune étape",
 	["No steps yet. Number route stops (Shift-click with the Route tool) or add pulls and bosses."] = "Aucune étape. Numérotez des étapes d'itinéraire (Shift+clic avec l'outil Itinéraire) ou ajoutez des pulls et des boss.",
 	["No strategy written for this boss."] = "Aucune stratégie écrite pour ce boss.",
@@ -1204,4 +1205,9 @@ ns.Locales.frFR = {
 	["Recorded without knowing the wing: it may be a run of another wing of this instance."] = "Enregistrée sans connaître l'aile\194\160: ce peut être une run d'une autre aile de cette instance.",
 	["Runs recorded without a known wing are kept unless you tick the box below."] = "Les runs enregistrées sans aile connue sont conservées, sauf si vous cochez la case ci-dessous.",
 	["Also clear runs without a known wing"] = "Effacer aussi les runs sans aile connue",
+	["What's new in 0.3.4"] = "Nouveautés de la 0.3.4",
+	["Kills and runs"] = "Boss tués et runs",
+	["With DBM or BigWigs, run mode no longer moves past the wrong boss. A recorded run left yesterday no longer goes on today."] = "Avec DBM ou BigWigs, le mode run ne passe plus le mauvais boss. Une run enregistrée quittée hier ne continue plus aujourd'hui.",
+	["Editing plans"] = "Modifier les plans",
+	["Undo works from the first change after a login, the Pull tool takes markers out again, and Enter confirms a name."] = "Annuler fonctionne dès la première modification après la connexion, l'outil Pull retire de nouveau les marqueurs et Entrée confirme un nom.",
 }

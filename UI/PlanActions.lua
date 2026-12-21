@@ -182,7 +182,11 @@ function UI.PlanMenu(plan, owner)
 			function()
 				W.AskText(L["Rename plan"], "", plan.name, function(value)
 					ns.Plan.SetField(plan, "name", value)
-					ns.DB.Changed(plan, "meta")
+					if plan == UI.ctx:Plan() then
+						UI.ctx:Changed("meta") -- one of its undo steps
+					else
+						ns.DB.Changed(plan, "meta")
+					end
 				end)
 			end,
 		}

@@ -53,9 +53,13 @@ function Actions.StepPull(delta)
 end
 
 function Actions.BossKilled()
-	local enc = ns.Tracker.MarkNextBossKilled()
+	local enc, why = ns.Tracker.MarkNextBossKilled()
 	if enc then
 		ns:Print(string.format(L["Marked as killed: %s"], ns.Names.Encounter(enc)))
+	elseif why == "off" then
+		ns:Print(L["Progress tracking is off."])
+	elseif why == "no run" then
+		ns:Print(L["No run in progress. A run starts when you enter an instance."])
 	else
 		ns:Print(L["No boss left to mark in the active plan (bosses need a journal link)."])
 	end

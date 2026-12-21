@@ -187,20 +187,19 @@ function DrawBar.Build(f, ctx, bar, canvas)
 
 	-- Clearing asks first (players have lost work to a stray "clear all" in other planners); Undo brings it back.
 	function db:ClearFloor()
-		local p = plan()
-		local n = p and Drawing.Count(p, ctx.floor) or 0
+		local p, floor = plan(), ctx.floor
+		local n = p and Drawing.Count(p, floor) or 0
 		if n == 0 then
 			return
 		end
 		W.Confirm(L["Clear this floor's drawings?"],
 			ns.Plural(n, L["%d drawing on this floor will be removed. Undo brings it back.|%d drawings on this floor will be removed. Undo brings them back."]),
-			L["Clear floor"], function()
-				local q = plan()
-				if q and Drawing.Clear(q, ctx.floor) > 0 then
+			L["Clear floor"], ctx:IfStillSelected(function()
+				if Drawing.Clear(p, floor) > 0 then
 					ctx.selectedShape = nil
 					changed()
 				end
-			end)
+			end))
 	end
 	function db:ClearAll()
 		local p = plan()
@@ -210,13 +209,12 @@ function DrawBar.Build(f, ctx, bar, canvas)
 		end
 		W.Confirm(L["Clear every drawing?"],
 			ns.Plural(n, L["%d drawing on every floor will be removed. Undo brings it back.|%d drawings on every floor will be removed. Undo brings them back."]),
-			L["Clear all"], function()
-				local q = plan()
-				if q and Drawing.Clear(q) > 0 then
+			L["Clear all"], ctx:IfStillSelected(function()
+				if Drawing.Clear(p) > 0 then
 					ctx.selectedShape = nil
 					changed()
 				end
-			end)
+			end))
 	end
 	-- One button at the line's end opens the choice (W.Menu), so clearing takes no room of its own.
 	function db:ClearItems()
@@ -343,12 +341,14 @@ function DrawBar.Build(f, ctx, bar, canvas)
 		end
 	end
 	function cb.onNewText(x, y)
+		local clicked = ctx.floor
 		W.AskText(L["Text on the map"], L["A short label, for example a pull's planned forces or \"jump down here\"."], "",
-			function(text)
+			ctx:IfStillSelected(function(text)
 				local p = plan()
 				if not p or ctx:ReadOnly() then
 					return
 				end
+				ns.UI.GoToFloor(clicked)
 				local shape, err = ctx:AddOnFloor(function(floor)
 					return Drawing.Add(p, floor, "text", { x, y }, {
 						text = text,
@@ -364,16 +364,16 @@ function DrawBar.Build(f, ctx, bar, canvas)
 				elseif err == "limit" then
 					ns:Print(L["This floor has the most drawings a plan can keep. Erase some first."])
 				end
-			end)
+			end))
 	end
 	function cb.onEditText(shape)
 		local id = shape.id
-		W.AskText(L["Text on the map"], L["Change the label. To remove it, use the eraser."], shape.text or "", function(text)
+		W.AskText(L["Text on the map"], L["Change the label. To remove it, use the eraser."], shape.text or "", ctx:IfStillSelected(function(text)
 			local p = plan()
 			if p and Drawing.Find(p, id) and Drawing.Update(p, id, { text = text }) then
 				changed()
 			end
-		end)
+		end))
 	end
 	function cb.onShapeMenu(shape)
 		local p = plan()

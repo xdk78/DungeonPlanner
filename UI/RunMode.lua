@@ -425,6 +425,8 @@ function RunMode.Refresh()
 		frame.step:SetHeight(STEP_H)
 		frame.pull:Set("-", "")
 		frame.boss:Set("-", "")
+		setAbilityIcons(frame.boss, plan, nil)
+		frame.mapCredit:SetText("")
 		frame.map:Hide()
 		frame.drawings:Hide()
 		return
@@ -765,9 +767,9 @@ function RunMode.Init()
 			RunMode.RefreshRecorder(ctx():Plan())
 		end
 	end)
-	ns:On("PLAN_CHANGED", RunMode, function()
-		RunMode.Refresh()
-	end)
+	for _, message in ipairs({ "PLAN_CHANGED", "PLANS_CHANGED" }) do
+		ns:On(message, RunMode, RunMode.Refresh)
+	end
 	ns:On("SYNC_CHANGED", RunMode, function()
 		if frame and frame:IsShown() then
 			RunMode.RefreshSync(ctx():Plan())

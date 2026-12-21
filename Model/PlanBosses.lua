@@ -232,21 +232,21 @@ function Plan.SetGroup(plan, name, g)
 	if not name or name == "" or name:find(":") then
 		return nil, "invalid"
 	end
+	local target = g and plan.groups[g]
+	if g and not target then
+		return nil, "invalid"
+	end
+	if target and #target >= MAX.groupSize and not Util.IndexOf(target, name) then
+		return nil, "limit"
+	end
 	for _, members in ipairs(plan.groups) do
 		local i = Util.IndexOf(members, name)
 		if i then
 			table.remove(members, i)
 		end
 	end
-	if g then
-		local members = plan.groups[g]
-		if not members then
-			return nil, "invalid"
-		end
-		if #members >= MAX.groupSize then
-			return nil, "limit"
-		end
-		members[#members + 1] = name
+	if target then
+		target[#target + 1] = name
 	end
 	touch(plan)
 	return true

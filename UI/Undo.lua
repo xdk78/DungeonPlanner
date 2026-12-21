@@ -1,6 +1,6 @@
 -- Undo and redo (Model/History.lua): copies of the selected plan, taken after each change, 50 steps. Every edit (map,
 -- drawings, pulls, steps, notes, bosses, party, gear) goes through ctx:Changed, so they all share one history. Kept in
--- memory only; selecting another plan starts a new history (UI.ResetUndo, from UI.SelectPlan in UI/MainFrame.lua).
+-- memory only; selecting another plan starts a new history (UI.ResetUndo, from UI.StartPlan in UI/MainFrame.lua).
 
 local _, ns = ...
 local UI = ns.UI
@@ -34,12 +34,15 @@ end
 
 -- Restore in place: the plan table stays the same object (it is referenced by id from the store).
 local function restore(self, plan, state, what)
+	local nextId = plan.nextId
 	for k in pairs(plan) do
 		plan[k] = nil
 	end
 	for k, v in pairs(ns.Util.DeepCopy(state)) do
 		plan[k] = v
 	end
+	-- IDs are not used again: an objective's tick is stored by its ID, and an undone objective leaves it behind.
+	plan.nextId = math.max(plan.nextId, nextId)
 	self.selectedMarker, self.selectedShape = nil, nil
 	ns.DB.Changed(plan, what)
 end

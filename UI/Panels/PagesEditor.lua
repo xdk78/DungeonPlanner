@@ -57,11 +57,11 @@ function Editor.Create(parent, ctx)
 			return
 		end
 		W.Confirm(L["Delete page"], string.format(L["Delete the page \"%s\"? Undo brings it back."], page.title),
-			L["Delete"], function()
+			L["Delete"], ctx:IfStillSelected(function()
 				Pages.Remove(plan(), page.id)
 				selectedId = nil
 				changed()
-			end)
+			end))
 	end)
 	f.delete:SetPoint("RIGHT", f, "TOPRIGHT", 0, -SZ.control / 2) -- centred on the row, like the others
 	f.pick = W.Dropdown(f, {

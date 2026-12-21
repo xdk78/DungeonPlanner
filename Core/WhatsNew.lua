@@ -25,6 +25,17 @@ end
 -- Newest first by the entry's version; each entry is a function so the text follows the language chosen at runtime.
 -- items = { { heading, text, settingsGroup? } } (the card's Open Settings button goes to the first group named)
 local ENTRIES = {
+	["0.3.4"] = function()
+		return {
+			title = L["What's new in 0.3.4"],
+			items = {
+				{ L["Kills and runs"],
+					L["With DBM or BigWigs, run mode no longer moves past the wrong boss. A recorded run left yesterday no longer goes on today."] },
+				{ L["Editing plans"],
+					L["Undo works from the first change after a login, the Pull tool takes markers out again, and Enter confirms a name."] },
+			},
+		}
+	end,
 	["0.3.3"] = function()
 		return {
 			title = L["What's new in 0.3.3"],

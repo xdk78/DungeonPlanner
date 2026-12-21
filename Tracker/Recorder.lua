@@ -8,6 +8,8 @@
 --   CHAT_MSG_COMBAT_XP_GAIN / _HOSTILE_DEATH,      names of enemies fought, only while a run is being recorded
 --   UNIT_SPELLCAST_SENT                            (inside its instance), for the pull in progress
 --   PARTY_KILL                                     how many enemies the group killed in the pull in progress
+--   PLAYER_LEAVING_WORLD / PLAYER_LOGOUT           when the player was last inside, while they still are
+--   CHAT_MSG_SYSTEM                                the instance was reset (Tracker.lua says so too while it has a run)
 -- Nothing runs while idle or out of combat, and nothing here touches protected frames.
 
 local _, ns = ...
@@ -160,14 +162,45 @@ local function onGroupKill()
 	end
 end
 
-local SOURCES = { { "CHAT_MSG_COMBAT_XP_GAIN", onKillMessage }, { "CHAT_MSG_COMBAT_HOSTILE_DEATH", onKillMessage },
+-- The run was last seen now. Stamped on the way out, never by an outdoor event: a login outdoors the next day would
+-- else make an old run fresh again.
+local function stampLastSeen()
+	RunLog.Leave(Recorder.Store(), ns.Now())
+end
+
+local SOURCES = { { "PLAYER_LEAVING_WORLD", stampLastSeen }, { "PLAYER_LOGOUT", stampLastSeen },
+	{ "CHAT_MSG_COMBAT_XP_GAIN", onKillMessage }, { "CHAT_MSG_COMBAT_HOSTILE_DEATH", onKillMessage },
 	{ "UNIT_SPELLCAST_SENT", onCastSent }, { "PARTY_KILL", onGroupKill } }
 local listening = false
 
--- Handlers on these events exist only while a run of the instance the player is in is recorded.
-local function syncSources()
+local syncSources
+
+-- The reset message, for when the tracker does not listen: tracking is off, or it has no run of its own. When it does,
+-- its INSTANCE_RESET can name the same reset; by then the old run is finished.
+local function onSystemMessage(_, text)
+	local name = ns.Tracker.ResetName(Util.Plain(text))
+	if name then
+		Recorder.OnInstanceReset(name)
+	end
+	syncSources()
+end
+
+local listeningReset = false
+
+-- Handlers on these events exist only while a run of the instance the player is in is recorded; the reset message can
+-- come while a run exists that the player was in lately.
+function syncSources()
 	local run = Recorder.Enabled() and Recorder.Current()
 	local cur = run and ns.Instances.Current()
+	local wantReset = run and ns.Now() - (run.seen or run.t) <= RunLog.RESUME or false
+	if wantReset ~= listeningReset then
+		listeningReset = wantReset
+		if wantReset then
+			ns:RegisterEvent("CHAT_MSG_SYSTEM", onSystemMessage)
+		else
+			ns:UnregisterEvent("CHAT_MSG_SYSTEM", onSystemMessage)
+		end
+	end
 	local want = cur and cur.inInstance and RunLog.SplitKey(run.k) == tostring(cur.instanceID) or false
 	if want == listening then
 		return
@@ -262,6 +295,23 @@ function Recorder.WingForKill(instanceKey, encounterID)
 	return hit and RunLog.WingKey(instanceKey, hit) or nil
 end
 
+local function endPull()
+	local run = Recorder.Current()
+	-- After a /reload in a fight there is no ticker, but the fight is still on.
+	if run and RunLog.OpenPull(run) and (ticker or call(UnitAffectingCombat, "player") == true) then
+		RunLog.PullEnd(run, ns.Now(), deaths())
+	end
+	stopTicker()
+end
+
+-- A pull an earlier session left open (a disconnect in a fight) ends when the run was last seen: the next fight is
+-- another pull.
+local function endPullFromEarlierSession(run)
+	if run and not ticker and RunLog.OpenPull(run) then
+		RunLog.PullEnd(run, run.seen or run.t)
+	end
+end
+
 function Recorder.OnZone()
 	local store = Recorder.Store()
 	if not store or not Recorder.Enabled() then
@@ -270,14 +320,15 @@ function Recorder.OnZone()
 	end
 	local cur = ns.Instances.Current()
 	local now = ns.Now()
+	if call(UnitAffectingCombat, "player") ~= true then -- else a /reload in a fight: the pull goes on
+		endPullFromEarlierSession(store.current)
+	end
 	if cur.inInstance and cur.instanceID then
 		local before = store.current and store.current.k
 		local run, isNew = RunLog.Enter(store, Recorder.KeyHere(cur), cur.name, cur.difficultyID, now)
 		if isNew or run.k ~= before then
 			ns:Fire("RECORDER_CHANGED")
 		end
-	else
-		RunLog.Leave(store, now)
 	end
 	syncSources()
 end
@@ -296,6 +347,7 @@ function Recorder.OnCombat(started)
 			return
 		end
 		RunLog.Adopt(run, Recorder.KeyHere(cur))
+		endPullFromEarlierSession(run)
 		local zone = call(GetSubZoneText)
 		if type(zone) ~= "string" or zone == "" then
 			zone = call(GetMinimapZoneText)
@@ -363,7 +415,7 @@ function Recorder.SetEnabled(on)
 	if on then
 		Recorder.OnZone()
 	else
-		stopTicker()
+		endPull()
 	end
 	syncSources()
 	ns:Fire("RECORDER_CHANGED")
@@ -372,7 +424,7 @@ end
 -- Finish the current run now (the Run mode's "End run", or before clearing).
 function Recorder.FinishRun()
 	local store = Recorder.Store()
-	stopTicker()
+	endPull()
 	local run = store and RunLog.Finish(store, ns.Now())
 	syncSources()
 	ns:Fire("RECORDER_CHANGED")
@@ -558,7 +610,8 @@ function Recorder.Init()
 			Recorder.OnKill(encounterID, encounterName)
 		elseif success == 0 then
 			local run = Recorder.Current()
-			if run and Recorder.Enabled() then
+			local cur = ns.Instances.Current()
+			if run and Recorder.Enabled() and cur.inInstance and RunLog.SplitKey(run.k) == tostring(cur.instanceID) then
 				RunLog.BossWipe(run, ns.Now())
 				ns:Fire("RECORDER_CHANGED")
 			end

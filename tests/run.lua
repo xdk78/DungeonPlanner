@@ -183,7 +183,8 @@ local files = { "test_model.lua", "test_share.lua", "test_db.lua", "test_v2.lua"
 	"test_provider_pins.lua", "test_scroll.lua",
 	"test_routelegs.lua", "test_routelook.lua", "test_openmap_overlay.lua", "test_identity.lua", "test_zoom.lua",
 	"test_subzones.lua", "test_rooms.lua", "test_oldclient.lua",
-	"test_release_changelog.lua", "test_recorder_names.lua", "test_instance_progress.lua" }
+	"test_release_changelog.lua", "test_recorder_names.lua", "test_instance_progress.lua",
+	"test_consistency.lua", "test_fights.lua", "test_offers.lua", "test_selection.lua" }
 if onlyFile then
 	local listed = {}
 	for _, file in ipairs(files) do

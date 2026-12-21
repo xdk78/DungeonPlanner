@@ -271,7 +271,7 @@ second store with its own sharing rules for little gain over a copy, which keeps
 undone ones for redo (a new change clears redo). Every edit (markers, routes, drawings, pulls and their marks, steps,
 notes, bosses, party, gear, an import that replaced the plan on the table) goes through it, so one Undo button serves
 them all. Each edit is complete when it is recorded (a snapped route leg is found before its click is recorded), so
-one action is one step. Selecting another plan starts a new history; it is never saved. Keyboard shortcuts are left out on purpose:
+one action is one step. Selecting another plan starts a new history, as do a login and a profile change (`UI.StartPlan`); it is never saved. Keyboard shortcuts are left out on purpose:
 taking keys from the game needs `SetPropagateKeyboardInput`, which is restricted in combat.
 
 ## Run recorder (Model/RunLog.lua, Tracker/Recorder.lua)
@@ -282,7 +282,8 @@ a run is a sequence of **pulls** = combat segments, plus boss kills and wipes:
 
 ```
 PLAYER_ENTERING_WORLD / ZONE_CHANGED_NEW_AREA -> RunLog.Enter (same instance, not another wing, within 30 min: the
-  same run) / Leave
+  same run); a pull that an earlier session left open ends when the run was last seen
+PLAYER_LEAVING_WORLD / PLAYER_LOGOUT (inside the run's instance) -> RunLog.Leave: the 30 min count from here
 PLAYER_REGEN_DISABLED (inside the run's instance ID) -> RunLog.PullStart; a 0.5 s C_Timer ticker starts
   ticker -> Recorder.ScanPlates (C_NamePlate: hostile, living, in-combat units; level, classification, plain names)
          -> RunLog.Observe (peak counts: the same mob cannot be told apart between looks)
@@ -293,6 +294,7 @@ PARTY_KILL -> RunLog.GroupKill (the pull's `gk`: enemies the group killed, a cou
 PLAYER_REGEN_ENABLED -> ticker stops; RunLog.PullEnd (group members dead, all dead = wipe); a pull with no enemy seen,
   no name and no group kill is dropped
 ENCOUNTER_END success 1 / BOSS_KILL -> RunLog.BossKill (deduplicated); success 0 -> RunLog.BossWipe
+CHAT_MSG_SYSTEM (an instance reset; the tracker reads it too while it has a run) -> Recorder.OnInstanceReset
 another instance, "End run", or coming back after 30 min -> RunLog.Finish (kept only with a pull or a kill)
 ```
 

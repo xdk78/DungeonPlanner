@@ -83,6 +83,9 @@ function Panel.Create(parent, ctx)
 		readOnly = function()
 			return ctx:ReadOnly()
 		end,
+		ifStillSelected = function(fn)
+			return ctx:IfStillSelected(fn)
+		end,
 	})
 	f.groups = groups
 
@@ -227,9 +230,11 @@ function Panel.Create(parent, ctx)
 		end,
 		set = function(v)
 			if v == "?" then
-				W.AskText(L["Player"], L["Type the player's name."], "", function(name)
-					update({ target = name })
-				end)
+				local id = selectedId
+				W.AskText(L["Player"], L["Type the player's name."], "", ctx:IfStillSelected(function(name)
+					Plan.UpdateAssignment(plan(), id, { target = name })
+					changed()
+				end))
 			else
 				update({ target = v })
 			end

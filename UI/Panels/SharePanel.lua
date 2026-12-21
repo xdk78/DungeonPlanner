@@ -17,6 +17,7 @@ function Panel.Create(parent, ctx)
 	local c = area.content
 	f.content = c
 	local discordParts, discordIndex = {}, 1
+	local boxTextsPlanId
 	local discordOpts = { mode = "full", includeString = true }
 
 	local function plan()
@@ -113,31 +114,27 @@ function Panel.Create(parent, ctx)
 		local opts = { mode = discordOpts.mode, version = ns.version }
 		if discordOpts.mode == "run" then
 			discordParts = f:RunParts(p, opts)
-			discordIndex = 1
-			f:ShowDiscordPart()
+			f:GoToDiscordPart(1)
 			return
 		end
 		if discordOpts.includeString then
 			opts.importString = ns.Codec.ExportPlan(p)
 		end
 		discordParts = ns.Discord.Render(p, opts)
-		discordIndex = 1
-		f:ShowDiscordPart()
+		f:GoToDiscordPart(1)
 	end)
 	adv.make:SetPoint("LEFT", adv.includeString, "RIGHT", SP.md, 0)
 	adv.make.dpGround = "surface"
 
 	top = row(SZ.control)
 	adv.partPrev = W.IconButton(adv, "<", L["Previous part"], function()
-		discordIndex = math.max(1, discordIndex - 1)
-		f:ShowDiscordPart()
+		f:GoToDiscordPart(math.max(1, discordIndex - 1))
 	end)
 	adv.partPrev:SetPoint("TOPLEFT", 0, top - 2)
 	adv.partText = W.Text(adv, "body", "muted")
 	adv.partText:SetPoint("LEFT", adv.partPrev, "RIGHT", SP.sm, 0)
 	adv.partNext = W.IconButton(adv, ">", L["Next part"], function()
-		discordIndex = math.min(#discordParts, discordIndex + 1)
-		f:ShowDiscordPart()
+		f:GoToDiscordPart(math.min(#discordParts, discordIndex + 1))
 	end)
 	adv.partNext:SetPoint("LEFT", adv.partText, "RIGHT", SP.sm, 0)
 	adv.box = W.MultiLine(adv, { readOnly = true, maxBytes = 0 })
@@ -318,10 +315,18 @@ function Panel.Create(parent, ctx)
 			adv.partText:SetText(string.format(L["Part %d of %d (%s)"], discordIndex, n,
 				ns.Plural(#discordParts[discordIndex], L["%d character|%d characters"])))
 			adv.box:SetValue(discordParts[discordIndex])
-			adv.box.edit:SetFocus()
 		end
 		adv.partPrev:SetDisabled(discordIndex <= 1)
 		adv.partNext:SetDisabled(discordIndex >= n)
+	end
+
+	-- A click asked for this part: ready to copy. A refresh only draws it, and leaves the keyboard alone.
+	function f:GoToDiscordPart(index)
+		discordIndex = index
+		self:ShowDiscordPart()
+		if #discordParts > 0 then
+			adv.box.edit:SetFocus()
+		end
 	end
 
 	function f:Send(channel, target)
@@ -433,6 +438,11 @@ function Panel.Create(parent, ctx)
 	function f:Refresh()
 		local p = plan()
 		area:SetOwner(p and p.id)
+		if boxTextsPlanId ~= (p and p.id) then
+			boxTextsPlanId = p and p.id
+			discordParts, discordIndex = {}, 1
+			c.exportBox:SetValue("")
+		end
 		local available = ns.Comm.IsAvailable()
 		c.sendGroup:SetDisabled(not available or ns.Comm.GroupChannel() == nil)
 		c.sendGuild:SetDisabled(not available or not (IsInGuild and IsInGuild()))

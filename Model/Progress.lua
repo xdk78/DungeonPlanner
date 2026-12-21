@@ -289,6 +289,17 @@ function Progress.ResetObjectives(store, planId)
 	store.objectives[planId] = nil
 end
 
+-- The plan's objectives change from `old` to `new` in place (an import that replaces it): a tick stays only where the
+-- same ID still holds the same text.
+function Progress.KeepObjectives(store, planId, old, new)
+	for _, o in ipairs(old) do
+		local now = Util.FindById(new, o.id)
+		if not now or now.text ~= o.text then
+			Progress.SetObjective(store, planId, o.id, false)
+		end
+	end
+end
+
 -- Summary for a plan: objectives done / total, bosses killed in the current run / all the plan's bosses. `idOf(enc)`
 -- (optional) gives a boss's encounter ID when the plan has none (the UI asks the Adventure Guide); without one a boss
 -- counts but cannot be killed.

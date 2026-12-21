@@ -26,12 +26,12 @@ local NAME_H = 16 -- a name line in a group box
 local NAMES_TOP = 28 -- names start under the box's "+" button (24 px tall at 2 px from the top)
 PartyGroups.BOX_MIN = 5 * NAME_H + NAMES_TOP + SP.xs -- a group box with room for five names
 
--- o = { plan(), changed(), readOnly() }.
+-- o = { plan(), changed(), readOnly(), ifStillSelected(fn) } (ctx:IfStillSelected).
 function PartyGroups.Create(parent, o)
 	local g = CreateFrame("Frame", nil, parent)
 
 	local function askName(title, group)
-		W.AskText(title, L["Type the player's name."], "", function(name)
+		W.AskText(title, L["Type the player's name."], "", o.ifStillSelected(function(name)
 			local p = o.plan()
 			if p and name ~= "" then
 				local ok, err = Plan.SetGroup(p, name, group)
@@ -40,7 +40,7 @@ function PartyGroups.Create(parent, o)
 				end
 				o.changed()
 			end
-		end)
+		end))
 	end
 
 	local function memberMenu(self)

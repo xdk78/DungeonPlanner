@@ -241,6 +241,11 @@ function DB.Init()
 	local AceDB = LibStub("AceDB-3.0")
 	local adb = AceDB:New("DungeonPlannerDB", defaults(), true)
 	ns.adb = adb
+	if not newer then
+		-- A new install has no old default to undo: without the mark, the next session would take the player's own
+		-- choice for it.
+		adb.global.providerMapsFirst = true
+	end
 	local info = newer and { readOnly = true, quarantined = 0 } or DB.LoadGlobal(adb.global)
 	adb.char.progress = ns.Progress.Normalize(adb.char.progress)
 	adb.char.recorder = ns.RunLog.Normalize(adb.char.recorder)
@@ -423,12 +428,12 @@ function DB.Changed(plan, what)
 end
 
 -- Your plan that an imported plan would replace: the same instance and the same name (case ignored); of several, the
--- plan on the table, else the newest. nil when there is none.
-function DB.SameNamePlan(plan)
+-- plan on the table, else the newest. nil when there is none. `skip`: plan IDs that are no candidate.
+function DB.SameNamePlan(plan, skip)
 	local key, name = DB.InstanceKey(plan.instance), (plan.name or ""):lower()
 	local found
 	for _, own in ipairs(DB.Plans(key)) do
-		if (own.name or ""):lower() == name then
+		if (own.name or ""):lower() == name and not (skip and skip[own.id]) then
 			if own.id == ns.db.ui.selectedPlan then
 				return own
 			end
@@ -472,6 +477,7 @@ function DB.ImportString(text, source, opts)
 	end
 	local plans = kind == "plan" and { value } or value.plans
 	local added, replaced, from = {}, {}, {}
+	local imported = {} -- [id] = true: added or replaced by this import
 	for _, plan in ipairs(plans) do
 		-- The sender's id, for the link (Acks.Link): a recommended plan travels without its id.
 		from[#from + 1] = plan.id or (plan.origin and plan.origin.bundled and (ns.Bundled.PREFIX .. plan.origin.bundled))
@@ -483,9 +489,10 @@ function DB.ImportString(text, source, opts)
 			kind = source and source.kind or "import",
 		}
 		plan.updated = ns.Now()
-		local existing = opts and opts.replace and DB.SameNamePlan(plan)
+		local existing = opts and opts.replace and DB.SameNamePlan(plan, imported)
 		if existing then
 			local id, created = existing.id, existing.created
+			ns.Progress.KeepObjectives(ns.char.progress, id, existing.objectives, plan.objectives)
 			for k in pairs(existing) do
 				existing[k] = nil
 			end
@@ -499,6 +506,7 @@ function DB.ImportString(text, source, opts)
 		else
 			added[#added + 1] = DB.AddPlan(plan)
 		end
+		imported[added[#added].id] = true
 	end
 	-- Only a plan received in game from a group member's transfer is linked (group sync); pasted strings are not.
 	local links = source and source.kind == "received" and ns.db.shareLinks

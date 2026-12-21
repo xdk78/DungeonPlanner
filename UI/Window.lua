@@ -395,6 +395,22 @@ end
 local dialog
 local dialogQueue = {}
 
+local function dismissed(d)
+	if d.body then
+		d.body:Hide()
+		d.body = nil
+	end
+	if d.onDismiss then
+		local fn = d.onDismiss
+		d.onDismiss = nil
+		ns.SafeCall(fn)
+	end
+	local nextItem = table.remove(dialogQueue, 1)
+	if nextItem then
+		W.ShowDialog(nextItem)
+	end
+end
+
 local function buildDialog()
 	local d = Art.CreateFrame("Frame", "DungeonPlannerDialog", UIParent, "BackdropTemplate")
 	d:SetFrameStrata("DIALOG")
@@ -418,7 +434,13 @@ local function buildDialog()
 	d.sample:SetPoint("TOPLEFT", d.title, "BOTTOMLEFT", 0, -SP.md)
 	d.sample:SetPoint("RIGHT", -SP.xl, 0)
 	d.sample:Hide()
-	d.input = W.Input(d, { maxBytes = 200 })
+	d.input = W.Input(d, {
+		maxBytes = 200,
+		onSubmit = function()
+			local primary = d.buttons[1]
+			primary:GetScript("OnClick")(primary)
+		end,
+	})
 	d.input:SetPoint("LEFT", SP.xl, 0)
 	d.input:SetPoint("RIGHT", -SP.xl, 0)
 	d.buttons = {}
@@ -427,23 +449,28 @@ local function buildDialog()
 		if not W.Hidden(self) then
 			return -- the whole UI was hidden (Alt+Z): the question stays, unanswered, until it is back
 		end
-		if self.body then
-			self.body:Hide()
-			self.body = nil
-		end
-		if self.onDismiss then
-			local fn = self.onDismiss
-			self.onDismiss = nil
-			ns.SafeCall(fn)
-		end
-		local nextItem = table.remove(dialogQueue, 1)
-		if nextItem then
-			W.ShowDialog(nextItem)
-		end
+		dismissed(self)
 	end)
 	-- Escape closes the dialog before the window behind it (and, on a share prompt, declines it: Prompts.lua).
 	W.CloseOnEscape(d)
 	return d
+end
+
+-- Take a dialog back before it is answered: off the queue, or closed (its onDismiss runs).
+function W.CloseDialog(spec)
+	local i = ns.Util.IndexOf(dialogQueue, spec)
+	if i then
+		table.remove(dialogQueue, i)
+	elseif dialog and dialog:IsShown() and dialog.spec == spec then
+		-- With the whole UI hidden (Alt+Z) the client runs no OnHide for this Hide.
+		local visible = dialog:IsVisible()
+		dialog:Hide()
+		if not visible then
+			forget(dialog)
+			syncProxy()
+			dismissed(dialog)
+		end
+	end
 end
 
 function W.ShowDialog(spec)

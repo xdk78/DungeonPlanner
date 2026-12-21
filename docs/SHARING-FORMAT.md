@@ -167,7 +167,8 @@ direction arrows, in point order. `optional = true` draws it fainter (a skip or 
 
 A point is `{ x, y }` (a bend of the path) or a numbered **stop**: `{ x, y, step = n, note?, pull? }` with `step`
 1-999, `note` up to 120 bytes ("Pull here, wait for the patrol") and `pull` naming the pull taken at that stop. Stops
-are drawn as numbered badges; the editor renumbers them 1, 2, 3 ... in path order, so data should do the same. A bend
+are drawn as numbered badges. The numbers are one count over all of the plan's routes (the run's order across floors);
+the editor renumbers them 1, 2, 3 ... route by route, in path order, so data should do the same. A bend
 carries no `note` or `pull` (they are dropped).
 
 ### Migration from format 1

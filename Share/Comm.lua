@@ -299,7 +299,8 @@ function applyEffects(effects, owner)
 				end
 			end, t, opts)
 		elseif kind == "sendPayloadTo" then
-			enqueue(e[3], "WHISPER", e[4], "BULK", nil, nil, opts)
+			-- Not the transfer's own message: one player who cannot be whispered does not fail the group's send.
+			enqueue(e[3], "WHISPER", e[4], "BULK")
 		elseif kind == "prompt" then
 			local t = e[2]
 			ns:RunOutOfCombat(function()
@@ -327,6 +328,11 @@ function applyEffects(effects, owner)
 end
 
 function Comm.OnTick()
+	for _, item in ipairs(Comm.outbox) do
+		if item.transfer and item.transfer.state == "offering" then
+			stepOut(item.transfer, { type = "queued" })
+		end
+	end
 	for _, transfer in pairs(Comm.outgoing) do
 		if not Transfer.IsFinished(transfer) then
 			stepOut(transfer, { type = "tick" })
@@ -688,14 +694,14 @@ function Comm.OnMessage(prefix, text, channel, sender)
 		if Comm.incoming[key] then
 			return
 		end
-		if msg.proto ~= ns.PROTOCOL_VERSION then
-			ns:Print(string.format(ns.L["%s offered a plan made with a different Dungeon Planner version. Ask them to export it instead."], sender))
-			return
-		end
 		if not senderAllowed(sender, channel) or openPrompts() >= MAX_OPEN_PROMPTS then
 			if channel == "WHISPER" then
 				enqueue(Transfer.Encode({ type = "decline", tid = msg.tid }), "WHISPER", sender, "ALERT")
 			end
+			return
+		end
+		if msg.proto ~= ns.PROTOCOL_VERSION then
+			ns:Print(string.format(ns.L["%s offered a plan made with a different Dungeon Planner version. Ask them to export it instead."], sender))
 			return
 		end
 		local transfer, effects = Transfer.NewIncoming(msg, sender, channel, t)

@@ -57,6 +57,7 @@ local CELL_MIN, COLS_MAX = 250, 3
 function Panel.Create(parent, ctx)
 	local f = CreateFrame("Frame", nil, parent)
 	local filter = { class = nil, role = nil, encounter = nil, slot = nil }
+	local filterPlan -- whose boss filter.encounter is: another plan's bosses can have the same IDs
 	local draft = { slot = nil, priority = 3 }
 
 	local function plan()
@@ -605,6 +606,9 @@ function Panel.Create(parent, ctx)
 		local p = plan()
 		if not p then
 			return
+		end
+		if filterPlan ~= p.id then
+			filterPlan, filter.encounter = p.id, nil
 		end
 		layoutFilters() -- the boss filter lists this plan's bosses
 		self.class:Refresh()

@@ -441,6 +441,7 @@ ns.Locales.ruRU = {
 	["No recorded runs of this instance yet."] = "Записанных забегов этого подземелья пока нет.",
 	["No routes yet. Pick the Route tool and click the map."] = "Маршрутов пока нет. Выберите инструмент \"Маршрут\" и нажмите на карту.",
 	["No run in progress. A run starts when you enter an instance."] = "Забег не идёт. Забег начинается, когда вы входите в подземелье.",
+	["Progress tracking is off."] = "Отслеживание прогресса отключено.",
 	["No steps yet"] = "Шагов пока нет",
 	["No steps yet. Number route stops (Shift-click with the Route tool) or add pulls and bosses."] = "Шагов пока нет. Пронумеруйте остановки маршрута (Shift-щелчок инструментом \"Маршрут\") или добавьте пулы и боссов.",
 	["No strategy written for this boss."] = "Для этого босса тактика не написана.",
@@ -1204,4 +1205,9 @@ ns.Locales.ruRU = {
 	["Recorded without knowing the wing: it may be a run of another wing of this instance."] = "Записан без сведений о крыле: возможно, это забег в другом крыле этого подземелья.",
 	["Runs recorded without a known wing are kept unless you tick the box below."] = "Забеги, записанные без известного крыла, сохраняются, если не отметить пункт ниже.",
 	["Also clear runs without a known wing"] = "Удалить и забеги без известного крыла",
+	["What's new in 0.3.4"] = "Что нового в 0.3.4",
+	["Kills and runs"] = "Убийства и забеги",
+	["With DBM or BigWigs, run mode no longer moves past the wrong boss. A recorded run left yesterday no longer goes on today."] = "С DBM или BigWigs режим забега больше не проскакивает не того босса. Записанный забег, оставленный вчера, больше не продолжается сегодня.",
+	["Editing plans"] = "Правка планов",
+	["Undo works from the first change after a login, the Pull tool takes markers out again, and Enter confirms a name."] = "Отмена работает с первой правки после входа в игру, инструмент «Пул» снова убирает метки, а Enter подтверждает имя.",
 }

@@ -441,6 +441,7 @@ ns.Locales.esES = {
 	["No recorded runs of this instance yet."] = "Aún no hay partidas grabadas de esta instancia.",
 	["No routes yet. Pick the Route tool and click the map."] = "Aún no hay rutas. Elige la herramienta Ruta y haz clic en el mapa.",
 	["No run in progress. A run starts when you enter an instance."] = "Ninguna partida en curso. Una partida empieza al entrar en una instancia.",
+	["Progress tracking is off."] = "El seguimiento del progreso está desactivado.",
 	["No steps yet"] = "Aún no hay pasos",
 	["No steps yet. Number route stops (Shift-click with the Route tool) or add pulls and bosses."] = "Aún no hay pasos. Numera paradas de ruta (Shift+clic con la herramienta Ruta) o añade pulls y jefes.",
 	["No strategy written for this boss."] = "No hay estrategia escrita para este jefe.",
@@ -1204,4 +1205,9 @@ ns.Locales.esES = {
 	["Recorded without knowing the wing: it may be a run of another wing of this instance."] = "Grabada sin saber el ala: puede ser una partida en otra ala de esta instancia.",
 	["Runs recorded without a known wing are kept unless you tick the box below."] = "Se conservan las partidas grabadas sin un ala conocida, salvo que marques la casilla de abajo.",
 	["Also clear runs without a known wing"] = "Borrar también las partidas sin un ala conocida",
+	["What's new in 0.3.4"] = "Novedades de la 0.3.4",
+	["Kills and runs"] = "Muertes de jefes y partidas",
+	["With DBM or BigWigs, run mode no longer moves past the wrong boss. A recorded run left yesterday no longer goes on today."] = "Con DBM o BigWigs, el modo partida ya no se salta el jefe equivocado. Una partida grabada que dejaste ayer ya no continúa hoy.",
+	["Editing plans"] = "Editar planes",
+	["Undo works from the first change after a login, the Pull tool takes markers out again, and Enter confirms a name."] = "Deshacer funciona desde el primer cambio tras entrar en el juego, la herramienta de pull vuelve a quitar marcadores e Intro confirma un nombre.",
 }
