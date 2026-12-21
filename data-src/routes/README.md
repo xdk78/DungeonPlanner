@@ -13,12 +13,13 @@ with the game installed. It reads the game and its addons read-only and writes o
 1. **Floor pictures.** Classic floors: the game's old dungeon map tiles (`Interface\WorldMap\<Dir>\<Name><floor>_1..12`,
    the names `Data/GameFiles.lua` uses), read from the game's local storage (CASC) and stitched to 1002 x 668, the
    plans' coordinate space. Forever's new dungeons: the picture the addon draws under the plan at runtime, from the
-   installed ForeverDungeonJournal (as `Data/Providers/DungeonJournal.lua`, same crop) or else OpenMap. When the
-   provider adapter would draw the plan through a fitted alignment (`Providers.Align`), the bends are computed on the
-   picture and turned back into the plan's own space. Forever's raids, which no provider draws: their indoor floors
-   composed from the game's minimap pictures as `Data/MinimapArtData.lua` places them (the plans are in that map's
-   own space); there what the pictures draw is the floor. Their outdoor terrain floors (Hyjal's summit and Dreambound
-   Pinnacle) get no bends.
+   installed ForeverDungeonJournal (as `Data/Providers/DungeonJournal.lua`, same crop; `.blp` or `.tga`) or else
+   OpenMap. When the provider adapter would draw the plan through a fitted alignment (`Providers.Align`), the bends are
+   computed on the picture and turned back into the plan's own space. Forever's raids (`planSpace` "map" in
+   `data-src/minimaps.json`): their indoor floors composed from the game's minimap pictures as
+   `Data/MinimapArtData.lua` places them (the plans are in that map's own space), never another addon's map of them;
+   there what the pictures draw is the floor. Their outdoor terrain floors (Hyjal's summit and Dreambound Pinnacle)
+   get no bends.
 2. **Walkable mask.** Classic maps are all painted on one parchment, so the per-pixel median of every floor is the
    blank parchment; what differs from it (and what its walls enclose) is the dungeon. Inside that, floors are lighter
    and less saturated than walls, lava and shadow (a score `light - 60 * saturation`, threshold by Otsu), then opening,
@@ -60,7 +61,12 @@ with (a newer filter or resampling can move a bend), as `walk_grids.py` does; ra
 `--check` run. When one reports a change, find which input moved before regenerating, and name in the pull request the provider
 versions the files were computed with.
 
-Last full run: 2026-12-11, after the client patch that brought Forever's first raids, with ForeverDungeonJournal 3.0.6
+Last full run: 2026-12-22, with ForeverDungeonJournal 3.0.14 and OpenMap v0.8.19.2 installed, and the `v1.5.6` copy of
+Forever Dungeon Routes. ForeverDungeonJournal's map pictures are now compressed `.blp` files, so a few mask pixels
+differ: one estimated marker of City of Dalaran moved by 0.001, and six correlations in `Data/MinimapArtData.lua`'s
+comments fell by 0.001. Its new maps of the raids are not used here (step 1 above).
+
+Earlier run: 2026-12-11, after the client patch that brought Forever's first raids, with ForeverDungeonJournal 3.0.6
 and OpenMap v0.8.17 installed. The installed Forever Dungeon Routes is 1.7.0 (GPL): `import_routes.py`,
 `minimap_art.py` and `subzone_anchors.py` refuse it, so they were run on a copy of the `v1.5.6` tag (commit
 `8ce7b6b175f4cb69e333b12ef604b7faa284291b`; `import_routes.py --fdr <copy>`, the other two `--fdr <folder holding

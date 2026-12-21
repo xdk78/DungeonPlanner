@@ -282,7 +282,7 @@ Routes 1.7.0), offline, the adapters run on their real data files: every table s
 unchanged and none errors on any recommended plan's floors or bosses. Forever Dungeon Routes' new picture floors (Hyjal
 Summit's four, The Barrow Deeps) have the shape of the older ones; Hyjal Summit's plan gets its map and route through
 `FloorOf`, `FloorArt` and `Routes` (The Barrow Deeps has no plan yet). ForeverDungeonJournal 3.0.6 has no entry for the
-new raids.
+new raids; 3.0.14 (2026-12-22) has maps of both, and names its map pictures with their `.blp` extension.
 
 **Navigate** picks the first active of Polestar, Shortest Path Forever and TomTom, else the game's own map pin
 (`Data/Navigation.lua`); its "..." menu lists every available way. Each adapter can be switched off in Settings.

@@ -31,7 +31,7 @@ How (formats: wowdev.wiki ADT/v18, WDT, WMO, Minimap; the client's own tables):
      whose plans are in the old dungeon map's space (Scholomance) use the game's map rectangle (UiMapAssignment, as
      Forever Dungeon Routes lists it) instead. The boss positions Forever Dungeon Routes gives are compared with the
      plan's after the transform (the log says how far apart they are, in yards). Plans placed on this map itself
-     (planSpace "map": the raids, which no provider draws) keep the given rectangle and the identity transform.
+     (planSpace "map": the raids) keep the given rectangle and the identity transform.
   5. Preview pictures (map with the plan's route, stops and markers drawn on it) in the work folder, to check each floor
      by eye. Keep the work folder outside the repository: it holds game art.
 
