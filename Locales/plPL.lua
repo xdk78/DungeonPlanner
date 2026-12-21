@@ -256,6 +256,7 @@ ns.Locales.plPL = {
 	["No pulls yet. Add one here, or use the Pull tool on the map."] = "Brak pulli. Dodaj je tutaj albo narzędziem Pull na mapie.",
 	["No routes yet. Pick the Route tool and click the map."] = "Brak tras. Wybierz narzędzie Trasa i kliknij mapę.",
 	["No run in progress. A run starts when you enter an instance."] = "Brak bieżącego przejścia. Zaczyna się po wejściu do instancji.",
+	["Progress tracking is off."] = "Śledzenie postępów jest wyłączone.",
 	["No text yet"] = "Brak tekstu",
 	["Nobody"] = "Nikogo",
 	["None"] = "Brak",
@@ -1230,4 +1231,9 @@ ns.Locales.plPL = {
 	["Recorded without knowing the wing: it may be a run of another wing of this instance."] = "Nagrane bez wiedzy, które to skrzydło: może to być przejście innego skrzydła tej instancji.",
 	["Runs recorded without a known wing are kept unless you tick the box below."] = "Przejścia nagrane bez znanego skrzydła zostają, chyba że zaznaczysz pole poniżej.",
 	["Also clear runs without a known wing"] = "Usuń też przejścia bez znanego skrzydła",
+	["What's new in 0.3.4"] = "Co nowego w 0.3.4",
+	["Kills and runs"] = "Zabicia i przejścia",
+	["With DBM or BigWigs, run mode no longer moves past the wrong boss. A recorded run left yesterday no longer goes on today."] = "Z DBM lub BigWigs tryb przejścia nie przeskakuje już niewłaściwego bossa. Zapisane przejście zostawione wczoraj nie ciągnie się już dzisiaj.",
+	["Editing plans"] = "Edycja planów",
+	["Undo works from the first change after a login, the Pull tool takes markers out again, and Enter confirms a name."] = "Cofanie działa od pierwszej zmiany po zalogowaniu, narzędzie Pull znów usuwa znaczniki z pulla, a Enter zatwierdza nazwę.",
 }

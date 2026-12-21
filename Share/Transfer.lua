@@ -324,6 +324,10 @@ function Transfer.StepOutgoing(t, event, now)
 				return { { "status", t } }
 			end
 			return {}
+		elseif kind == "queued" then
+			-- The offer still waits to go out and has reached nobody: its time to be answered has not begun.
+			t.deadline = now + Transfer.OFFER_TIMEOUT
+			return {}
 		elseif kind == "cancel" then
 			t.state = "cancelled"
 			return { { "send", Transfer.Encode({ type = "cancel", tid = t.tid }), t.channel, t.target }, { "status", t } }

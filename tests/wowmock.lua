@@ -194,6 +194,9 @@ function M.Install()
 	end
 	M.InstallNative()
 	_G.WOW_PROJECT_ID = 18
+	_G.strlenutf8 = function(s) -- AceDB, reading saved data
+		return select(2, s:gsub("[^\128-\191]", ""))
+	end
 	-- Group membership by name: the units the tests place while M.inGroup is set.
 	_G.UnitInParty = function(name)
 		if not M.inGroup then

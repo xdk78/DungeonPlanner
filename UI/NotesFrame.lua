@@ -438,6 +438,7 @@ function NotesFrame.Init()
 	end)
 	ns:On("PLAN_CHANGED", NotesFrame, NotesFrame.Refresh)
 	ns:On("PLANS_CHANGED", NotesFrame, NotesFrame.Refresh)
+	ns:On("STEP_CHANGED", NotesFrame, NotesFrame.Refresh) -- also said when another plan is selected
 	if view.shown then
 		step({ type = "open" })
 	end

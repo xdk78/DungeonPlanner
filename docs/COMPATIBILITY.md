@@ -246,8 +246,8 @@ In game: the items in docs/UI.md "Needs a look in game".
 
 | Addon | Installed here | What DP does | Status |
 |---|---|---|---|
-| DBM | yes | Kill fallback: `DBM:RegisterCallback("DBM_Kill", fn(event, mod))`, `mod.encounterId` / `mod.combatInfo.eId`; deduplicated with ENCOUNTER_END | Code path verified against DBM-Core source; in-game untested |
-| BigWigs | no | Kill fallback: `BigWigsLoader.RegisterMessage(owner, "BigWigs_OnBossWin", fn(event, module))`, `module.engageId` | Untested (not installed) |
+| DBM | yes | Kill fallback: `DBM:RegisterCallback("DBM_Kill", fn(event, mod))`, `mod.encounterId` / `mod.combatInfo.eId`; waits 2 s and counts only when the game reported no kill around that time (its ID can be another client's, and it has no name) | Code path verified against DBM-Core source; in-game untested |
+| BigWigs | no | Kill fallback: `BigWigsLoader.RegisterMessage(owner, "BigWigs_OnBossWin", fn(event, module))`, `module.engageId`; as DBM's | Untested (not installed) |
 | Details | yes | Nothing; no conflict (no shared names) | — |
 | WeakAuras | no | Can read plans via `DungeonPlanner.API` and its callbacks (docs/API.md) | Untested |
 | ElvUI / AddOnSkins / Masque | no | Stable frame names (`DungeonPlannerMainFrame`, `DungeonPlannerDialog`), `API.GetFrames()`; DP never touches the game's font objects, so ElvUI's "Replace Blizzard Fonts" cannot break it; no Masque groups (DP has no action buttons) | Untested |

@@ -5,6 +5,40 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-21
+
+No new files: a `/reload` is enough after updating from 0.3.3.
+
+### Fixed
+- **Run mode with DBM or BigWigs**: when the boss mod reported a kill before the game did, run mode could move past the
+  wrong boss and the kill could count for two bosses. The boss mod's report now counts only when the game's own does not
+  come.
+- **Undo after a login**: the first change to the plan left open (also Clear all drawings, or replacing it on import)
+  can be undone. A rename is an undo step of its own; before, the next Undo took the new name back with another change.
+- **Pull tool**: a second click on a marker, and "Remove from current pull" in its menu, take it out of the pull again.
+- **Route stops** of an own plan with a route per floor are numbered once over all its routes; editing one mixed up the
+  order of the steps.
+- **Run recorder**: a run left yesterday no longer goes on today; a disconnect in a fight, or recording switched off in
+  one, no longer joins that fight with the next; ending a run in a fight keeps that fight's time; resetting the instance
+  ends the run also when progress tracking is off.
+- **Shared plans**: the "Plan offered" question closes when its sender cancels or it gets too old; an offer that waits
+  for an encounter to end gets its full time to be answered; one player who cannot be whispered no longer fails the
+  share for the whole group; players whose offers you do not accept can no longer write to your chat with offers from
+  another version.
+- **Importing**: a pack with two plans of the same name keeps both when replacing yours, and objective ticks stay only
+  with objectives that did not change.
+- **Share**: the export and Discord boxes are emptied when you select another plan, and the Discord box no longer takes
+  the keyboard when the page refreshes.
+- **Gear**: the boss filter starts over with each plan.
+- **Run mode and the Notes window** show edits, a deleted plan and another plan's pages at once.
+- **Questions such as "Clear floor"** act only on the plan and floor they were asked about, and so does a boss's
+  right-click menu.
+- **"Boss killed" key**: outside an instance it says that no run is in progress instead of marking the first boss again
+  with every press.
+- Enter confirms a name (rename, map text, add player). Moving a player to a full raid group leaves them where they
+  were. An objective added after an Undo is not ticked already. Text typed for a marker is kept when the step moves by
+  itself. "Prefer drawn maps" switched off in the first session stays off.
+
 ## [0.3.3] - 2026-12-12
 
 No new files: a `/reload` is enough after updating from 0.3.2.

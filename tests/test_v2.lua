@@ -88,7 +88,7 @@ T.case("Format 2: route stops keep step, note and pull; bends drop them", functi
 	T.eq(pts[2].pull, "u1")
 	T.eq(pts[3].pull, nil, "unknown pull dropped")
 	T.eq(pts[4].step, nil, "step out of range dropped")
-	Plan.RenumberStops(plan, "r1")
+	Plan.RenumberStops(plan)
 	T.eq(pts[2].step, 1)
 	T.eq(pts[3].step, 2)
 	Plan.SetRouteStop(plan, "r1", 1, true)

@@ -100,8 +100,13 @@ function apply(effects)
 	for _, e in ipairs(effects) do
 		local kind = e[1]
 		if kind == "send" then
-			local channel = e[3] == "GROUP" and ns.Comm.GroupChannel() or e[3]
-			ns.Comm.SendSync(ns.Transfer.Encode(e[2]), channel, e[4], e[5] .. ":" .. tostring(e[4] or ""))
+			local channel = e[3]
+			if channel == "GROUP" then
+				channel = ns.Comm.GroupChannel()
+			end
+			if channel then
+				ns.Comm.SendSync(ns.Transfer.Encode(e[2]), channel, e[4], e[5] .. ":" .. tostring(e[4] or ""))
+			end
 		elseif kind == "timer" then
 			if C_Timer and C_Timer.After then
 				C_Timer.After(e[2] + 0.05, function()

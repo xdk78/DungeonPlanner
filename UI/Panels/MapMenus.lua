@@ -40,10 +40,7 @@ function MapMenus.Install(f, ctx)
 			items[#items + 1] = {
 				string.format(L["Go to %s"], ns.Names.Floor(p.floors[m.toFloor], m.toFloor, p)),
 				function()
-					ctx.floor = m.toFloor
-					ctx.selectedMarker = nil
-					f:LoadFloor()
-					f:Refresh()
+					f:GoToFloor(m.toFloor)
 				end,
 			}
 		end
@@ -52,7 +49,7 @@ function MapMenus.Install(f, ctx)
 				items[#items + 1] = {
 					m.pull == ctx.currentPull and L["Remove from current pull"] or L["Add to current pull"],
 					function()
-						Plan.UpdateMarker(p, id, { pull = m.pull == ctx.currentPull and false or ctx.currentPull })
+						Plan.UpdateMarker(p, id, { pull = m.pull ~= ctx.currentPull and ctx.currentPull })
 						changed("pulls")
 					end,
 				}
@@ -91,10 +88,10 @@ function MapMenus.Install(f, ctx)
 			items[#items + 1] = {
 				L["Note..."],
 				function()
-					W.AskText(string.format(L["Stop %d"], pt.step), L["What happens at this stop."], pt.note or "", function(text)
+					W.AskText(string.format(L["Stop %d"], pt.step), L["What happens at this stop."], pt.note or "", ctx:IfStillSelected(function(text)
 						Plan.UpdateRoutePoint(p, routeId, index, { note = text })
 						changed("routes")
-					end)
+					end))
 				end,
 			}
 			for i, pull in ipairs(p.pulls) do
@@ -115,7 +112,7 @@ function MapMenus.Install(f, ctx)
 			L["Delete point"],
 			function()
 				table.remove(route.points, index)
-				Plan.RenumberStops(p, routeId)
+				Plan.RenumberStops(p)
 				changed("routes")
 			end,
 		}
@@ -132,10 +129,10 @@ function MapMenus.Install(f, ctx)
 			{
 				L["Rename"],
 				function()
-					W.AskText(L["Rename route"], "", route.name, function(value)
+					W.AskText(L["Rename route"], "", route.name, ctx:IfStillSelected(function(value)
 						Plan.UpdateRoute(p, route.id, { name = value })
 						changed("routes")
-					end)
+					end))
 				end,
 			},
 			{
@@ -148,7 +145,7 @@ function MapMenus.Install(f, ctx)
 						reordered[i] = route.points[index]
 					end
 					route.points = reordered
-					Plan.RenumberStops(p, route.id)
+					Plan.RenumberStops(p)
 					changed("routes")
 				end,
 			},
@@ -170,7 +167,7 @@ function MapMenus.Install(f, ctx)
 				L["Remove last point"],
 				function()
 					Plan.RemoveLastRoutePoint(p, route.id)
-					Plan.RenumberStops(p, route.id)
+					Plan.RenumberStops(p)
 					changed("routes")
 				end,
 			},

@@ -126,7 +126,7 @@ function Panel.Create(parent, ctx)
 			return
 		end
 		ctx.floor = v
-		ctx.selectedMarker, ctx.activeRoute, ctx.focusSegment = nil, nil, nil
+		ctx.selectedMarker, ctx.selectedShape, ctx.activeRoute, ctx.focusSegment = nil, nil, nil, nil
 		self:LoadFloor()
 		self:Refresh()
 	end
@@ -278,7 +278,7 @@ function Panel.Create(parent, ctx)
 				end
 				local m = Util.FindById(p.markers, id)
 				if m and ctx.currentPull then
-					Plan.UpdateMarker(p, id, { pull = m.pull == ctx.currentPull and false or ctx.currentPull })
+					Plan.UpdateMarker(p, id, { pull = m.pull ~= ctx.currentPull and ctx.currentPull })
 					changed("pulls")
 				end
 				return

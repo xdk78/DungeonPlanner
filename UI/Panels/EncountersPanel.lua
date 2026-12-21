@@ -34,14 +34,14 @@ function Panel.Create(parent, ctx)
 		if not p then
 			return
 		end
-		W.AskText(L["Add boss"], L["Name of the boss or encounter."], "", function(name)
+		W.AskText(L["Add boss"], L["Name of the boss or encounter."], "", ctx:IfStillSelected(function(name)
 			local enc = Plan.AddEncounter(p, { name = name ~= "" and name or L["Boss"] })
 			if enc then
 				enc.custom = true
 				selectedId = enc.id
 				changed()
 			end
-		end)
+		end))
 	end)
 	f.add:SetPoint("TOPLEFT")
 
@@ -119,11 +119,11 @@ function Panel.Create(parent, ctx)
 					{ title = ns.Names.Encounter(enc) },
 					{
 						L["Delete boss"],
-						function()
+						ctx:IfStillSelected(function()
 							Plan.RemoveEncounter(plan(), enc.id)
 							selectedId = nil
 							changed()
-						end,
+						end),
 					},
 				})
 			else

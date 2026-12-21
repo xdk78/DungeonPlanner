@@ -352,21 +352,38 @@ function Plan.UpdateRoute(plan, routeId, fields)
 	return route
 end
 
--- Number the route's stops 1, 2, 3 ... in path order (after adding, removing or reordering stops).
-function Plan.RenumberStops(plan, routeId)
-	local route = Util.FindById(plan.routes, routeId)
-	if not route then
-		return nil, "missing"
+-- Number the plan's stops 1, 2, 3 ... (after adding, removing or reordering stops). One count over all routes, because
+-- Steps.Build sorts every stop by its number: a route per floor keeps its place in the run. Routes go by their lowest
+-- number (a route's very first stop is MAX_STEP, so a new route goes last), stops in path order.
+function Plan.RenumberStops(plan)
+	local order = {}
+	for i, route in ipairs(plan.routes) do
+		local first
+		for _, point in ipairs(route.points) do
+			if point.step then
+				first = math.min(first or point.step, point.step)
+			end
+		end
+		if first then
+			order[#order + 1] = { points = route.points, first = first, index = i }
+		end
 	end
+	table.sort(order, function(a, b)
+		if a.first ~= b.first then
+			return a.first < b.first
+		end
+		return a.index < b.index
+	end)
 	local n = 0
-	for _, point in ipairs(route.points) do
-		if point.step then
-			n = n + 1
-			point.step = math.min(n, Schema.MAX_STEP)
+	for _, route in ipairs(order) do
+		for _, point in ipairs(route.points) do
+			if point.step then
+				n = n + 1
+				point.step = math.min(n, Schema.MAX_STEP)
+			end
 		end
 	end
 	touch(plan)
-	return n
 end
 
 -- Make point `index` a numbered stop (true) or a plain bend of the path (false). Stops are renumbered.
@@ -381,7 +398,7 @@ function Plan.SetRouteStop(plan, routeId, index, isStop)
 	else
 		point.step, point.note, point.pull = nil, nil, nil
 	end
-	Plan.RenumberStops(plan, routeId)
+	Plan.RenumberStops(plan)
 	return point
 end
 

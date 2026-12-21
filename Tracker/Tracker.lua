@@ -1,7 +1,7 @@
 -- Progress tracking from game events. The combat log is closed to addons on Forever (docs/COMPATIBILITY.md), so kills
--- come from ENCOUNTER_END (success = 1) and BOSS_KILL. As a fallback signal only, when DBM or BigWigs is loaded, their
--- public kill callbacks count too (guarded, no dependency). One kill is counted once per encounter per few seconds,
--- whichever source reports it first. Runs start and end with instance changes.
+-- come from ENCOUNTER_END (success = 1) and BOSS_KILL. When DBM or BigWigs is loaded, their public kill callbacks
+-- (guarded, no dependency) count only where the game reported no kill around that time. One kill is counted once per
+-- encounter per few seconds. Runs start and end with instance changes.
 --
 -- Two more things come from the client's own words about the instance (docs/COMPATIBILITY.md, sections 3 and 10):
 --   * Bosses already dead when the player enters or joins: the instance's lock (GetInstanceLockTimeRemaining and
@@ -20,6 +20,9 @@ local Util, Progress, Match = ns.Util, ns.Progress, ns.Match
 
 local DEDUPE = 15 -- seconds
 local lastKill = {}
+local lastGameKill -- ns.Clock() of the game's last kill report
+Tracker.MOD_WAIT = 2 -- seconds a boss mod's report waits for the game's
+Tracker.MOD_WINDOW = 10 -- seconds between the two reports of one kill, at most
 
 Tracker.LOCK_MAX = 40
 Tracker.LOCK_REQUEST_EVERY = 10 -- seconds between two RequestRaidInfo calls
@@ -297,6 +300,17 @@ function syncSources()
 	listen(GROUPS.inside, inside)
 end
 
+-- A boss mod's report has no name, and its ID can be another client's (DBM lists several for one boss), while the game's
+-- report a moment later has both right. So it waits for the game's and counts only without one.
+local function modKill(encounterID, source)
+	local at = ns.Clock()
+	C_Timer.After(Tracker.MOD_WAIT, function()
+		if not (lastGameKill and lastGameKill > at - Tracker.MOD_WINDOW) then
+			ns.SafeCall(Tracker.RecordKill, tonumber(encounterID), nil, nil, source)
+		end
+	end)
+end
+
 -- DBM: DBM:RegisterCallback("DBM_Kill", fn(event, mod)); mod.combatInfo.eId / mod.encounterId is the encounter ID.
 local function hookDBM()
 	local DBM = _G.DBM
@@ -311,7 +325,7 @@ local function hookDBM()
 		if type(id) == "table" then
 			id = id[1]
 		end
-		ns.SafeCall(Tracker.RecordKill, tonumber(id), nil, nil, "DBM")
+		modKill(id, "DBM")
 	end)
 end
 
@@ -323,7 +337,7 @@ local function hookBigWigs()
 	end
 	return pcall(loader.RegisterMessage, Tracker, "BigWigs_OnBossWin", function(_, module)
 		if type(module) == "table" then
-			ns.SafeCall(Tracker.RecordKill, tonumber(module.engageId), nil, nil, "BigWigs")
+			modKill(module.engageId, "BigWigs")
 		end
 	end)
 end
@@ -352,10 +366,12 @@ end
 function Tracker.Init()
 	ns:RegisterEvent("ENCOUNTER_END", function(_, encounterID, encounterName, difficultyID, _, success)
 		if Util.Plain(success) == 1 then
+			lastGameKill = ns.Clock()
 			Tracker.RecordKill(encounterID, encounterName, difficultyID, "ENCOUNTER_END")
 		end
 	end)
 	ns:RegisterEvent("BOSS_KILL", function(_, encounterID, encounterName)
+		lastGameKill = ns.Clock()
 		Tracker.RecordKill(encounterID, encounterName, nil, "BOSS_KILL")
 	end)
 	ns:RegisterEvent("PLAYER_ENTERING_WORLD", Tracker.OnZone)
@@ -370,11 +386,22 @@ function Tracker.EndRun()
 	ns:Fire("PROGRESS_CHANGED")
 end
 
--- Manual "boss killed" (keybinding / Progress tab): the next boss of the active plan not yet killed in this run.
+-- Manual "boss killed" (keybinding / Progress tab): the next boss of the active plan not yet killed in this run. A run
+-- ended by hand starts again inside the instance. Returns the boss, or nil and why when nothing can be marked: "off"
+-- (tracking), or "no run" (every press would mark the first boss again).
 function Tracker.MarkNextBossKilled()
 	local plan = ns.DB.GetPlan(ns.db.ui.selectedPlan)
 	if not plan then
 		return nil
+	end
+	if not enabled() then
+		return nil, "off"
+	end
+	if not store().run then
+		Tracker.OnZone()
+	end
+	if not store().run then
+		return nil, "no run"
 	end
 	local idOf = ns.Journal.GameIdOf(plan)
 	for _, enc in ipairs(plan.encounters) do

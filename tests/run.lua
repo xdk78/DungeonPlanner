@@ -130,15 +130,30 @@ function T.quietComm()
 	mock.Advance(10, 0.1)
 end
 
+-- One dialog shows at a time and the rest queue behind it (UI/Window.lua), so one a case leaves open would hold back
+-- every later question. Hiding it, as Escape does, brings up the next; bounded, in case one asks again.
+local function closeDialogs()
+	for _ = 1, 20 do
+		local d = _G.DungeonPlannerDialog
+		if not (d and d:IsShown()) then
+			return
+		end
+		d:Hide()
+	end
+end
+
 function T.case(name, fn)
 	if filter and not name:find(filter, 1, true) then
 		return
 	end
 	saveComm()
+	local menuUtil = _G.MenuUtil
 	local ok, err = pcall(fn)
 	saveComm() -- the first case boots the addon
 	restoreComm()
 	mock.ResetInput() -- no cursor, key or button carried into the next case, also after a failure
+	_G.MenuUtil = menuUtil -- a case may take the game's menus away, or capture them with its own
+	closeDialogs()
 	if ok then
 		T.passed = T.passed + 1
 	else
@@ -183,7 +198,8 @@ local files = { "test_model.lua", "test_share.lua", "test_db.lua", "test_v2.lua"
 	"test_provider_pins.lua", "test_scroll.lua",
 	"test_routelegs.lua", "test_routelook.lua", "test_openmap_overlay.lua", "test_identity.lua", "test_zoom.lua",
 	"test_subzones.lua", "test_rooms.lua", "test_oldclient.lua",
-	"test_release_changelog.lua", "test_recorder_names.lua", "test_instance_progress.lua" }
+	"test_release_changelog.lua", "test_recorder_names.lua", "test_instance_progress.lua",
+	"test_consistency.lua", "test_fights.lua", "test_offers.lua", "test_selection.lua" }
 if onlyFile then
 	local listed = {}
 	for _, file in ipairs(files) do

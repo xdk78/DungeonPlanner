@@ -343,7 +343,7 @@ function MapCanvas.InstallInput(view)
 			local route = Util.FindById(plan.routes, routeId)
 			if route and route.points[index] then
 				table.remove(route.points, index)
-				Plan.RenumberStops(plan, routeId)
+				Plan.RenumberStops(plan)
 				self.cb.onChanged("routes")
 			end
 		elseif self.cb.onSelectRoute then

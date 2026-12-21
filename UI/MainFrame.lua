@@ -96,17 +96,29 @@ function UI.Deferred(target)
 	return true
 end
 
--- The plan's steps (Model/Steps.lua), rebuilt after any change to the plan.
-local stepsCache = { planId = nil, list = nil }
+-- The plan's steps (Model/Steps.lua), rebuilt after any change to the plan (its revision).
+local stepsCache = {}
 function ctx:Steps()
 	local plan = self:Plan()
 	if not plan then
 		return {}
 	end
-	if stepsCache.planId ~= plan.id or not stepsCache.list then
-		stepsCache.planId, stepsCache.list = plan.id, ns.Steps.Build(plan)
+	local revision = ns.DB.Revision(plan)
+	if stepsCache.plan ~= plan or stepsCache.revision ~= revision then
+		stepsCache.plan, stepsCache.revision, stepsCache.list = plan, revision, ns.Steps.Build(plan)
 	end
 	return stepsCache.list
+end
+
+-- For a dialog about the selected plan: `fn` runs only while that plan is still the selected one. Dialogs are not
+-- modal, and a click, a received plan or the group's leader can select another before the answer.
+function ctx:IfStillSelected(fn)
+	local id = ns.db.ui.selectedPlan
+	return function(...)
+		if ns.db.ui.selectedPlan == id then
+			fn(...)
+		end
+	end
 end
 
 -- Every floor the map can show for the selected plan: its own, then the instance's other map art (Data/Floors.lua).
@@ -380,15 +392,20 @@ function UI.RefreshSidebar()
 	UI.RefreshPage()
 end
 
+-- Another plan is the selected one (chosen, or read from the saved data at login and on a profile change): nothing of
+-- the last plan stays selected, and the undo history starts from this one.
+function UI.StartPlan()
+	ctx.floor, ctx.selectedMarker, ctx.focusPull, ctx.currentPull, ctx.activeRoute = 1, nil, nil, nil, nil
+	ctx.focusEncounter, ctx.focusSegment, ctx.selectedShape = nil, nil, nil
+	UI.ResetUndo(ctx:Plan())
+end
+
 -- Select a plan. Without stayOnPage, also opens its instance page.
 function UI.SelectPlan(id, stayOnPage)
 	if ns.db.ui.selectedPlan ~= id then
 		ns.Widgets.CommitFocus() -- text still being typed belongs to the plan being left
 		ns.db.ui.selectedPlan = id
-		ctx.floor, ctx.selectedMarker, ctx.focusPull, ctx.currentPull, ctx.activeRoute = 1, nil, nil, nil, nil
-		ctx.focusEncounter, ctx.focusSegment, ctx.selectedShape = nil, nil, nil
-		stepsCache.list = nil
-		UI.ResetUndo(ns.DB.GetPlan(id))
+		UI.StartPlan()
 		ns:FirePublic("DUNGEONPLANNER_ACTIVE_PLAN", id)
 		ns:Fire("STEP_CHANGED")
 	end
@@ -424,6 +441,9 @@ function UI.FocusStep(index, opts)
 		ns.db.ui.step = nil
 		return
 	end
+	if ctx.selectedMarker then
+		ns.Widgets.CommitFocus() -- text still being typed belongs to the marker being left
+	end
 	index = math.max(1, math.min(#list, index or 1))
 	ns.db.ui.step = { plan = plan.id, index = index }
 	local focus = ns.Steps.Focus(list[index])
@@ -432,8 +452,8 @@ function UI.FocusStep(index, opts)
 		ctx.currentPull = focus.focusPull
 	end
 	ctx.focusSegment = focus.route and { route = focus.route, from = focus.from, to = focus.to } or nil
-	if focus.floor and plan.floors[focus.floor] then
-		ctx.floor = focus.floor
+	if focus.floor and focus.floor ~= ctx.floor and plan.floors[focus.floor] then
+		ctx.floor, ctx.selectedShape = focus.floor, nil
 	end
 	ctx.selectedMarker = nil
 	if frame and frame:IsShown() and ns.db.ui.view == "instance" then
@@ -614,9 +634,6 @@ local function build()
 	frame.tabs = frame.home.tabs
 
 	ns:On("PLAN_CHANGED", UI, function(plan, what)
-		if plan.id == ns.db.ui.selectedPlan then
-			stepsCache.list = nil
-		end
 		if not frame:IsShown() then
 			return
 		end
@@ -627,7 +644,6 @@ local function build()
 		end
 	end)
 	ns:On("PLANS_CHANGED", UI, function()
-		stepsCache.list = nil
 		if frame:IsShown() then
 			UI.RefreshPage()
 		end
