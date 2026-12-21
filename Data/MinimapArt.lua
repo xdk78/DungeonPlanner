@@ -8,7 +8,9 @@
 --   1. the game's map art for the floor's uiMap (Instances.MapArt);
 --   2. the old dungeon map tiles (GameFiles.FloorArt; the classic dungeons);
 --   3. Santiago Reyes' bundled map of a Forever floor (Data/ReyesMaps.lua);
---   4. another addon's drawn map (Providers.FloorArt: Dungeon Journal, Forever Dungeon Routes, OpenMap);
+--   4. another addon's drawn map (Providers.FloorArt: Dungeon Journal, Forever Dungeon Routes, OpenMap), except under
+--      a recommended plan (or a copy of one) placed on the minimap pictures themselves (the raids Barrow Deeps and
+--      Hyjal Summit) when the boss positions do not line the plan up with it (Providers.Align "pins" or "none");
 --   5. the minimap pictures (this module), drawn in the parchment colours unless the player chose the game's
 --      (UI/MapCanvas.lua ArtStyle);
 --   6. none: the parchment grid.
@@ -123,6 +125,13 @@ function MinimapArt.PreferProviders()
 	return not (ns.db ~= nil and ns.db.settings.preferProviderMaps == false)
 end
 
+-- Are the plan's coordinates those of its minimap floor `mini`? Only a recommended plan's can be known (a copy keeps
+-- `origin`): the floors it was placed on have the identity transform (planSpace "map" in data-src/minimaps.json).
+local function placedOn(plan, mini)
+	local a = mini.align
+	return (plan.bundled or plan.origin) and a.sx == 1 and a.kx == 0 and a.tx == 0 and a.ky == 0 and a.sy == 1 and a.ty == 0
+end
+
 -- The art to draw for floor `index` of a plan whose map is uiMapID (MinimapArt's header has the order). Returns art
 -- (nil for the grid) and its source: "map", "tiles", "reyes", "provider", "minimap" or "grid".
 function MinimapArt.Choose(plan, index, uiMapID, preferProviders)
@@ -145,6 +154,9 @@ function MinimapArt.Choose(plan, index, uiMapID, preferProviders)
 		return art, "reyes"
 	end
 	art = ns.Providers.FloorArt(plan, index)
+	if art and mini and placedOn(plan, mini) and art.align.mode ~= "same" and art.align.mode ~= "fit" then
+		return mini, "minimap"
+	end
 	if art then
 		return art, "provider"
 	end

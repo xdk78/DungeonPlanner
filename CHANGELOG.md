@@ -29,6 +29,9 @@ No new files: a `/reload` is enough after updating from 0.3.3.
   with objectives that did not change.
 - **Share**: the export and Discord boxes are emptied when you select another plan, and the Discord box no longer takes
   the keyboard when the page refreshes.
+- **The Barrow Deeps and Hyjal Summit** with Dungeon Journal or Forever Dungeon Routes installed: the bosses and the
+  route no longer lie beside the rooms they belong to. A floor where the plan does not line up with the other addon's
+  map is drawn on the game's minimap pictures.
 - **Gear**: the boss filter starts over with each plan.
 - **Run mode and the Notes window** show edits, a deleted plan and another plan's pages at once.
 - **Questions such as "Clear floor"** act only on the plan and floor they were asked about, and so does a boss's
