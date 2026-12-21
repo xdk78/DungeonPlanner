@@ -16,9 +16,10 @@ How (all local, read-only on the game and its addons):
   1. Floor pictures. Classic floors: the game's old dungeon map tiles (Interface\\WorldMap\\<Dir>\\<Name><floor>_1..12,
      the names Data/GameFiles.lua uses), read from the game's CASC storage and stitched to 1002 x 668. Forever's new
      dungeons: the map pictures the addon draws under the plan at runtime, from the installed ForeverDungeonJournal
-     (first, as the addon does) or OpenMap; the same crop as Data/Providers/*. Floors no provider draws whose plan is
-     placed on the game's minimap pictures (the raids' buildings and caves): those pictures, composed as
-     Data/MinimapArtData.lua places them; there what they draw is the floor (tools/minimap_art.py's minimap_mask).
+     (first, as the addon does) or OpenMap; the same crop as Data/Providers/*. Floors whose plan is placed on the
+     game's minimap pictures (planSpace "map" in data-src/minimaps.json: the raids' buildings and caves): those
+     pictures, never an addon's, composed as Data/MinimapArtData.lua places them; there what they draw is the floor
+     (tools/minimap_art.py's minimap_mask).
   2. A walkable mask per floor: on the classic maps only what differs from the blank parchment they are all painted
      on (the per-pixel median of every floor) and what its walls enclose; inside that, floors are lighter and less
      saturated than walls, lava and shadow (Otsu threshold), then opening, closing, small holes filled, and only the
@@ -427,8 +428,32 @@ def pick_floor(want, index, candidates):
     return index - 1 if 1 <= index <= len(candidates) else None
 
 
+def addon_picture(game: Path, texture: str):
+    """The file of a texture path as an addon writes it: with its extension, or without (.blp or .tga); or None."""
+    path = game / texture.replace("\\", "/")
+    for p in [path] if path.suffix else [path.with_suffix(".blp"), path.with_suffix(".tga")]:
+        if p.exists():
+            return p
+    return None
+
+
+_MAP_FLOORS = None
+
+
+def placed_on_minimap(plan, floor_index) -> bool:
+    """Is this floor of the plan placed on the game's minimap pictures (planSpace "map" in data-src/minimaps.json)?"""
+    global _MAP_FLOORS
+    if _MAP_FLOORS is None:
+        floors = json.loads((REPO / "data-src" / "minimaps.json").read_text(encoding="utf-8"))["floors"]
+        _MAP_FLOORS = {(f["slug"], f["floor"]) for f in floors if f.get("planSpace") == "map"}
+    return (plan["id"], floor_index) in _MAP_FLOORS
+
+
 def provider_floor(game: Path, fdj, openmap, plan, floor_index):
-    """(image, provider, pins) for a floor of a Forever dungeon, as Data/Providers/* would pick it, or None."""
+    """(image, provider, pins) for a floor of a Forever dungeon, as Data/Providers/* would pick it, or None. Also None
+    for a floor placed on the minimap pictures: another addon's map of it need not line up with the plan."""
+    if placed_on_minimap(plan, floor_index):
+        return None
     key = strip_article(plan["instance"]["name"])
     want = plan["floors"][floor_index - 1].get("name") or ""
     entry = fdj.get(key)
@@ -437,14 +462,14 @@ def provider_floor(game: Path, fdj, openmap, plan, floor_index):
         i = pick_floor(want, floor_index, [(c["label"], c["texture"]) for c in floors])
         f = floors[i] if i is not None else None
         if f:
-            path = game / (f["texture"].replace("\\", "/") + ".tga")
-            if path.exists():
+            path = addon_picture(game, f["texture"])
+            if path:
                 img = Image.open(path).convert("RGB")
                 w, h = img.size
                 img = img.crop((0, 0, round(w * f["right"]), round(h * f["bottom"])))
                 n = floors.index(f) + 1
                 pins = [b for b in entry["bosses"] if b["floor"] == n]
-                return img, "Dungeon Journal " + f["texture"].rsplit("\\", 1)[-1], pins
+                return img, "Dungeon Journal " + path.stem, pins
     drawn = openmap.get(key) or []
     i = pick_floor(want, floor_index, [(f["name"], str(f["tiles"][0]) if f["tiles"] else None) for f in drawn])
     for f in drawn[i : i + 1] if i is not None else []:
@@ -527,8 +552,8 @@ _minimap_world = None
 
 def minimap_floor(game, minimap, plan, floor_index):
     """A building floor composed from the game's minimap pictures (Data/MinimapArtData.lua), for a plan placed on that
-    map itself (planSpace "map" in data-src/minimaps.json: the raids no provider draws); None otherwise. Its pictures
-    are read with tools/minimap_art.py's reader, which also opens the encrypted ones."""
+    map itself (planSpace "map" in data-src/minimaps.json: the raids); None otherwise. Its pictures are read
+    with tools/minimap_art.py's reader, which also opens the encrypted ones."""
     floors = minimap.get(strip_article(plan["instance"]["name"])) or {}
     if isinstance(floors, list):
         d = floors[floor_index - 1] if floor_index <= len(floors) else None

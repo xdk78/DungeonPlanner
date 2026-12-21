@@ -47,7 +47,7 @@ ns.Bundled.Add({
 		{ id = "m15", floor = 1, x = 0.5274, y = 0.5107, kind = "position", note = "(approx.)", encounter = "e6", role = "MELEE" },
 		{ id = "m16", floor = 1, x = 0.5645, y = 0.5557, kind = "position", note = "(approx.)", encounter = "e6", role = "HEALER" },
 		{ id = "m17", floor = 1, x = 0.5175, y = 0.5432, kind = "position", note = "(approx.)", encounter = "e6", role = "RANGED" },
-		{ id = "m18", floor = 1, x = 0.3584, y = 0.7889, kind = "position", note = "(approx.)", encounter = "e7", role = "TANK" },
+		{ id = "m18", floor = 1, x = 0.3594, y = 0.7889, kind = "position", note = "(approx.)", encounter = "e7", role = "TANK" },
 		{ id = "m19", floor = 1, x = 0.375, y = 0.8022, kind = "position", note = "(approx.)", encounter = "e7", role = "MELEE" },
 		{ id = "m20", floor = 1, x = 0.3683, y = 0.7401, kind = "position", note = "(approx.)", encounter = "e7", role = "HEALER" },
 		{ id = "m21", floor = 1, x = 0.3999, y = 0.7792, kind = "position", note = "(approx.)", encounter = "e7", role = "RANGED" },

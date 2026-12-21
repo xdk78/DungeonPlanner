@@ -10,7 +10,7 @@ local _, ns = ...
 ns.MinimapArtData = {
 	alcazprison = {
 		[1] = { w = 237.6, h = 229.6, source = "terrain",
-			-- terrain 2994; plan via Dungeon Journal AlcazPrisonMap (same, r=0.999) + its frame
+			-- terrain 2994; plan via Dungeon Journal AlcazPrisonMap (same, r=0.998) + its frame
 			xf = { 0.0133509, -0.905487, 0.857971, 1.34, 0.0340148, -0.1009 },
 			pieces = {
 				{ 7250238, 0, 0, 237.6, 229.6, 0.336, 0.3284, 0.336, 0.7589, 0.7815, 0.3284, 0.7815, 0.7589 },
@@ -159,7 +159,7 @@ ns.MinimapArtData = {
 	},
 	blackmawhold = {
 		[1] = { w = 986.5, h = 856.3, source = "terrain",
-			-- terrain 2974; plan via Dungeon Journal BlackmawHoldGroveMap (pins, r=0.999) + its frame
+			-- terrain 2974; plan via Dungeon Journal BlackmawHoldGroveMap (pins, r=0.998) + its frame
 			xf = { 0.889963, -0.0359653, 0.0729727, 0.0903822, 0.824305, 0.0426826 },
 			pieces = {
 				{ 7011727, 0, 0, 258.17, 171.97, 0.5159, 0.6776, 0.5159, 1, 1, 0.6776, 1, 1 },
@@ -216,7 +216,7 @@ ns.MinimapArtData = {
 			},
 		},
 		[4] = { w = 358.5, h = 238.5, source = "building",
-			-- building 2974 WMO 7212893; plan via Dungeon Journal BlackmawHoldBurrowMap (same, r=0.999) + its frame
+			-- building 2974 WMO 7212893; plan via Dungeon Journal BlackmawHoldBurrowMap (same, r=0.998) + its frame
 			xf = { 0.096368, -1.15, 1.14, 2.65, 0.165064, -0.943023 },
 			pieces = {
 				{ 8111026, 242.44, 13.67, 116.06, 128, 0, 1, 1, 1, 0, 0.0933, 1, 0.0933 },
@@ -244,7 +244,7 @@ ns.MinimapArtData = {
 			},
 		},
 		[6] = { w = 212, h = 216, source = "building",
-			-- building 2974 WMO 7212893; plan via Dungeon Journal BlackmawHoldForbiddenMagicMap (pins, r=0.999) + its frame
+			-- building 2974 WMO 7212893; plan via Dungeon Journal BlackmawHoldForbiddenMagicMap (pins, r=0.998) + its frame
 			xf = { -2.21, 0.330836, 1.56, -0.474931, -1.36, 1.43 },
 			pieces = {
 				{ 8111040, 7.99, 7.99, 128, 128, 0, 1, 1, 1, 0, 0, 1, 0 },
@@ -299,7 +299,7 @@ ns.MinimapArtData = {
 	},
 	excavationsitewetlands = {
 		[1] = { w = 1111, h = 754.4, source = "terrain",
-			-- terrain 2998; plan via Dungeon Journal ExcavationSiteMap (same, r=0.999) + its frame
+			-- terrain 2998; plan via Dungeon Journal ExcavationSiteMap (same, r=0.998) + its frame
 			xf = { 0.925173, 0.000763334, 0.0370604, 0.00241918, 0.888487, 0.0546052 },
 			pieces = {
 				{ 7287260, 0, 0, 84.8, 216.83, 0.841, 0.5934, 0.841, 1, 1, 0.5934, 1, 1 },
@@ -427,7 +427,7 @@ ns.MinimapArtData = {
 	},
 	kroldokstronghold = {
 		[1] = { w = 1935, h = 1355.7, source = "terrain",
-			-- terrain 3039; plan via Dungeon Journal KroldokMap (same, r=0.998) + its frame
+			-- terrain 3039; plan via Dungeon Journal KroldokMap (same, r=0.997) + its frame
 			xf = { 0.907748, -0.0182062, 0.0552308, 0.00533052, 0.888964, 0.0528488 },
 			pieces = {
 				{ 7540085, 0, 0, 454.43, 379.33, 0.1479, 0.2888, 0.1479, 1, 1, 0.2888, 1, 1 },
