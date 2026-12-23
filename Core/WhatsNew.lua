@@ -25,6 +25,14 @@ end
 -- Newest first by the entry's version; each entry is a function so the text follows the language chosen at runtime.
 -- items = { { heading, text, settingsGroup? } } (the card's Open Settings button goes to the first group named)
 local ENTRIES = {
+	["0.3.6"] = function()
+		return {
+			title = L["What's new in 0.3.6"],
+			items = {
+				{ L["Map"], L["The \"You are here (approx.)\" marker knows the new area names of Hyjal Summit and The Barrow Deeps."] },
+			},
+		}
+	end,
 	["0.3.5"] = function()
 		return {
 			title = L["What's new in 0.3.5"],

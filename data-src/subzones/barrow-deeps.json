@@ -2,11 +2,11 @@
  "schema": 1,
  "slug": "barrow-deeps",
  "instanceMapID": 3052,
- "build": "1.60.1.71346",
+ "build": "1.60.1.71619",
  "sources": [
   {
    "id": "wago",
-   "name": "wago.tools DB2 exports of WoW: Forever 1.60.1.71346 (AreaTable, WMOAreaTable, Map)",
+   "name": "wago.tools DB2 exports of WoW: Forever 1.60.1.71619 (AreaTable, WMOAreaTable, Map)",
    "url": "https://wago.tools/db2",
    "licence": "facts from the game's tables",
    "what": "area IDs, WMO area IDs and the names of WMO areas in each client language"
@@ -21,7 +21,8 @@
  "position": "game",
  "areas": [
   {
-   "key": "w139353",
+   "key": "a17183",
+   "area": 17183,
    "wmo": 139353,
    "hashes": [
     2817046832,
@@ -73,7 +74,8 @@
    ]
   },
   {
-   "key": "w139364",
+   "key": "a17185",
+   "area": 17185,
    "wmo": 139364,
    "hashes": [
     1661385195,
@@ -99,7 +101,8 @@
    ]
   },
   {
-   "key": "w139372",
+   "key": "a17188",
+   "area": 17188,
    "wmo": 139372,
    "hashes": [
     1641906600,
@@ -125,7 +128,8 @@
    ]
   },
   {
-   "key": "w139358",
+   "key": "a17186",
+   "area": 17186,
    "wmo": 139358,
    "hashes": [
     1693911195,
@@ -177,7 +181,8 @@
    ]
   },
   {
-   "key": "w139405",
+   "key": "a17184",
+   "area": 17184,
    "wmo": 139405,
    "hashes": [
     217630008,
@@ -203,7 +208,8 @@
    ]
   },
   {
-   "key": "w139363",
+   "key": "a17179",
+   "area": 17179,
    "wmo": 139363,
    "hashes": [
     3176217357,
@@ -229,7 +235,8 @@
    ]
   },
   {
-   "key": "w139375",
+   "key": "a17187",
+   "area": 17187,
    "wmo": 139375,
    "hashes": [
     120165374,
@@ -255,33 +262,8 @@
    ]
   },
   {
-   "key": "w139352",
-   "wmo": 139352,
-   "hashes": [
-    493531004,
-    2779043395,
-    1431312455,
-    3759668727,
-    3663365102,
-    493531004,
-    1746822285,
-    4191810820,
-    2999416960,
-    2220779663,
-    2594354534
-   ],
-   "at": [
-    {
-     "floor": 1,
-     "x": 0.1297,
-     "y": 0.3019,
-     "share": 1.0,
-     "samples": 2
-    }
-   ]
-  },
-  {
-   "key": "w139404",
+   "key": "a17189",
+   "area": 17189,
    "wmo": 139404,
    "hashes": [
     187225384,
@@ -307,7 +289,8 @@
    ]
   },
   {
-   "key": "w139761",
+   "key": "a17182",
+   "area": 17182,
    "wmo": 139761,
    "hashes": [
     2861809886,
