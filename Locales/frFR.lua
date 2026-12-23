@@ -1212,4 +1212,6 @@ ns.Locales.frFR = {
 	["Undo works from the first change after a login, the Pull tool takes markers out again, and Enter confirms a name."] = "Annuler fonctionne dès la première modification après la connexion, l'outil Pull retire de nouveau les marqueurs et Entrée confirme un nom.",
 	["What's new in 0.3.5"] = "Nouveautés de la 0.3.5",
 	["City of Dalaran: one estimated tank position moved slightly. Nothing else changes for you since 0.3.4."] = "City of Dalaran : une position estimée du tank a été légèrement déplacée. Rien d'autre ne change pour vous depuis la 0.3.4.",
+	["What's new in 0.3.6"] = "Nouveautés de la 0.3.6",
+	["The \"You are here (approx.)\" marker knows the new area names of Hyjal Summit and The Barrow Deeps."] = "Le repère \"Vous êtes ici (approx.)\" connaît les nouveaux noms de zone de Hyjal Summit et The Barrow Deeps.",
 }

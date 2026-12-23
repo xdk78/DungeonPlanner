@@ -1212,4 +1212,6 @@ ns.Locales.ruRU = {
 	["Undo works from the first change after a login, the Pull tool takes markers out again, and Enter confirms a name."] = "Отмена работает с первой правки после входа в игру, инструмент «Пул» снова убирает метки, а Enter подтверждает имя.",
 	["What's new in 0.3.5"] = "Что нового в 0.3.5",
 	["City of Dalaran: one estimated tank position moved slightly. Nothing else changes for you since 0.3.4."] = "City of Dalaran: одна примерная позиция танка немного сдвинута. Больше для вас с версии 0.3.4 ничего не меняется.",
+	["What's new in 0.3.6"] = "Что нового в 0.3.6",
+	["The \"You are here (approx.)\" marker knows the new area names of Hyjal Summit and The Barrow Deeps."] = "Метка \"Вы здесь (примерно)\" знает новые названия областей в Hyjal Summit и The Barrow Deeps.",
 }

@@ -5,6 +5,16 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-23
+
+No new files: a `/reload` is enough after updating from 0.3.5.
+
+### Changed
+The data of the "You are here (approx.)" marker is updated to game build 1.60.1.71619:
+- **Hyjal Summit**: the marker now has the Verdant Labyrinth, the Southern Peaks and the Undergrove.
+- **The Barrow Deeps**: nine rooms are now also recognised by the area names this build adds. Some differ from the old
+  room names, for example on a German client.
+
 ## [0.3.5] - 2026-12-22
 
 No new files: a `/reload` is enough after updating from 0.3.4.

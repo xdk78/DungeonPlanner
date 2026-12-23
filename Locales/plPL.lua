@@ -1238,4 +1238,6 @@ ns.Locales.plPL = {
 	["Undo works from the first change after a login, the Pull tool takes markers out again, and Enter confirms a name."] = "Cofanie działa od pierwszej zmiany po zalogowaniu, narzędzie Pull znów usuwa znaczniki z pulla, a Enter zatwierdza nazwę.",
 	["What's new in 0.3.5"] = "Co nowego w 0.3.5",
 	["City of Dalaran: one estimated tank position moved slightly. Nothing else changes for you since 0.3.4."] = "City of Dalaran: jedna szacowana pozycja tanka lekko się przesunęła. Poza tym od 0.3.4 nic się dla ciebie nie zmienia.",
+	["What's new in 0.3.6"] = "Co nowego w 0.3.6",
+	["The \"You are here (approx.)\" marker knows the new area names of Hyjal Summit and The Barrow Deeps."] = "Znacznik \"Jesteś tutaj (w przybliżeniu)\" zna nowe nazwy obszarów w Hyjal Summit i The Barrow Deeps.",
 }

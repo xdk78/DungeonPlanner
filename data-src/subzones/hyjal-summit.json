@@ -2,11 +2,11 @@
  "schema": 1,
  "slug": "hyjal-summit",
  "instanceMapID": 2981,
- "build": "1.60.1.71346",
+ "build": "1.60.1.71619",
  "sources": [
   {
    "id": "wago",
-   "name": "wago.tools DB2 exports of WoW: Forever 1.60.1.71346 (AreaTable, WMOAreaTable, Map)",
+   "name": "wago.tools DB2 exports of WoW: Forever 1.60.1.71619 (AreaTable, WMOAreaTable, Map)",
    "url": "https://wago.tools/db2",
    "licence": "facts from the game's tables",
    "what": "area IDs, WMO area IDs and the names of WMO areas in each client language"
@@ -126,6 +126,19 @@
    ]
   },
   {
+   "key": "a16587",
+   "area": 16587,
+   "at": [
+    {
+     "floor": 1,
+     "x": 0.2103,
+     "y": 0.8207,
+     "share": 1.0,
+     "samples": 267
+    }
+   ]
+  },
+  {
    "key": "w136460",
    "wmo": 136460,
    "hashes": [
@@ -174,6 +187,46 @@
      "y": 0.2932,
      "share": 1.0,
      "samples": 1
+    }
+   ]
+  },
+  {
+   "key": "a16805",
+   "area": 16805,
+   "wmo": 136456,
+   "hashes": [
+    3828763581,
+    2945220482,
+    938234238,
+    2247046001,
+    607830586,
+    3828763581,
+    1391075462,
+    913838834,
+    1749673696,
+    3774269764,
+    4260706747
+   ],
+   "at": [
+    {
+     "floor": 1,
+     "x": 0.5217,
+     "y": 0.2482,
+     "share": 1.0,
+     "samples": 10
+    }
+   ]
+  },
+  {
+   "key": "a16590",
+   "area": 16590,
+   "at": [
+    {
+     "floor": 1,
+     "x": 0.655,
+     "y": 0.4448,
+     "share": 1.0,
+     "samples": 309
     }
    ]
   }

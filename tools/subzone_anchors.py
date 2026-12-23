@@ -58,7 +58,7 @@ import route_paths as rp
 
 REPO = rp.REPO
 OUT_DIR = REPO / "data-src" / "subzones"
-BUILD = "1.60.1.71346"
+BUILD = "1.60.1.71619"
 LOCALES = ["enUS", "deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"]
 WAGO = "https://wago.tools/db2/{table}/csv?build={build}&locale={locale}"
 MIN_SHARE = 0.25
