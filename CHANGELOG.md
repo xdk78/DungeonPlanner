@@ -5,6 +5,12 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+With Dungeon Journal installed:
+- **Stratholme** (both sides): its boss descriptions and rare marks now show in the recommended plans.
+- **Hazzas and Weaver** in the Temple of Atal'Hakkar: the journal lists each together with another dragon, and that
+  shared entry now shows for them too. Hazzas gets the loot it lists for the pair.
+
 ## [0.3.6] - 2026-12-23
 
 No new files: a `/reload` is enough after updating from 0.3.5.
