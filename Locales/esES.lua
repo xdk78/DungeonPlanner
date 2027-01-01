@@ -1214,4 +1214,6 @@ ns.Locales.esES = {
 	["City of Dalaran: one estimated tank position moved slightly. Nothing else changes for you since 0.3.4."] = "City of Dalaran: una posición estimada del tanque se ha movido ligeramente. Nada más cambia para ti desde la 0.3.4.",
 	["What's new in 0.3.6"] = "Novedades de la 0.3.6",
 	["The \"You are here (approx.)\" marker knows the new area names of Hyjal Summit and The Barrow Deeps."] = "La marca \"Estás aquí (aprox.)\" conoce los nuevos nombres de zona de Hyjal Summit y The Barrow Deeps.",
+	["What's new in 0.3.7"] = "Novedades de la 0.3.7",
+	["With the Dungeon Journal addon: Stratholme's bosses show its descriptions, and Hazzas shows the loot it lists together with Morphaz."] = "Con el addon Dungeon Journal: los jefes de Stratholme muestran sus descripciones y Hazzas muestra el botín que aparece allí junto con Morphaz.",
 }
