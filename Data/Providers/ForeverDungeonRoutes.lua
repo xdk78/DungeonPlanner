@@ -1,8 +1,8 @@
--- Provider: Forever Dungeon Routes (an addon by Checkov23, MIT). It has no data API, so this adapter reads its INTERNAL
--- tables on the namespace it publishes as the global `ForeverDungeonRoutes` (its Core.lua: _G.ForeverDungeonRoutes =
--- DR), with shape checks: an update of that addon can only switch this adapter off. Read at runtime in the player's
--- client; nothing is copied (the recommended plans' imported routes are a separate, offline import of its MIT data:
--- docs/DATA-SOURCES.md).
+-- Provider: Forever Dungeon Routes (an addon by Checkov23; MIT up to 1.5.6, GPL-3.0-or-later from 1.6.0). It has no
+-- data API, so this adapter reads its INTERNAL tables on the namespace it publishes as the global
+-- `ForeverDungeonRoutes` (its Core.lua: _G.ForeverDungeonRoutes = DR), with shape checks: an update of that addon can
+-- only switch this adapter off. Read at runtime in the player's client; nothing is copied (the recommended plans'
+-- imported routes are a separate, offline import of its MIT data from 1.5.6: docs/DATA-SOURCES.md).
 --
 -- What is read:
 --   Dungeons[i] = { key, name, floors = { floor id, ... } }   floor ids: the classic floors' uiMapIDs, and 1000000 +

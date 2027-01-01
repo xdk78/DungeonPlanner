@@ -146,6 +146,78 @@ T.case("Dungeon Journal adapter: missing and malformed data switch it off or ski
 	fresh()
 end)
 
+T.case("Dungeon Journal adapter: the second boss of a shared entry, with their own portrait", function()
+	boot()
+	_G.ForeverDungeonJournal_NS = {
+		DB = { ["Made-up Vault"] = { bosses = {
+			{ name = "Ash & Ember", npcID = 1, aliases = { "Ash" }, loot = { { 11 } },
+				killWith = { { "Ember", 2, "Glut" } } },
+			{ name = "Gust", loot = { { 12 } }, killWith = { "junk", { 5 }, { "Twin" }, { "Cinder" } } },
+			{ name = "Mist", loot = { { 13 } }, killWith = { { "Twin" } } },
+			{ name = "Cinder", loot = { { 14 } } },
+			{ name = "Smoke", loot = {}, killWith = 5 },
+		} } },
+		STATIC_DISPLAY_IDS = { [1] = 101, [2] = 102 },
+	}
+	fresh()
+	local plan = { id = "x", instance = { name = "Made-up Vault" }, encounters = {} }
+	local function loot(name)
+		local items = P.Call("dungeonJournal", "Loot", plan, { name = name })
+		return items and items[1].itemID
+	end
+	local function display(name)
+		local art = P.Call("dungeonJournal", "Portrait", plan, { name = name })
+		return art and art.displayInfo
+	end
+	T.eq(loot("Ash"), 11)
+	T.eq(display("Ash"), 101)
+	T.eq(loot("Ember"), 11)
+	T.eq(display("Ember"), 102)
+	T.eq(loot("Glut"), 11, "the second boss under another name it lists")
+	T.eq(loot("Twin"), nil, "two entries list it: neither")
+	T.eq(loot("Cinder"), 14, "an entry of its own comes first")
+	T.ok(row("dungeonJournal").active, "odd killWith shapes are skipped")
+	mock.RemoveProviders()
+	fresh()
+end)
+
+T.case("Dungeon Journal adapter: a wing named differently is found by the plan's bosses", function()
+	boot()
+	local function wing(...)
+		local bosses = {}
+		for i, name in ipairs({ ... }) do
+			bosses[i] = { name = name, loot = { { 20 + i } } }
+		end
+		return { bosses = bosses }
+	end
+	_G.ForeverDungeonJournal_NS = { DB = {
+		["Made-up Vault: Lefthand"] = wing("Ash", "Ember"),
+		["Made-up Vault: Right"] = wing("Gust", "Ember"),
+		["Made-up Vault: Broken"] = { bosses = 5 },
+		["Other Vault: Left"] = wing("Ash", "Ember", "Gust"),
+	} }
+	local function plan(instance, ...)
+		local encounters = {}
+		for i, name in ipairs({ ... }) do
+			encounters[i] = { name = name }
+		end
+		return { id = "x", instance = { name = instance }, encounters = encounters }
+	end
+	local function found(p)
+		fresh()
+		local items = P.Call("dungeonJournal", "Loot", p, p.encounters[1])
+		return items and items[1].itemID
+	end
+	T.eq(found(plan("Made-up Vault: Left (Front Door)", "Ash", "Ember")), 21)
+	T.eq(found(plan("Made-up Vault", "Gust")), 21, "a plan of the whole instance")
+	T.eq(found(plan("Made-up Vault: Middle", "Ember")), nil, "two wings have as many of its bosses")
+	T.eq(found(plan("Made-up Vault: Middle", "Nobody")), nil, "no wing has any")
+	T.eq(found(plan("Made-up Cellar: Left", "Ash")), nil, "another instance's wings do not count")
+	T.ok(row("dungeonJournal").active)
+	mock.RemoveProviders()
+	fresh()
+end)
+
 T.case("OpenMap adapter: drawn maps with the artist and boss pins per floor; shape checks", function()
 	boot()
 	mock.InstallProviders()

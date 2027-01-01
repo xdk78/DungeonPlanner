@@ -6,7 +6,8 @@
 --   DUNGEON_MAPS[dungeon name] = { floors = { { texture, texBottom?, texRight?, label? } | { uiMapID, tiles } },
 --     bosses = { { name, x, y, floor? } } }    its own map pictures of Forever's new dungeons (x, y 0..1 of the art)
 --   DB[dungeon name].bosses[i] = { name, npcID?, displayID?, loot = { { itemID, name, "Slot, Type", quality }, ... },
---     rare?, description?, summonItem? }   (it has no abilities, spell IDs or lore for a boss: nothing of that is read)
+--     rare?, description?, summonItem?, aliases?, killWith? = { { name, npcID, other names... } } }   (it has no
+--     abilities, spell IDs or lore for a boss: nothing of that is read)
 --   BOSS_LEVELS[dungeon name][boss name] = "16" (a level or a range, as text)
 --   STATIC_DISPLAY_IDS[npcID] = displayID, BAKED_PORTRAITS[displayID] = true (pictures in its Media\Portraits folder)
 
@@ -42,6 +43,36 @@ function A.Detect()
 	return root
 end
 
+-- The entry for a boss among `bosses`: the one with that name or alias, else the one entry that lists it as a second
+-- boss (killWith = { { name, npcID, other names... } }, as in "Morphaz & Hazzas"), returned with that list. None when
+-- several entries list it.
+local function entryFor(bosses, want)
+	local host, partner, tie
+	for _, b in ipairs(bosses) do
+		if type(b) == "table" and type(b.name) == "string" and not b.trash then
+			if ns.Match.StripArticle(b.name) == want then
+				return b
+			end
+			for _, alias in ipairs(type(b.aliases) == "table" and b.aliases or {}) do
+				if type(alias) == "string" and ns.Match.StripArticle(alias) == want then
+					return b
+				end
+			end
+			for _, p in ipairs(type(b.killWith) == "table" and b.killWith or {}) do
+				for _, n in ipairs(type(p) == "table" and p or {}) do
+					if type(n) == "string" and ns.Match.StripArticle(n) == want then
+						tie = tie or (host ~= nil and host ~= b)
+						host, partner = b, p
+					end
+				end
+			end
+		end
+	end
+	if not tie then
+		return host, partner
+	end
+end
+
 local function dungeonName(root, plan)
 	if not index then
 		index = {}
@@ -55,7 +86,32 @@ local function dungeonName(root, plan)
 		end
 	end
 	local k = Providers.PlanKey(plan)
-	return k and index[k] or nil
+	if not k or index[k] then
+		return k and index[k]
+	end
+	-- A wing the journal names differently (its "Stratholme: Living" is our "Stratholme: Live (Main Gate)"): of its
+	-- "<instance>: <wing>" dungeons, the one that has more of the plan's bosses than any other; none when they tie.
+	local base = Providers.Key(ns.Instances.CanonicalName(plan):match("^[^:]*"))
+	local best, most, tie = nil, 0, false
+	for name, d in pairs(root.DB) do
+		local instance = type(name) == "string" and name:match("^(.-):")
+		if instance and Providers.Key(instance) == base and type(d) == "table" and type(d.bosses) == "table" then
+			local n = 0
+			for _, enc in ipairs(plan.encounters) do
+				if entryFor(d.bosses, Providers.BossKey(enc)) then
+					n = n + 1
+				end
+			end
+			if n > most then
+				best, most, tie = name, n, false
+			elseif n == most then
+				tie = true
+			end
+		end
+	end
+	if not tie then
+		return best
+	end
 end
 A.DungeonName = dungeonName
 
@@ -99,20 +155,10 @@ local function boss(root, plan, enc)
 	if type(bosses) ~= "table" then
 		return nil
 	end
-	local want = Providers.BossKey(enc)
-	for _, b in ipairs(bosses) do
-		if type(b) == "table" and type(b.name) == "string" and not b.trash then
-			if ns.Match.StripArticle(b.name) == want then
-				return b, name
-			end
-			for _, alias in ipairs(type(b.aliases) == "table" and b.aliases or {}) do
-				if type(alias) == "string" and ns.Match.StripArticle(alias) == want then
-					return b, name
-				end
-			end
-		end
+	local b, partner = entryFor(bosses, Providers.BossKey(enc))
+	if b then
+		return b, name, partner
 	end
-	return nil
 end
 
 -- Text from the other addon for display: one line without control characters or "|" (colour and link codes), cut at n
@@ -169,13 +215,17 @@ function A.Loot(root, plan, enc)
 end
 
 function A.Portrait(root, plan, enc)
-	local b = boss(root, plan, enc)
+	local b, _, partner = boss(root, plan, enc)
 	if not b then
 		return nil
 	end
-	local display = Util.IsInteger(b.displayID) and b.displayID or nil
-	if not display and Util.IsInteger(b.npcID) and type(root.STATIC_DISPLAY_IDS) == "table" then
-		local d = root.STATIC_DISPLAY_IDS[b.npcID]
+	-- A second boss of a shared entry has its own picture: the entry's is the first boss's.
+	local npcID, display = b.npcID, Util.IsInteger(b.displayID) and b.displayID or nil
+	if partner then
+		npcID, display = partner[2], nil
+	end
+	if not display and Util.IsInteger(npcID) and type(root.STATIC_DISPLAY_IDS) == "table" then
+		local d = root.STATIC_DISPLAY_IDS[npcID]
 		display = Util.IsInteger(d) and d or nil
 	end
 	if not display then
